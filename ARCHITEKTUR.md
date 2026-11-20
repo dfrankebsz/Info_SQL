@@ -13,6 +13,7 @@ Browser
 **SQLite/sql.js**
 - EventHub-Tabellen und Seed-Datensätze
 - echte SELECT-/UPDATE-/DELETE-Ausführung
+- echte INNER-JOIN-Abfragen über zwei, drei und vier Tabellen
 - Ergebnistabellen und automatische Ergebnisprüfung
 - pro Browser isoliert und jederzeit zurücksetzbar
 

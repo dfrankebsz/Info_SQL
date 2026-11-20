@@ -2,8 +2,8 @@ window.SQL_COURSE = {
   "meta": {
     "title": "SQL Quest Leipzig",
     "subtitle": "EventHub-Datenbank · SQL Schritt für Schritt",
-    "version": "2.1",
-    "created": "13.11.2026"
+    "version": "2.2",
+    "created": "20.11.2026"
   },
   "chapters": [
     {
@@ -121,6 +121,23 @@ window.SQL_COURSE = {
         [
           "W3Schools · DELETE",
           "https://www.w3schools.com/sql/sql_delete.asp"
+        ]
+      ]
+    },
+    {
+      "id": "join",
+      "icon": "🔗",
+      "title": "8 · Bonus · INNER JOIN",
+      "subtitle": "Informationen aus mehreren Tabellen verbinden",
+      "intro": "<p>Dieses Bonuskapitel erweitert Ihre SQL-Kompetenz um <strong>INNER JOIN</strong>. Ein INNER JOIN verbindet Datensätze aus zwei oder mehr Tabellen über zusammengehörige Schlüsselwerte. Im Ergebnis erscheinen nur Zeilen, für die auf beiden Seiten ein passender Wert vorhanden ist.</p><div class=\"syntax\"><code>SELECT b.BuchungID, k.Name<br>FROM buchungen b<br>INNER JOIN kunden k<br>&nbsp;&nbsp;ON b.KundenID = k.KundenID;</code></div><p>Die <strong>ON-Bedingung</strong> beschreibt, welche Schlüssel zusammengehören. Tabellenaliasnamen wie <code>b</code> und <code>k</code> sind kurze Ersatznamen und machen längere Abfragen übersichtlicher.</p><div class=\"warning\"><strong>Querverbindung zum Datenmodell:</strong> Das ER-Modell zeigt, welche Entitätstypen miteinander verbunden sind. Im Relationenmodell erkennen Sie diese Verbindung an Primär- und Fremdschlüsseln. INNER JOIN nutzt genau diese Schlüsselbeziehungen, um Informationen wieder zusammenzuführen.</div>",
+      "videos": [
+        [
+          "W3Schools · SQL JOINs",
+          "https://www.w3schools.com/sql/sql_join.asp"
+        ],
+        [
+          "W3Schools · INNER JOIN",
+          "https://www.w3schools.com/sql/sql_join_inner.asp"
         ]
       ]
     }
@@ -1504,6 +1521,596 @@ window.SQL_COURSE = {
       "rowHint": "5 Datensatz/Datensätze werden geändert"
     },
     {
+      "id": "w15",
+      "chapter": "where",
+      "title": "SELECT, FROM und WHERE zusammensetzen",
+      "afb": "I",
+      "type": "single",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "Welche Abfrage enthält die bisher gelernten Klauseln in der fachlich richtigen Reihenfolge?",
+      "options": [
+        [
+          "A",
+          "SELECT Titel FROM veranstaltungen WHERE Preis < 10;"
+        ],
+        [
+          "B",
+          "WHERE Preis < 10 SELECT Titel FROM veranstaltungen;"
+        ],
+        [
+          "C",
+          "FROM veranstaltungen SELECT Titel WHERE Preis < 10;"
+        ],
+        [
+          "D",
+          "SELECT WHERE Titel FROM veranstaltungen Preis < 10;"
+        ]
+      ],
+      "correct": [
+        "A"
+      ],
+      "solution": "Die Reihenfolge lautet <strong>SELECT … FROM … WHERE …</strong>."
+    },
+    {
+      "id": "w16",
+      "chapter": "where",
+      "title": "Text und Zahl unterscheiden",
+      "afb": "I",
+      "type": "multi",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "Welche WHERE-Bedingungen sind syntaktisch passend notiert? Wählen Sie alle korrekten Varianten.",
+      "options": [
+        [
+          "A",
+          "WHERE Kategorie = 'Tech'"
+        ],
+        [
+          "B",
+          "WHERE Preis >= 15"
+        ],
+        [
+          "C",
+          "WHERE Kategorie = Tech"
+        ],
+        [
+          "D",
+          "WHERE Preis = 'unter 10'"
+        ]
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "solution": "Textwerte werden in einfachen Anführungszeichen notiert; Zahlenwerte können direkt mit Vergleichsoperatoren verglichen werden."
+    },
+    {
+      "id": "w17",
+      "chapter": "where",
+      "title": "Nur Vereinskundschaft anzeigen",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "2 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>KundenID, Name und Stadt</strong> aller Kunden aus, deren Kundentyp <strong>Verein</strong> ist. Schreiben Sie das vollständige Statement selbstständig.",
+      "expectedSql": "SELECT KundenID, Name, Stadt FROM kunden WHERE Kundentyp='Verein';",
+      "solution": "SELECT KundenID, Name, Stadt FROM kunden WHERE Kundentyp='Verein';"
+    },
+    {
+      "id": "w18",
+      "chapter": "where",
+      "title": "Inaktiven Mitarbeitenden finden",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "1 Ergebniszeile",
+      "starter": "",
+      "prompt": "Die Personalverwaltung sucht den inaktiven Datensatz. Geben Sie <strong>MitarbeiterID, Vorname und Nachname</strong> aus. Das Feld <code>Aktiv</code> verwendet 1 für aktiv und 0 für inaktiv.",
+      "expectedSql": "SELECT MitarbeiterID, Vorname, Nachname FROM mitarbeitende WHERE Aktiv=0;",
+      "solution": "SELECT MitarbeiterID, Vorname, Nachname FROM mitarbeitende WHERE Aktiv=0;"
+    },
+    {
+      "id": "w19",
+      "chapter": "where",
+      "title": "Fehlerhafte Klauselreihenfolge reparieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "2 Ergebniszeilen",
+      "starter": "SELECT EventID, Titel, Kategorie\nWHERE Kategorie = 'Nachhaltigkeit'\nFROM veranstaltungen;",
+      "prompt": "Der SQL-Befehl enthält einen Strukturfehler. Korrigieren Sie ihn so, dass alle Nachhaltigkeitsveranstaltungen mit EventID, Titel und Kategorie ausgegeben werden.",
+      "expectedSql": "SELECT EventID, Titel, Kategorie FROM veranstaltungen WHERE Kategorie='Nachhaltigkeit';",
+      "solution": "SELECT EventID, Titel, Kategorie FROM veranstaltungen WHERE Kategorie='Nachhaltigkeit';"
+    },
+    {
+      "id": "w20",
+      "chapter": "where",
+      "title": "Ausgabetabelle mit WHERE rekonstruieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "3 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Schreiben Sie einen SQL-Befehl, der genau diese Ergebnistabelle erzeugt. Mehrere fachlich gleichwertige Formulierungen sind möglich.<div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>EventID</th><th>Titel</th><th>Preis</th></tr></thead><tbody><tr><td>1</td><td>Azubi Connect</td><td>0</td></tr><tr><td>13</td><td>Job Dating Wirtschaft</td><td>0</td></tr><tr><td>19</td><td>Climate Hackday</td><td>0</td></tr></tbody></table></div></div>",
+      "expectedSql": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis=0;",
+      "solution": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis=0;"
+    },
+    {
+      "id": "w21",
+      "chapter": "where",
+      "title": "Buchhaltung · große Einzelbuchungen",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Die Buchhaltung benötigt aus der Tabelle <code>buchungen</code> nur <strong>BuchungID, KundenID und AnzahlTickets</strong> für Buchungen mit <strong>mindestens 10 Tickets</strong>. Entwickeln Sie das vollständige Statement ohne Gerüst.",
+      "expectedSql": "SELECT BuchungID, KundenID, AnzahlTickets FROM buchungen WHERE AnzahlTickets>=10;",
+      "solution": "SELECT BuchungID, KundenID, AnzahlTickets FROM buchungen WHERE AnzahlTickets>=10;"
+    },
+    {
+      "id": "w22",
+      "chapter": "where",
+      "title": "Geschäftsanfrage in SQL übersetzen",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "6 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Die Geschäftsleitung möchte für eine Preisprüfung nur <strong>EventID, Titel und Preis</strong> der Veranstaltungen sehen, deren Preis <strong>mindestens 15 €</strong> beträgt. Wählen Sie selbstständig die richtige Tabelle, die Ausgabespalten und die Filterbedingung.",
+      "expectedSql": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis>=15;",
+      "solution": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis>=15;"
+    },
+    {
+      "id": "o13",
+      "chapter": "order",
+      "title": "WHERE und ORDER BY richtig anordnen",
+      "afb": "I",
+      "type": "single",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "Welche Klauselreihenfolge ist bei einer gefilterten und anschließend sortierten Abfrage korrekt?",
+      "options": [
+        [
+          "A",
+          "SELECT → FROM → WHERE → ORDER BY"
+        ],
+        [
+          "B",
+          "SELECT → WHERE → FROM → ORDER BY"
+        ],
+        [
+          "C",
+          "ORDER BY → SELECT → FROM → WHERE"
+        ],
+        [
+          "D",
+          "SELECT → FROM → ORDER BY → WHERE"
+        ]
+      ],
+      "correct": [
+        "A"
+      ],
+      "solution": "Die Reihenfolge lautet <strong>SELECT → FROM → WHERE → ORDER BY</strong>."
+    },
+    {
+      "id": "o14",
+      "chapter": "order",
+      "title": "Mehrstufiges Sortieren verstehen",
+      "afb": "I",
+      "type": "tf",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "Bei <code>ORDER BY Stadt, Name</code> wird zuerst nach Stadt sortiert und nur bei gleicher Stadt zusätzlich nach Name.",
+      "correct": [
+        "true"
+      ],
+      "solution": "Richtig. Die Sortierkriterien werden von links nach rechts angewendet."
+    },
+    {
+      "id": "o15",
+      "chapter": "order",
+      "title": "Preisfilter und Sortierung kombinieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "14 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>EventID, Titel und Preis</strong> aller Veranstaltungen mit einem Preis unter 15 € aus. Sortieren Sie die Treffer <strong>absteigend nach Preis</strong>.",
+      "expectedSql": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis<15 ORDER BY Preis DESC;",
+      "solution": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis<15 ORDER BY Preis DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "o16",
+      "chapter": "order",
+      "title": "Nicht Leipzig · trotzdem geordnet",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "14 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>KundenID, Name und Stadt</strong> aller Kunden aus, die <strong>nicht</strong> in Leipzig wohnen. Sortieren Sie zuerst nach Stadt und danach nach Name.",
+      "expectedSql": "SELECT KundenID, Name, Stadt FROM kunden WHERE NOT Stadt='Leipzig' ORDER BY Stadt, Name;",
+      "solution": "SELECT KundenID, Name, Stadt FROM kunden WHERE NOT Stadt='Leipzig' ORDER BY Stadt, Name;",
+      "orderSensitive": true
+    },
+    {
+      "id": "o17",
+      "chapter": "order",
+      "title": "Zukünftige Veranstaltungen chronologisch",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "13 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>EventID, Titel und Datum</strong> aller Veranstaltungen ab dem 01.01.2027 aus und sortieren Sie chronologisch nach Datum.",
+      "expectedSql": "SELECT EventID, Titel, Datum FROM veranstaltungen WHERE Datum>='2027-01-01' ORDER BY Datum;",
+      "solution": "SELECT EventID, Titel, Datum FROM veranstaltungen WHERE Datum>='2027-01-01' ORDER BY Datum;",
+      "orderSensitive": true
+    },
+    {
+      "id": "o18",
+      "chapter": "order",
+      "title": "Bereiche ausschließen und zweistufig sortieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "9 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie MitarbeiterID, Nachname und Bereich aller Mitarbeitenden aus, deren Bereich <strong>nicht Service</strong> ist. Sortieren Sie nach Bereich und innerhalb des Bereichs nach Nachname.",
+      "expectedSql": "SELECT MitarbeiterID, Nachname, Bereich FROM mitarbeitende WHERE NOT Bereich='Service' ORDER BY Bereich, Nachname;",
+      "solution": "SELECT MitarbeiterID, Nachname, Bereich FROM mitarbeitende WHERE NOT Bereich='Service' ORDER BY Bereich, Nachname;",
+      "orderSensitive": true
+    },
+    {
+      "id": "o19",
+      "chapter": "order",
+      "title": "Kostenpflichtige Events systematisch ordnen",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "17 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Erstellen Sie ohne Gerüst eine Übersicht mit <strong>EventID, Titel, Kategorie und Preis</strong> für alle nicht kostenlosen Veranstaltungen. Sortieren Sie zuerst alphabetisch nach Kategorie und innerhalb derselben Kategorie <strong>absteigend nach Preis</strong>.",
+      "expectedSql": "SELECT EventID, Titel, Kategorie, Preis FROM veranstaltungen WHERE NOT Preis=0 ORDER BY Kategorie, Preis DESC;",
+      "solution": "SELECT EventID, Titel, Kategorie, Preis FROM veranstaltungen WHERE NOT Preis=0 ORDER BY Kategorie, Preis DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "o20",
+      "chapter": "order",
+      "title": "Offene Buchungsfälle priorisieren",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "7 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Die Buchhaltung möchte alle Buchungen sehen, deren Status <strong>nicht bezahlt</strong> ist. Geben Sie BuchungID, AnzahlTickets und Status aus. Sortieren Sie zuerst nach Status und innerhalb desselben Status <strong>absteigend nach AnzahlTickets</strong>.",
+      "expectedSql": "SELECT BuchungID, AnzahlTickets, Status FROM buchungen WHERE NOT Status='bezahlt' ORDER BY Status, AnzahlTickets DESC;",
+      "solution": "SELECT BuchungID, AnzahlTickets, Status FROM buchungen WHERE NOT Status='bezahlt' ORDER BY Status, AnzahlTickets DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "l17",
+      "chapter": "logic",
+      "title": "Klammern bei AND und OR",
+      "afb": "I",
+      "type": "single",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "Warum sind Klammern bei gemischten AND-/OR-Bedingungen häufig sinnvoll?",
+      "options": [
+        [
+          "A",
+          "Sie machen die gewünschte logische Verknüpfung eindeutig."
+        ],
+        [
+          "B",
+          "Sie ersetzen FROM."
+        ],
+        [
+          "C",
+          "Sie sortieren die Ergebnistabelle."
+        ],
+        [
+          "D",
+          "Sie machen aus SELECT automatisch UPDATE."
+        ]
+      ],
+      "correct": [
+        "A"
+      ],
+      "solution": "Klammern legen eindeutig fest, welche Bedingungen logisch zusammengehören."
+    },
+    {
+      "id": "l18",
+      "chapter": "logic",
+      "title": "LIKE-Muster für Firmenendung",
+      "afb": "I",
+      "type": "single",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "Welches LIKE-Muster findet Namen, die auf <strong>GmbH</strong> enden?",
+      "options": [
+        [
+          "A",
+          "'%GmbH'"
+        ],
+        [
+          "B",
+          "'GmbH%'"
+        ],
+        [
+          "C",
+          "'%GmbH%'"
+        ],
+        [
+          "D",
+          "'GmbH'"
+        ]
+      ],
+      "correct": [
+        "A"
+      ],
+      "solution": "<code>'%GmbH'</code> erlaubt beliebige Zeichen vor der Endung GmbH."
+    },
+    {
+      "id": "l19",
+      "chapter": "logic",
+      "title": "Kategorie, Preis und Sortierung kombinieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "4 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie EventID, Titel, Kategorie und Preis aller Veranstaltungen aus, die zur Kategorie <strong>Tech ODER Gaming</strong> gehören und <strong>unter 15 €</strong> kosten. Sortieren Sie aufsteigend nach Preis.",
+      "expectedSql": "SELECT EventID, Titel, Kategorie, Preis FROM veranstaltungen WHERE (Kategorie='Tech' OR Kategorie='Gaming') AND Preis<15 ORDER BY Preis;",
+      "solution": "SELECT EventID, Titel, Kategorie, Preis FROM veranstaltungen WHERE (Kategorie='Tech' OR Kategorie='Gaming') AND Preis<15 ORDER BY Preis;",
+      "orderSensitive": true
+    },
+    {
+      "id": "l20",
+      "chapter": "logic",
+      "title": "Leipziger Organisationen filtern",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "4 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie KundenID, Name und Stadt aller Leipziger Kunden aus, deren Kundentyp <strong>Firma ODER Verein</strong> ist. Sortieren Sie alphabetisch nach Name.",
+      "expectedSql": "SELECT KundenID, Name, Stadt FROM kunden WHERE Stadt='Leipzig' AND (Kundentyp='Firma' OR Kundentyp='Verein') ORDER BY Name;",
+      "solution": "SELECT KundenID, Name, Stadt FROM kunden WHERE Stadt='Leipzig' AND (Kundentyp='Firma' OR Kundentyp='Verein') ORDER BY Name;",
+      "orderSensitive": true
+    },
+    {
+      "id": "l21",
+      "chapter": "logic",
+      "title": "Zwei Textmuster kombinieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "2 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie EventID und Titel aller Veranstaltungen aus, deren Titel <strong>Lab ODER Workshop</strong> enthält. Sortieren Sie alphabetisch nach Titel.",
+      "expectedSql": "SELECT EventID, Titel FROM veranstaltungen WHERE Titel LIKE '%Lab%' OR Titel LIKE '%Workshop%' ORDER BY Titel;",
+      "solution": "SELECT EventID, Titel FROM veranstaltungen WHERE Titel LIKE '%Lab%' OR Titel LIKE '%Workshop%' ORDER BY Titel;",
+      "orderSensitive": true
+    },
+    {
+      "id": "l22",
+      "chapter": "logic",
+      "title": "NOT, LIKE und Sortierung verbinden",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "15 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie EventID, Titel und Kategorie aller Veranstaltungen aus, die <strong>nicht Gaming</strong> sind und deren Titel den Buchstaben <strong>a</strong> enthält. Sortieren Sie nach Kategorie und Titel.",
+      "expectedSql": "SELECT EventID, Titel, Kategorie FROM veranstaltungen WHERE NOT Kategorie='Gaming' AND Titel LIKE '%a%' ORDER BY Kategorie, Titel;",
+      "solution": "SELECT EventID, Titel, Kategorie FROM veranstaltungen WHERE NOT Kategorie='Gaming' AND Titel LIKE '%a%' ORDER BY Kategorie, Titel;",
+      "orderSensitive": true
+    },
+    {
+      "id": "l23",
+      "chapter": "logic",
+      "title": "Mehrere frühere Befehle in einer Abfrage",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Erstellen Sie ohne Gerüst eine Liste mit KundenID, Name und Stadt für Kunden aus <strong>Leipzig ODER Dresden</strong>, die <strong>nicht privat</strong> sind. Sortieren Sie zuerst nach Stadt und danach nach Name.",
+      "expectedSql": "SELECT KundenID, Name, Stadt FROM kunden WHERE (Stadt='Leipzig' OR Stadt='Dresden') AND NOT Kundentyp='Privat' ORDER BY Stadt, Name;",
+      "solution": "SELECT KundenID, Name, Stadt FROM kunden WHERE (Stadt='Leipzig' OR Stadt='Dresden') AND NOT Kundentyp='Privat' ORDER BY Stadt, Name;",
+      "orderSensitive": true
+    },
+    {
+      "id": "l24",
+      "chapter": "logic",
+      "title": "Komplexe Geschäftsanfrage vollständig lösen",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "4 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Die Geschäftsleitung sucht <strong>Business- oder Karriereveranstaltungen</strong> mit einem Preis von höchstens 10 €. Geben Sie EventID, Titel und Preis aus und sortieren Sie nach Preis und anschließend nach Titel. Schreiben Sie das vollständige Statement selbstständig.",
+      "expectedSql": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE (Kategorie='Business' OR Kategorie='Karriere') AND Preis<=10 ORDER BY Preis, Titel;",
+      "solution": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE (Kategorie='Business' OR Kategorie='Karriere') AND Preis<=10 ORDER BY Preis, Titel;",
+      "orderSensitive": true
+    },
+    {
+      "id": "bj1",
+      "chapter": "join",
+      "bonus": true,
+      "title": "Was macht INNER JOIN?",
+      "afb": "II",
+      "type": "single",
+      "rowHint": "Bonus · Theorieaufgabe",
+      "prompt": "Welche Aussage beschreibt <code>INNER JOIN</code> korrekt?",
+      "options": [
+        [
+          "A",
+          "Es verbindet passende Zeilen aus mehreren Tabellen über eine Join-Bedingung."
+        ],
+        [
+          "B",
+          "Es löscht automatisch alle Fremdschlüssel."
+        ],
+        [
+          "C",
+          "Es sortiert zwei Tabellen unabhängig voneinander."
+        ],
+        [
+          "D",
+          "Es funktioniert nur mit einer einzigen Tabelle."
+        ]
+      ],
+      "correct": [
+        "A"
+      ],
+      "solution": "INNER JOIN kombiniert Zeilen aus mehreren Tabellen, wenn die in der ON-Bedingung verglichenen Werte zueinander passen."
+    },
+    {
+      "id": "bj2",
+      "chapter": "join",
+      "bonus": true,
+      "title": "Schlüsselbeziehungen zuordnen",
+      "afb": "II",
+      "type": "drag",
+      "rowHint": "Bonus · Theorieaufgabe",
+      "prompt": "Ordnen Sie jeder Tabellenverbindung die passende Schlüsselbedingung zu.",
+      "pairs": [
+        [
+          "veranstaltungen ↔ orte",
+          "veranstaltungen.OrtID = orte.OrtID"
+        ],
+        [
+          "buchungen ↔ kunden",
+          "buchungen.KundenID = kunden.KundenID"
+        ],
+        [
+          "buchungen ↔ veranstaltungen",
+          "buchungen.EventID = veranstaltungen.EventID"
+        ]
+      ],
+      "solution": "veranstaltungen ↔ orte über OrtID; buchungen ↔ kunden über KundenID; buchungen ↔ veranstaltungen über EventID."
+    },
+    {
+      "id": "bj3",
+      "chapter": "join",
+      "bonus": true,
+      "title": "Veranstaltungen mit Veranstaltungsort",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "Bonus · 20 Ergebniszeilen",
+      "starter": "SELECT v.EventID, v.Titel, o.Bezeichnung, o.Stadt\nFROM veranstaltungen v\nINNER JOIN orte o\n  ON ;",
+      "prompt": "Vervollständigen Sie den INNER JOIN zwischen <code>veranstaltungen</code> und <code>orte</code>.",
+      "expectedSql": "SELECT v.EventID, v.Titel, o.Bezeichnung, o.Stadt FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID;",
+      "solution": "SELECT v.EventID, v.Titel, o.Bezeichnung, o.Stadt FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID;"
+    },
+    {
+      "id": "bj4",
+      "chapter": "join",
+      "bonus": true,
+      "title": "Buchungen mit Kundennamen",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "Bonus · 32 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie BuchungID, Kundenname und AnzahlTickets aus. Verbinden Sie dafür <code>buchungen</code> mit <code>kunden</code>.",
+      "expectedSql": "SELECT b.BuchungID, k.Name, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID;",
+      "solution": "SELECT b.BuchungID, k.Name, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID;"
+    },
+    {
+      "id": "bj5",
+      "chapter": "join",
+      "bonus": true,
+      "title": "JOIN mit WHERE und ORDER BY",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "Bonus · 3 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie Titel, Veranstaltungsort und Preis aller <strong>Tech-Veranstaltungen</strong> aus. Verbinden Sie Veranstaltungen und Orte und sortieren Sie nach Preis.",
+      "expectedSql": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
+      "solution": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
+      "orderSensitive": true
+    },
+    {
+      "id": "bj6",
+      "chapter": "join",
+      "bonus": true,
+      "title": "Drei Tabellen verbinden",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "Bonus · 32 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie BuchungID, Kundenname, Veranstaltungstitel und AnzahlTickets aus. Verbinden Sie dafür <code>buchungen</code>, <code>kunden</code> und <code>veranstaltungen</code>.",
+      "expectedSql": "SELECT b.BuchungID, k.Name, v.Titel, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID;",
+      "solution": "SELECT b.BuchungID, k.Name, v.Titel, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID;"
+    },
+    {
+      "id": "bj7",
+      "chapter": "join",
+      "bonus": true,
+      "title": "Fehlerhafte ON-Bedingung korrigieren",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "Bonus · 24 Ergebniszeilen",
+      "starter": "SELECT v.Titel, m.Vorname, m.Nachname, e.Rolle\nFROM einsaetze e\nINNER JOIN veranstaltungen v ON e.MitarbeiterID = v.EventID\nINNER JOIN mitarbeitende m ON e.EventID = m.MitarbeiterID;",
+      "prompt": "Die Abfrage verbindet die richtigen Tabellen, aber die Schlüssel wurden in den ON-Bedingungen vertauscht. Korrigieren Sie den Befehl vollständig.",
+      "expectedSql": "SELECT v.Titel, m.Vorname, m.Nachname, e.Rolle FROM einsaetze e INNER JOIN veranstaltungen v ON e.EventID=v.EventID INNER JOIN mitarbeitende m ON e.MitarbeiterID=m.MitarbeiterID;",
+      "solution": "SELECT v.Titel, m.Vorname, m.Nachname, e.Rolle FROM einsaetze e INNER JOIN veranstaltungen v ON e.EventID=v.EventID INNER JOIN mitarbeitende m ON e.MitarbeiterID=m.MitarbeiterID;"
+    },
+    {
+      "id": "bj8",
+      "chapter": "join",
+      "bonus": true,
+      "title": "Großbuchungen mit Namen und Event",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "Bonus · 5 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie Kundenname, Veranstaltungstitel und AnzahlTickets für <strong>bezahlte Buchungen mit mindestens 8 Tickets</strong> aus. Sortieren Sie absteigend nach AnzahlTickets.",
+      "expectedSql": "SELECT k.Name, v.Titel, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
+      "solution": "SELECT k.Name, v.Titel, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "bj9",
+      "chapter": "join",
+      "bonus": true,
+      "title": "Ausgabetabelle mit INNER JOIN rekonstruieren",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "Bonus · 3 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Erzeugen Sie die folgende Tabelle durch einen INNER JOIN zwischen Veranstaltungen und Orten. Mehrere fachlich gleichwertige Lösungen sind möglich.<div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>Titel</th><th>Bezeichnung</th><th>Preis</th></tr></thead><tbody><tr><td>Tech Repair Café</td><td>Westbad</td><td>4</td></tr><tr><td>Code &amp; Coffee</td><td>Westbad</td><td>6.5</td></tr><tr><td>AI Basics Workshop</td><td>Kongresshalle</td><td>11</td></tr></tbody></table></div></div>",
+      "expectedSql": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
+      "solution": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
+      "orderSensitive": true
+    },
+    {
+      "id": "bj10",
+      "chapter": "join",
+      "bonus": true,
+      "title": "Einsatzdaten aus drei Tabellen",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "Bonus · 10 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie Veranstaltungstitel, Vorname, Nachname, Stunden und Rolle aller Einsätze mit <strong>mindestens 5 Stunden</strong> aus. Verbinden Sie <code>einsaetze</code>, <code>veranstaltungen</code> und <code>mitarbeitende</code>. Sortieren Sie absteigend nach Stunden und anschließend nach Titel.",
+      "expectedSql": "SELECT v.Titel, m.Vorname, m.Nachname, e.Stunden, e.Rolle FROM einsaetze e INNER JOIN veranstaltungen v ON e.EventID=v.EventID INNER JOIN mitarbeitende m ON e.MitarbeiterID=m.MitarbeiterID WHERE e.Stunden>=5 ORDER BY e.Stunden DESC, v.Titel;",
+      "solution": "SELECT v.Titel, m.Vorname, m.Nachname, e.Stunden, e.Rolle FROM einsaetze e INNER JOIN veranstaltungen v ON e.EventID=v.EventID INNER JOIN mitarbeitende m ON e.MitarbeiterID=m.MitarbeiterID WHERE e.Stunden>=5 ORDER BY e.Stunden DESC, v.Titel;",
+      "orderSensitive": true
+    },
+    {
+      "id": "bj11",
+      "chapter": "join",
+      "bonus": true,
+      "title": "JOIN mit bisheriger Filterlogik kombinieren",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "Bonus · 7 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie Kundenname, Veranstaltungstitel und Buchungsstatus für Buchungen aus, bei denen der Kunde in <strong>Leipzig</strong> wohnt und die Veranstaltung zur Kategorie <strong>Tech ODER Gaming</strong> gehört. Sortieren Sie nach Kundenname und Titel.",
+      "expectedSql": "SELECT k.Name, v.Titel, b.Status FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID WHERE k.Stadt='Leipzig' AND (v.Kategorie='Tech' OR v.Kategorie='Gaming') ORDER BY k.Name, v.Titel;",
+      "solution": "SELECT k.Name, v.Titel, b.Status FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID WHERE k.Stadt='Leipzig' AND (v.Kategorie='Tech' OR v.Kategorie='Gaming') ORDER BY k.Name, v.Titel;",
+      "orderSensitive": true
+    },
+    {
+      "id": "bj12",
+      "chapter": "join",
+      "bonus": true,
+      "title": "Vier Tabellen · vollständige Transferabfrage",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "Bonus · 5 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Erstellen Sie eine vollständige Abfrage mit vier Tabellen. Gesucht sind <strong>bezahlte Buchungen mit mindestens 8 Tickets</strong>. Geben Sie Kundenname, Veranstaltungstitel, Veranstaltungsort und AnzahlTickets aus und sortieren Sie absteigend nach AnzahlTickets.",
+      "expectedSql": "SELECT k.Name, v.Titel, o.Bezeichnung, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID INNER JOIN orte o ON v.OrtID=o.OrtID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
+      "solution": "SELECT k.Name, v.Titel, o.Bezeichnung, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID INNER JOIN orte o ON v.OrtID=o.OrtID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
+      "orderSensitive": true
+    },
+    {
       "id": "t1",
       "chapter": "test",
       "title": "Test · SELECT und FROM",
@@ -1703,6 +2310,211 @@ window.SQL_COURSE = {
       "verifySql": "SELECT EventID,Kategorie,Preis FROM veranstaltungen ORDER BY EventID;",
       "rowHint": "2 Datensatz/Datensätze werden geändert",
       "isTest": true
+    },
+    {
+      "id": "t13",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · Klauselreihenfolge",
+      "afb": "I",
+      "type": "single",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "Welche Reihenfolge ist bei einer gefilterten und sortierten SELECT-Abfrage korrekt?",
+      "options": [
+        [
+          "A",
+          "SELECT → FROM → WHERE → ORDER BY"
+        ],
+        [
+          "B",
+          "FROM → ORDER BY → SELECT → WHERE"
+        ],
+        [
+          "C",
+          "WHERE → SELECT → FROM → ORDER BY"
+        ],
+        [
+          "D",
+          "SELECT → ORDER BY → FROM → WHERE"
+        ]
+      ],
+      "correct": [
+        "A"
+      ],
+      "solution": "SELECT → FROM → WHERE → ORDER BY."
+    },
+    {
+      "id": "t14",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · NOT",
+      "afb": "I",
+      "type": "single",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "Welche Wirkung hat <code>NOT</code> in einer WHERE-Bedingung?",
+      "options": [
+        [
+          "A",
+          "Es kehrt die Wahrheitsbedingung um."
+        ],
+        [
+          "B",
+          "Es sortiert absteigend."
+        ],
+        [
+          "C",
+          "Es verbindet zwei Tabellen."
+        ],
+        [
+          "D",
+          "Es benennt eine Spalte um."
+        ]
+      ],
+      "correct": [
+        "A"
+      ],
+      "solution": "NOT verneint bzw. kehrt die Bedingung um."
+    },
+    {
+      "id": "t15",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · LIKE-Wildcard am Ende",
+      "afb": "I",
+      "type": "tf",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "Das Muster <code>'Code%'</code> findet Textwerte, die mit „Code“ beginnen.",
+      "correct": [
+        "true"
+      ],
+      "solution": "Richtig. % steht hier für beliebig viele nachfolgende Zeichen."
+    },
+    {
+      "id": "t16",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · Datumsfilter vollständig schreiben",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "8 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie EventID, Titel und Datum aller Veranstaltungen ab dem 01.03.2027 aus.",
+      "expectedSql": "SELECT EventID, Titel, Datum FROM veranstaltungen WHERE Datum>='2027-03-01';",
+      "solution": "SELECT EventID, Titel, Datum FROM veranstaltungen WHERE Datum>='2027-03-01';"
+    },
+    {
+      "id": "t17",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · WHERE, NOT und Sortierung",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "14 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie KundenID, Name und Stadt aller Kunden aus, die nicht in Leipzig wohnen. Sortieren Sie nach Stadt und Name.",
+      "expectedSql": "SELECT KundenID, Name, Stadt FROM kunden WHERE NOT Stadt='Leipzig' ORDER BY Stadt, Name;",
+      "solution": "SELECT KundenID, Name, Stadt FROM kunden WHERE NOT Stadt='Leipzig' ORDER BY Stadt, Name;",
+      "orderSensitive": true
+    },
+    {
+      "id": "t18",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · Preisfilter und ORDER BY",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "10 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie EventID, Titel und Preis aller Veranstaltungen unter 10 € aus. Sortieren Sie absteigend nach Preis.",
+      "expectedSql": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis<10 ORDER BY Preis DESC;",
+      "solution": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis<10 ORDER BY Preis DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "t19",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · LIKE und Sortierung",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "1 Ergebniszeile",
+      "starter": "",
+      "prompt": "Geben Sie EventID und Titel aller Veranstaltungen aus, deren Titel <strong>Open</strong> enthält. Sortieren Sie nach Titel.",
+      "expectedSql": "SELECT EventID, Titel FROM veranstaltungen WHERE Titel LIKE '%Open%' ORDER BY Titel;",
+      "solution": "SELECT EventID, Titel FROM veranstaltungen WHERE Titel LIKE '%Open%' ORDER BY Titel;",
+      "orderSensitive": true
+    },
+    {
+      "id": "t20",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · AND, OR und frühere Befehle",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "4 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie EventID, Titel, Kategorie und Preis für Tech- oder Gaming-Veranstaltungen unter 15 € aus. Sortieren Sie nach Kategorie und Preis.",
+      "expectedSql": "SELECT EventID, Titel, Kategorie, Preis FROM veranstaltungen WHERE (Kategorie='Tech' OR Kategorie='Gaming') AND Preis<15 ORDER BY Kategorie, Preis;",
+      "solution": "SELECT EventID, Titel, Kategorie, Preis FROM veranstaltungen WHERE (Kategorie='Tech' OR Kategorie='Gaming') AND Preis<15 ORDER BY Kategorie, Preis;",
+      "orderSensitive": true
+    },
+    {
+      "id": "t21",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · Organisationskunden",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "4 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie KundenID, Name und Stadt aller Leipziger Kunden aus, die nicht privat sind. Sortieren Sie nach Name.",
+      "expectedSql": "SELECT KundenID, Name, Stadt FROM kunden WHERE Stadt='Leipzig' AND NOT Kundentyp='Privat' ORDER BY Name;",
+      "solution": "SELECT KundenID, Name, Stadt FROM kunden WHERE Stadt='Leipzig' AND NOT Kundentyp='Privat' ORDER BY Name;",
+      "orderSensitive": true
+    },
+    {
+      "id": "t22",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · Komplexe Ausgabetabelle rekonstruieren",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "3 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Erzeugen Sie ohne Gerüst die folgende Ergebnistabelle. Mehrere fachlich gleichwertige SQL-Befehle sind möglich.<div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>EventID</th><th>Titel</th><th>Datum</th></tr></thead><tbody><tr><td>9</td><td>Leipzig Startup Pitch</td><td>2027-02-06</td></tr><tr><td>13</td><td>Job Dating Wirtschaft</td><td>2027-03-05</td></tr><tr><td>18</td><td>Local Brands Pop-up</td><td>2027-05-08</td></tr></tbody></table></div></div>",
+      "expectedSql": "SELECT EventID, Titel, Datum FROM veranstaltungen WHERE (Kategorie='Business' OR Kategorie='Karriere') AND Datum>='2027-01-01' ORDER BY Datum;",
+      "solution": "SELECT EventID, Titel, Datum FROM veranstaltungen WHERE (Kategorie='Business' OR Kategorie='Karriere') AND Datum>='2027-01-01' ORDER BY Datum;",
+      "orderSensitive": true
+    },
+    {
+      "id": "t23",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · Daten gezielt aktualisieren",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "2 Datensatz/Datensätze werden geändert",
+      "starter": "",
+      "prompt": "Erhöhen Sie die Preise aller Veranstaltungen der Kategorie <strong>Food</strong> um 1 €. Schreiben Sie den vollständigen UPDATE-Befehl.",
+      "expectedSql": "UPDATE veranstaltungen SET Preis=Preis+1 WHERE Kategorie='Food';",
+      "solution": "UPDATE veranstaltungen SET Preis=Preis+1 WHERE Kategorie='Food';",
+      "mode": "mutation",
+      "verifySql": "SELECT EventID,Kategorie,Preis FROM veranstaltungen ORDER BY EventID;"
+    },
+    {
+      "id": "t24",
+      "chapter": "test",
+      "isTest": true,
+      "title": "Test · Datensatz gezielt löschen",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "1 Datensatz/Datensätze werden gelöscht",
+      "starter": "",
+      "prompt": "Löschen Sie alle Buchungen mit dem Status <strong>storniert</strong>.",
+      "expectedSql": "DELETE FROM buchungen WHERE Status='storniert';",
+      "solution": "DELETE FROM buchungen WHERE Status='storniert';",
+      "mode": "mutation",
+      "verifySql": "SELECT * FROM buchungen ORDER BY BuchungID;"
     }
   ],
   "bonusTasks": [
@@ -1902,6 +2714,18 @@ window.SQL_COURSE = {
     [
       "Attribut",
       "Eigenschaft; im ER-Modell als Oval und im Relationenmodell als Spalte dargestellt."
+    ],
+    [
+      "INNER JOIN",
+      "Verbindet Zeilen aus mehreren Tabellen und gibt nur Datensätze aus, bei denen die Join-Bedingung auf beiden Seiten passt."
+    ],
+    [
+      "ON",
+      "Legt bei einem JOIN fest, welche Spalten bzw. Schlüsselwerte miteinander verglichen werden."
+    ],
+    [
+      "Tabellenalias",
+      "Kurzer Ersatzname für eine Tabelle, z. B. b für buchungen. Aliase machen JOIN-Abfragen kompakter und eindeutiger."
     ]
   ],
   "shop": [
