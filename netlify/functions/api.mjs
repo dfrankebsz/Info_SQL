@@ -1,6 +1,8 @@
 import { getStore } from '@netlify/blobs';
 import crypto from 'node:crypto';
 
+const regularTaskIds = new Set(["d1", "d2", "d3", "d4", "d5", "d6", "m1", "m2", "m3", "m4", "m5", "m6", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8", "w9", "w10", "w11", "w12", "w13", "w14", "o1", "o2", "o3", "o4", "o5", "o6", "o7", "o8", "o9", "o10", "o11", "o12", "l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8", "l9", "l10", "l11", "l12", "l13", "l14", "l15", "l16", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "w15", "w16", "w17", "w18", "w19", "w20", "w21", "w22", "o13", "o14", "o15", "o16", "o17", "o18", "o19", "o20", "l17", "l18", "l19", "l20", "l21", "l22", "l23", "l24"]);
+
 const REGION = process.env.BLOBS_REGION || 'eu-central-1';
 const users = getStore({ name: 'sqlq-users', region: REGION });
 const classes = getStore({ name: 'sqlq-classes', region: REGION });
@@ -39,7 +41,7 @@ async function authenticate(token){
   if(!token) throw Object.assign(new Error('Nicht angemeldet.'),{status:401});
   const sk=sessionKey(token), s=await getJSON(sessions,sk);
   if(!s || s.expiresAt<now()){ if(s) await sessions.delete(sk); throw Object.assign(new Error('Sitzung abgelaufen. Bitte erneut anmelden.'),{status:401}); }
-  const u=await getJSON(users,s.userKey); if(!u) throw Object.assign(new Error('Nutzerkonto nicht gefunden.'),{status:401});
+  const u=await getJSON(users,s.userKey); if(!u || u.userId!==s.userId) throw Object.assign(new Error('Nutzerkonto nicht gefunden.'),{status:401});
   return {session:s,user:u,userKey:s.userKey,sessionKey:sk};
 }
 async function revokeUserSessions(userId){
@@ -97,14 +99,14 @@ export default async (req) => {
       const {user:teacher}=await authenticate(body.token); if(teacher.role!=='teacher') return json({error:'Nur Lehrkräfte dürfen diese Funktion verwenden.'},403);
       if(action==='teacherList'){
         const {blobs}=await users.list({prefix:`u/${teacher.classSlug}/`}); const students=[];
-        for(const b of blobs){ const u=await getJSON(users,b.key); if(!u||u.role!=='student') continue; const p=await getJSON(progressStore,progressKey(u.classSlug,u.userId))||{}; const completed=p.completed||{}; const done=Object.keys(completed).filter(k=>completed[k]&&!k.startsWith('b')).length; const testDone=Object.keys(completed).filter(k=>/^t\d+$/.test(k)&&completed[k]).length; students.push({userId:u.userId,nickname:u.nickname,done,testDone,xp:p.xp||0,updatedAt:p.updatedAt||null}); }
+        for(const b of blobs){ const u=await getJSON(users,b.key); if(!u||u.role!=='student') continue; const p=await getJSON(progressStore,progressKey(u.classSlug,u.userId))||{}; const completed=p.completed||{}; const done=Object.keys(completed).filter(k=>regularTaskIds.has(k)&&completed[k]).length; const testDone=Object.keys(completed).filter(k=>/^ft\d+$/.test(k)&&completed[k]).length; const test2Done=Object.keys(completed).filter(k=>/^ftb\d+$/.test(k)&&completed[k]).length; students.push({userId:u.userId,nickname:u.nickname,done,testDone,test2Done,xp:p.xp||0,updatedAt:p.updatedAt||null}); }
         students.sort((a,b)=>a.nickname.localeCompare(b.nickname,'de')); return json({students});
       }
       if(action==='teacherResetClass'){
-        const {blobs}=await progressStore.list({prefix:`p/${teacher.classSlug}/`}); for(const b of blobs) await progressStore.delete(b.key); return json({ok:true,deleted:blobs.length});
+        const {blobs}=await users.list({prefix:`u/${teacher.classSlug}/`});let deleted=0;for(const b of blobs){const u=await getJSON(users,b.key);if(u?.role==='student'){await revokeUserSessions(u.userId);await progressStore.delete(progressKey(u.classSlug,u.userId));deleted++;}}return json({ok:true,deleted});
       }
       const {u,key}=await getTargetStudent(teacher,body.userId);
-      if(action==='teacherResetProgress'){ await progressStore.delete(progressKey(u.classSlug,u.userId)); return json({ok:true}); }
+      if(action==='teacherResetProgress'){ await revokeUserSessions(u.userId); await progressStore.delete(progressKey(u.classSlug,u.userId)); return json({ok:true}); }
       if(action==='teacherDeleteUser'){ await progressStore.delete(progressKey(u.classSlug,u.userId)); await users.delete(key); await revokeUserSessions(u.userId); return json({ok:true}); }
       if(action==='teacherResetPassword'){
         if(!validText(body.password,6,200)) return json({error:'Das neue Passwort muss mindestens 6 Zeichen lang sein.'},400);

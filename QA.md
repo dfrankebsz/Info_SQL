@@ -1,37 +1,22 @@
-# Qualitätssicherung
+# Qualitätssicherung · Version 2.4
+Stand: 27.11.2026
 
-Stand: 20.11.2026
+## Inhalte und Datenbank
+- 100 reguläre Kursaufgaben (25/50/25 AFB), 13 Aufgaben im freiwilligen INNER-JOIN-Kapitel und 8 zusätzliche Bonusmissionen.
+- 36 MoveNow-Aufgaben und 36 RepairPoint-Aufgaben (je 9/18/9 AFB, je 33 SQL-Aufgaben). Keine JOIN-Aufgabe in einem der beiden Abschlusstests.
+- 193 Aufgaben insgesamt. 148 SQL-Musterlösungen: 82 EventHub, 33 MoveNow, 33 RepairPoint. Alle mit Python-SQLite ausgeführt, Ergebnis-/Änderungszahlen abgeglichen; Fremdschlüssel nach Mutationen geprüft.
+- 17 vorgegebene Ausgabetabellen gegen die tatsächlichen Musterabfragen abgeglichen. Keine Abweichung festgestellt.
+- Eindeutige Aufgaben-IDs, bisherige IDs unverändert, je Test fünf Tabellen. Angegebene Tabellengrößen entsprechen den Seed-Daten.
+- Bei 14 Sortieraufgaben mit Gleichständen werden alternative Reihenfolgen innerhalb gleichwertiger Sortiergruppen zugelassen. Bei explizit vorgegebenen Ausgabetabellen bleibt die Reihenfolge verbindlich, sofern die Aufgabe eine Reihenfolge verlangt.
+- Vollständige Zustandsprüfung bei UPDATE/DELETE statt bloßer Prüfung einzelner Spalten; unabhängige Ausgangsdatenbank je Aufgabenversuch.
 
-- 100 reguläre Kursaufgaben: 25 × AFB I, 50 × AFB II, 25 × AFB III
-- Kapitel 4 WHERE: 22 Aufgaben
-- Kapitel 5 ORDER BY / NOT: 20 Aufgaben
-- Kapitel 6 LIKE / AND / OR: 24 Aufgaben
-- Bonuskapitel INNER JOIN: 13 Aufgaben, ausschließlich AFB II/III
-- zusätzliche 8 Bonusmissionen, ausschließlich AFB II/III
-- Abschlusstest vollständig auf neue Transferdatenbank **MoveNow Leipzig** umgestellt
-- 36 reguläre Testaufgaben: 9 × AFB I, 18 × AFB II, 9 × AFB III
-- MoveNow-Datenbestand: 20 Kunden, 6 Stationen, 24 Fahrräder, 32 Ausleihen, 18 Wartungen
-- MoveNow wird vor dem Test über ein eigenes ER-Modell in Chen-Notation und ein eigenes Relationenmodell eingeführt
-- eigenes MoveNow-SQL-Labor mit Tabellenbrowser und Reset-Funktion im Abschlusstest
-- EventHub und MoveNow werden als getrennte SQLite-Instanzen geladen; Testaufgaben werden ausschließlich gegen `public/test-seed.sql` geprüft
-- 115 ausführbare SQL-Aufgaben insgesamt
-- alle SQL-Musterlösungen beider Datenbanken automatisiert ausgeführt
-- alle angekündigten Ergebnis- und Änderungszahlen mit dem jeweiligen Seed-Datenbestand abgeglichen
-- Testaufgaben enthalten einfache Abfragen, kumulative Filter-/Sortieraufgaben, Fehlerkorrekturen, Ergebnisrekonstruktionen sowie UPDATE/DELETE-Transfers
-- INNER JOIN kommt ausschließlich im Bonuskapitel vor und ist kein Bestandteil des Abschlusstests
-- INNER-JOIN-Aufgaben des Bonuskapitels mit Zwei-, Drei- und Vier-Tabellen-Verknüpfungen erfolgreich gegen SQLite geprüft
-- Tabellenaliase werden zunächst ohne Kürzel, danach explizit mit `AS` eingeführt; Bedeutung von `b.`, `k.`, `v.` usw. und der Punktnotation wird erklärt
-- Kapitel 4–6 enthalten zusätzliche kumulative Aufgaben, die frühere SQL-Klauseln kombinieren
-- spätere SQL-Aufgaben ohne vorgegebenes Befehlsgerüst vorhanden
-- Fehlerkorrektur-Aufgaben für SELECT/WHERE/ORDER BY/AND-OR/UPDATE/DELETE/JOIN enthalten
-- Aufgaben mit vorgegebenen Ausgabetabellen enthalten; automatische Prüfung vergleicht Ergebniswerte statt SQL-Wortlaut
-- drei Detektiv-Filterfälle gegen die erwarteten Trefferlisten geprüft
-- beide ER-Modelle in Chen-Notation: Rechtecke = Entitätstypen, Rauten = Beziehungen, Ovale = Attribute, Primärschlüssel unterstrichen
-- keine zusammengesetzten Schlüssel in den Übungsdatenbanken
-- keine Supabase-Laufzeitabhängigkeit
-- keine Zeitangaben im sichtbaren Kurs
-- JavaScript-Syntax von Frontend, Kursdaten, Netlify Function und Build-Script geprüft
-- Lehreransicht verwendet die dynamische Anzahl der regulären Finaltest-Aufgaben
-- Klassen-/Lehrerlogik aus Netlify Functions + Netlify Blobs beibehalten
+## Darstellung und Bedienung
+- Alle drei ER-Modelle neu als Chen-SVG erstellt; jede Entität, jedes Nicht-Fremdschlüsselattribut, Primärschlüsselunterstreichungen, Beziehungen und Kardinalitäten innerhalb des Zeichenbereichs. Fremdschlüssel werden in den Relationenübersichten erklärt. Die Vorgänge mit eigener ID sind als eigene Entitätstypen modelliert.
+- Alle Kursseiten in Chromium mit eingebettetem HTML, CSS und JavaScript aufgerufen. Beide Abschlusstests zeigen jeweils 36 Karten. Keine JavaScript-Seitenfehler beim Navigationstest.
+- Beide Test-ER-Modelle bei 1440 px vollständig sichtbar und visuell kontrolliert; bei 390 px alle drei Diagramme passend zur Breite. Zoom-Funktion und horizontales Verschieben in Chromium geprüft. Kein Überlauf der gesamten Seite bei 390 px. Laborschaltfläche in die Kopfzeile verschoben, damit sie Diagramme nicht überdeckt.
+- Lehrerzählung korrigiert, getrennte Fortschrittsanzeigen für beide Tests; mobile Navigation, Wiederaufnahme der zuletzt besuchten Ansicht und nach Status sortierter, reversibler Selbstcheck ergänzt.
+- JavaScript-Syntax für Frontend, Inhalte, SVG-Daten, Netlify Function und QA-Skript geprüft.
 
-Hinweis: Für einen vollständigen Live-Test der Login-/Blobs-Funktionen ist ein Netlify-Kontext (`netlify dev` oder Deployment) erforderlich.
+## Grenzen der Prüfung
+- npm-Registry war in der Erstellungsumgebung nicht erreichbar (EAI_AGAIN). Deshalb konnten die tatsächliche sql.js-WASM-Bibliothek und der Netlify-Blobs-Kontext hier nicht geladen werden. Die SQL-Prüfung erfolgte unabhängig mit nativem SQLite; die Browserprüfung erfolgte ohne die WASM-Laufzeit. Ein vollständiger End-to-End-Test von SQL-WASM, Anmeldung, Synchronisierung und Lehrerfunktionen muss nach dem Netlify-Deployment erfolgen.
+- `npm run qa` führt nach erfolgreicher Installation der Abhängigkeiten einen zusätzlichen Prüfablauf mit dem tatsächlich eingesetzten sql.js aus. Das Skript ist enthalten, konnte hier aufgrund der Registry-Sperre jedoch nicht ausgeführt werden.

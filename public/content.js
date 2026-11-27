@@ -1,9 +1,9 @@
 window.SQL_COURSE = {
   "meta": {
     "title": "SQL Quest Leipzig",
-    "subtitle": "EventHub-Datenbank · SQL Schritt für Schritt",
-    "version": "2.3.1",
-    "created": "20.11.2026"
+    "subtitle": "EventHub · MoveNow · RepairPoint",
+    "version": "2.4",
+    "created": "27.11.2026"
   },
   "chapters": [
     {
@@ -19,7 +19,7 @@ window.SQL_COURSE = {
       "icon": "🧭",
       "title": "2 · Die EventHub-Datenbank",
       "subtitle": "ER-Modell, Tabellen, Schlüssel und feste Kursdatenbank",
-      "intro": "<p>Jetzt sehen Sie die Datenbank, mit der Sie im gesamten Kurs arbeiten. Das <strong>ER-Modell</strong> zeigt Entitätstypen als <strong>Rechtecke</strong>, Beziehungen als <strong>Rauten</strong> und Attribute als <strong>Ovale</strong>. Primärschlüsselattribute sind unterstrichen.</p><p>Beim Übergang in das Relationenmodell werden aus Entitätstypen <strong>Tabellen</strong>, aus Attributen <strong>Spalten</strong> und aus n:m-Beziehungen eigene Beziehungstabellen. Aus <em>bucht</em> entsteht <strong>buchungen</strong>; aus <em>wird betreut von</em> entsteht <strong>einsaetze</strong>.</p>",
+      "intro": "<p>Jetzt sehen Sie die Datenbank, mit der Sie im gesamten Kurs arbeiten. Das <strong>ER-Modell</strong> zeigt Entitätstypen als <strong>Rechtecke</strong>, Beziehungen als <strong>Rauten</strong> und Attribute als <strong>Ovale</strong>. Primärschlüsselattribute sind unterstrichen.</p><p>Beim Übergang in das Relationenmodell werden aus Entitätstypen <strong>Tabellen</strong>, aus Attributen <strong>Spalten</strong> und aus n:m-Beziehungen eigene Beziehungstabellen. Aus <em>bucht</em> entsteht <strong>buchungen</strong>; aus <em>wird betreut von</em> entsteht <strong>einsaetze</strong>.</p><p>Die beiden Vorgänge <strong>BUCHUNG</strong> und <strong>EINSATZ</strong> sind im folgenden Modell als eigene Entitätstypen mit einer eigenen ID dargestellt. So ist erkennbar, welche Attribute zu einem einzelnen Vorgang gehören. Die ursprünglichen n:m-Beziehungen werden dadurch jeweils in zwei 1:n-Beziehungen aufgelöst.</p>",
       "videos": [
         [
           "W3Schools · SQL Introduction",
@@ -307,7 +307,7 @@ window.SQL_COURSE = {
       "title": "Vom Tabellenfilter zu SQL",
       "afb": "I",
       "type": "single",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Welche SQL-Klausel übernimmt später im Wesentlichen die Aufgabe eines Tabellenfilters?",
       "options": [
         [
@@ -338,7 +338,7 @@ window.SQL_COURSE = {
       "title": "Filterlogik beschreiben",
       "afb": "II",
       "type": "free",
-      "rowHint": "0 – Reflexionsaufgabe",
+      "rowHint": "Selbstkontrolle",
       "prompt": "Erklären Sie anhand eines der drei Fälle, warum eine einzige Filterbedingung häufig nicht ausreicht und weshalb die Bedingungen eindeutig miteinander verknüpft werden müssen.",
       "solution": "Bei realen Anfragen gelten oft mehrere Merkmale gleichzeitig. Beispielsweise reichen bei den Großbuchungen weder „bezahlt“ noch „mindestens 8 Tickets“ allein aus. Erst die Kombination aller Bedingungen liefert die gesuchten Datensätze. SQL bildet diese Logik später mit WHERE sowie AND/OR ab."
     },
@@ -348,7 +348,7 @@ window.SQL_COURSE = {
       "title": "Filterplan für die Geschäftsleitung",
       "afb": "III",
       "type": "free",
-      "rowHint": "3 erwartete Treffer",
+      "rowHint": "Selbstkontrolle",
       "prompt": "Die Geschäftsleitung sucht <strong>Business- oder Karriereveranstaltungen</strong>, die <strong>höchstens 10 €</strong> kosten und <strong>ab dem 01.01.2027</strong> stattfinden. Formulieren Sie einen präzisen Filterplan in Alltagssprache. Noch kein SQL.",
       "solution": "Filterplan: Kategorie ist Business ODER Karriere; UND Preis ≤ 10; UND Datum ≥ 2027-01-01. Damit bleiben EventID 9, 13 und 18 übrig."
     },
@@ -358,7 +358,7 @@ window.SQL_COURSE = {
       "title": "Vom ER-Modell zur Tabelle",
       "afb": "I",
       "type": "single",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Welche Zuordnung ist korrekt?",
       "options": [
         [
@@ -389,7 +389,7 @@ window.SQL_COURSE = {
       "title": "Grundbegriffe zuordnen",
       "afb": "I",
       "type": "drag",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Ordnen Sie die Begriffe zu.",
       "pairs": [
         [
@@ -413,7 +413,7 @@ window.SQL_COURSE = {
       "title": "Schlüssel in BUCHUNGEN",
       "afb": "II",
       "type": "multi",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Welche Aussagen zur Tabelle <code>buchungen</code> sind korrekt?",
       "options": [
         [
@@ -446,7 +446,7 @@ window.SQL_COURSE = {
       "title": "Warum entstehen BUCHUNGEN und EINSÄTZE?",
       "afb": "II",
       "type": "free",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Selbstkontrolle",
       "prompt": "Beschreiben Sie, warum aus den n:m-Beziehungen <em>bucht</em> und <em>wird betreut von</em> im Relationenmodell eigene Tabellen entstehen.",
       "solution": "n:m-Beziehungen können nicht durch einen einzelnen Fremdschlüssel in nur einer der beteiligten Tabellen vollständig abgebildet werden. Deshalb entstehen Beziehungstabellen mit Fremdschlüsseln zu beiden Seiten. Dort können außerdem Beziehungsattribute gespeichert werden."
     },
@@ -456,7 +456,7 @@ window.SQL_COURSE = {
       "title": "Beziehungsattribute erkennen",
       "afb": "II",
       "type": "multi",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Welche Attribute gehören fachlich zur konkreten Beziehung <em>bucht</em> zwischen Kunde und Veranstaltung?",
       "options": [
         [
@@ -489,7 +489,7 @@ window.SQL_COURSE = {
       "title": "Modell und SQL zusammendenken",
       "afb": "III",
       "type": "free",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Selbstkontrolle",
       "prompt": "Beurteilen Sie, weshalb es für spätere SQL-Abfragen wichtig ist, Primär- und Fremdschlüssel sowie die Beziehungen zwischen den Tabellen zu verstehen, auch wenn zunächst nur Abfragen innerhalb einer Tabelle geschrieben werden.",
       "solution": "Das Datenmodell zeigt, wo Informationen gespeichert sind und wie Tabellen zusammenhängen. Schon bei einfachen Abfragen muss die richtige Tabelle ausgewählt werden. Für spätere komplexere Auswertungen ist zusätzlich entscheidend, welche Schlüssel die Beziehungen zwischen Tabellen herstellen."
     },
@@ -499,7 +499,7 @@ window.SQL_COURSE = {
       "title": "Aufgabe von SELECT",
       "afb": "I",
       "type": "single",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Welche Aufgabe hat <code>SELECT</code>?",
       "options": [
         [
@@ -530,7 +530,7 @@ window.SQL_COURSE = {
       "title": "Grundsyntax ordnen",
       "afb": "I",
       "type": "sequence",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Bringen Sie die Bestandteile einer einfachen Abfrage in die richtige Reihenfolge.",
       "items": [
         "SELECT Titel, Preis",
@@ -689,7 +689,7 @@ window.SQL_COURSE = {
       "title": "Aufgabe von WHERE",
       "afb": "I",
       "type": "single",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Was bewirkt die WHERE-Klausel?",
       "options": [
         [
@@ -720,7 +720,7 @@ window.SQL_COURSE = {
       "title": "Textwerte korrekt notieren",
       "afb": "I",
       "type": "tf",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Die Bedingung <code>WHERE Kategorie = 'Tech'</code> verwendet für einen Textwert korrekt einfache Anführungszeichen.",
       "correct": [
         "true"
@@ -897,7 +897,7 @@ window.SQL_COURSE = {
       "title": "Standard-Sortierung",
       "afb": "I",
       "type": "single",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Wie sortiert <code>ORDER BY Preis</code> ohne weiteren Zusatz?",
       "options": [
         [
@@ -928,7 +928,7 @@ window.SQL_COURSE = {
       "title": "Klauseln in richtige Reihenfolge bringen",
       "afb": "I",
       "type": "sequence",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Ordnen Sie die Klauseln korrekt.",
       "items": [
         "SELECT *",
@@ -957,7 +957,27 @@ window.SQL_COURSE = {
       "expectedSql": "SELECT * FROM veranstaltungen ORDER BY Preis ASC;",
       "solution": "SELECT * FROM veranstaltungen ORDER BY Preis ASC;",
       "rowHint": "20 Ergebniszeilen",
-      "orderSensitive": true
+      "orderSensitive": true,
+      "orderGroups": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
     },
     {
       "id": "o4",
@@ -982,7 +1002,27 @@ window.SQL_COURSE = {
       "expectedSql": "SELECT * FROM veranstaltungen ORDER BY Preis DESC;",
       "solution": "SELECT * FROM veranstaltungen ORDER BY Preis DESC;",
       "rowHint": "20 Ergebniszeilen",
-      "orderSensitive": true
+      "orderSensitive": true,
+      "orderGroups": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ]
     },
     {
       "id": "o6",
@@ -1021,7 +1061,24 @@ window.SQL_COURSE = {
       "expectedSql": "SELECT Titel, Kategorie, Preis FROM veranstaltungen WHERE NOT Kategorie='Tech' ORDER BY Preis DESC;",
       "solution": "SELECT Titel, Kategorie, Preis FROM veranstaltungen WHERE NOT Kategorie='Tech' ORDER BY Preis DESC;",
       "rowHint": "17 Ergebniszeilen",
-      "orderSensitive": true
+      "orderSensitive": true,
+      "orderGroups": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ]
     },
     {
       "id": "o9",
@@ -1091,7 +1148,25 @@ window.SQL_COURSE = {
       "starter": "",
       "expectedSql": "SELECT EventID, Titel, Kategorie, Preis FROM veranstaltungen WHERE NOT Kategorie='Gaming' ORDER BY Kategorie, Preis DESC;",
       "solution": "SELECT EventID, Titel, Kategorie, Preis FROM veranstaltungen WHERE NOT Kategorie='Gaming' ORDER BY Kategorie, Preis DESC;",
-      "orderSensitive": true
+      "orderSensitive": true,
+      "orderGroups": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
     },
     {
       "id": "l1",
@@ -1099,7 +1174,7 @@ window.SQL_COURSE = {
       "title": "Wildcard verstehen",
       "afb": "I",
       "type": "single",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Wofür steht <code>%</code> in einem LIKE-Muster?",
       "options": [
         [
@@ -1130,7 +1205,7 @@ window.SQL_COURSE = {
       "title": "AND oder OR?",
       "afb": "I",
       "type": "single",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Welche Verknüpfung verwenden Sie, wenn <strong>beide</strong> Bedingungen erfüllt sein müssen?",
       "options": [
         [
@@ -1161,7 +1236,7 @@ window.SQL_COURSE = {
       "title": "Klammern bei gemischter Logik",
       "afb": "I",
       "type": "tf",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Bei gemischten AND-/OR-Bedingungen können Klammern nötig sein, um die gewünschte Logik eindeutig festzulegen.",
       "correct": [
         "true"
@@ -1353,7 +1428,7 @@ window.SQL_COURSE = {
       "title": "UPDATE erkennen",
       "afb": "I",
       "type": "single",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Welcher Befehl verändert Werte bestehender Datensätze?",
       "options": [
         [
@@ -1384,7 +1459,7 @@ window.SQL_COURSE = {
       "title": "Sicherheitsregel",
       "afb": "I",
       "type": "tf",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Ohne WHERE kann ein UPDATE mehr Datensätze verändern als beabsichtigt.",
       "correct": [
         "true"
@@ -1397,7 +1472,7 @@ window.SQL_COURSE = {
       "title": "DELETE erkennen",
       "afb": "I",
       "type": "single",
-      "rowHint": "0 – Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Welcher Befehl entfernt vollständige Datensätze aus einer Tabelle?",
       "options": [
         [
@@ -1710,7 +1785,21 @@ window.SQL_COURSE = {
       "prompt": "Geben Sie <strong>EventID, Titel und Preis</strong> aller Veranstaltungen mit einem Preis unter 15 € aus. Sortieren Sie die Treffer <strong>absteigend nach Preis</strong>.",
       "expectedSql": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis<15 ORDER BY Preis DESC;",
       "solution": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis<15 ORDER BY Preis DESC;",
-      "orderSensitive": true
+      "orderSensitive": true,
+      "orderGroups": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ]
     },
     {
       "id": "o16",
@@ -1924,7 +2013,7 @@ window.SQL_COURSE = {
       "title": "Was macht INNER JOIN?",
       "afb": "II",
       "type": "single",
-      "rowHint": "Bonus · Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Welche Aussage beschreibt <code>INNER JOIN</code> korrekt?",
       "options": [
         [
@@ -1956,7 +2045,7 @@ window.SQL_COURSE = {
       "title": "Schlüsselbeziehungen zuordnen",
       "afb": "II",
       "type": "drag",
-      "rowHint": "Bonus · Theorieaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Ordnen Sie jeder Tabellenverbindung die passende Schlüsselbedingung zu.",
       "pairs": [
         [
@@ -1981,7 +2070,7 @@ window.SQL_COURSE = {
       "title": "Alias-Schreibweise entschlüsseln",
       "afb": "II",
       "type": "drag",
-      "rowHint": "Bonus · Verständnisaufgabe",
+      "rowHint": "Theorieaufgabe",
       "prompt": "Ordnen Sie die Teile der Abfrage ihrer Bedeutung zu. In <code>FROM buchungen AS b</code> wird <code>b</code> als kurzer Ersatzname für die Tabelle <code>buchungen</code> festgelegt.",
       "pairs": [
         [
@@ -2282,7 +2371,18 @@ window.SQL_COURSE = {
       "prompt": "Geben Sie <strong>RadID, Modell und PreisProTag</strong> aller Fahrräder aus und sortieren Sie aufsteigend nach dem Tagespreis.",
       "expectedSql": "SELECT RadID, Modell, PreisProTag FROM fahrraeder ORDER BY PreisProTag;",
       "solution": "SELECT RadID, Modell, PreisProTag FROM fahrraeder ORDER BY PreisProTag;",
-      "orderSensitive": true
+      "orderSensitive": true,
+      "orderGroups": [
+        4,
+        4,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ]
     },
     {
       "id": "ft08",
@@ -2343,7 +2443,12 @@ window.SQL_COURSE = {
       "prompt": "Geben Sie <strong>RadID, Modell und PreisProTag</strong> aller Fahrräder aus, die höchstens 12 € pro Tag kosten. Sortieren Sie <strong>absteigend</strong> nach Preis.",
       "expectedSql": "SELECT RadID, Modell, PreisProTag FROM fahrraeder WHERE PreisProTag<=12 ORDER BY PreisProTag DESC;",
       "solution": "SELECT RadID, Modell, PreisProTag FROM fahrraeder WHERE PreisProTag<=12 ORDER BY PreisProTag DESC;",
-      "orderSensitive": true
+      "orderSensitive": true,
+      "orderGroups": [
+        2,
+        4,
+        4
+      ]
     },
     {
       "id": "ft12",
@@ -2374,7 +2479,13 @@ window.SQL_COURSE = {
       "prompt": "Geben Sie <strong>RadID, Modell und Typ</strong> aller Citybikes oder Tourenräder aus. Sortieren Sie nach Typ und anschließend Modell.",
       "expectedSql": "SELECT RadID, Modell, Typ FROM fahrraeder WHERE Typ='Citybike' OR Typ='Tourenrad' ORDER BY Typ, Modell;",
       "solution": "SELECT RadID, Modell, Typ FROM fahrraeder WHERE Typ='Citybike' OR Typ='Tourenrad' ORDER BY Typ, Modell;",
-      "orderSensitive": true
+      "orderSensitive": true,
+      "orderGroups": [
+        4,
+        4,
+        2,
+        3
+      ]
     },
     {
       "id": "ft14",
@@ -2390,7 +2501,11 @@ window.SQL_COURSE = {
       "prompt": "Geben Sie <strong>RadID, Modell und Typ</strong> aller Fahrräder aus, deren Modellname <strong>Pro</strong> enthält. Sortieren Sie alphabetisch nach Modell.",
       "expectedSql": "SELECT RadID, Modell, Typ FROM fahrraeder WHERE Modell LIKE '%Pro%' ORDER BY Modell;",
       "solution": "SELECT RadID, Modell, Typ FROM fahrraeder WHERE Modell LIKE '%Pro%' ORDER BY Modell;",
-      "orderSensitive": true
+      "orderSensitive": true,
+      "orderGroups": [
+        2,
+        3
+      ]
     },
     {
       "id": "ft15",
@@ -2438,7 +2553,12 @@ window.SQL_COURSE = {
       "prompt": "Geben Sie <strong>AusleihID, RadID, Startdatum und Status</strong> aller aktiven Ausleihen ab dem 18.11.2026 aus. Sortieren Sie nach Startdatum.",
       "expectedSql": "SELECT AusleihID, RadID, Startdatum, Status FROM ausleihen WHERE Status='aktiv' AND Startdatum>='2026-11-18' ORDER BY Startdatum;",
       "solution": "SELECT AusleihID, RadID, Startdatum, Status FROM ausleihen WHERE Status='aktiv' AND Startdatum>='2026-11-18' ORDER BY Startdatum;",
-      "orderSensitive": true
+      "orderSensitive": true,
+      "orderGroups": [
+        1,
+        2,
+        2
+      ]
     },
     {
       "id": "ft18",
@@ -2502,7 +2622,18 @@ window.SQL_COURSE = {
       "prompt": "Geben Sie <strong>RadID, Typ, Modell und PreisProTag</strong> aller verfügbaren Fahrräder aus. Sortieren Sie nach Typ und innerhalb eines Typs <strong>absteigend nach Preis</strong>.",
       "expectedSql": "SELECT RadID, Typ, Modell, PreisProTag FROM fahrraeder WHERE Status='verfügbar' ORDER BY Typ, PreisProTag DESC;",
       "solution": "SELECT RadID, Typ, Modell, PreisProTag FROM fahrraeder WHERE Status='verfügbar' ORDER BY Typ, PreisProTag DESC;",
-      "orderSensitive": true
+      "orderSensitive": true,
+      "orderGroups": [
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1
+      ]
     },
     {
       "id": "ft22",
@@ -2749,6 +2880,643 @@ window.SQL_COURSE = {
       "expectedSql": "SELECT KundenID, Name, Stadt, Kundentyp FROM kunden WHERE NOT Kundentyp='Privat' AND Name LIKE '%e%' ORDER BY Stadt, Name;",
       "solution": "SELECT KundenID, Name, Stadt, Kundentyp FROM kunden WHERE NOT Kundentyp='Privat' AND Name LIKE '%e%' ORDER BY Stadt, Name;",
       "orderSensitive": true
+    },
+    {
+      "id": "ftb01",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "A",
+      "title": "RepairPoint · Primärschlüssel",
+      "afb": "I",
+      "type": "single",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "Welches Attribut identifiziert einen Reparaturauftrag eindeutig?",
+      "options": [
+        [
+          "A",
+          "ReparaturID"
+        ],
+        [
+          "B",
+          "GeraetID"
+        ],
+        [
+          "C",
+          "Eingang"
+        ],
+        [
+          "D",
+          "Status"
+        ]
+      ],
+      "correct": [
+        "A"
+      ],
+      "solution": "<code>ReparaturID</code> identifiziert jeden Reparaturauftrag eindeutig."
+    },
+    {
+      "id": "ftb02",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "A",
+      "title": "RepairPoint · Fremdschlüssel",
+      "afb": "I",
+      "type": "single",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "Welches Attribut verbindet <code>techniker</code> mit <code>filialen</code>?",
+      "options": [
+        [
+          "A",
+          "TechnikerID"
+        ],
+        [
+          "B",
+          "FilialID"
+        ],
+        [
+          "C",
+          "Name"
+        ],
+        [
+          "D",
+          "Fachgebiet"
+        ]
+      ],
+      "correct": [
+        "B"
+      ],
+      "solution": "<code>FilialID</code> ist der Fremdschlüssel in <code>techniker</code>."
+    },
+    {
+      "id": "ftb03",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "A",
+      "title": "RepairPoint · Spaltenauswahl verstehen",
+      "afb": "I",
+      "type": "tf",
+      "rowHint": "Theorieaufgabe",
+      "prompt": "<code>SELECT Modell FROM geraete;</code> gibt nur die Spalte Modell für alle Geräte aus.",
+      "options": [],
+      "correct": [
+        "true"
+      ],
+      "solution": "Richtig. SELECT bestimmt die Ausgabespalten, FROM die Tabelle."
+    },
+    {
+      "id": "ftb04",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "A",
+      "title": "RepairPoint · Filialen erkunden",
+      "afb": "I",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "prompt": "Geben Sie alle Informationen zu den Filialen aus.",
+      "starter": "",
+      "expectedSql": "SELECT * FROM filialen;",
+      "solution": "SELECT * FROM filialen;"
+    },
+    {
+      "id": "ftb05",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "A",
+      "title": "RepairPoint · Geräteliste",
+      "afb": "I",
+      "type": "sql",
+      "rowHint": "22 Ergebniszeilen",
+      "prompt": "Geben Sie nur GeraetID, Modell und Baujahr aller Geräte aus.",
+      "starter": "",
+      "expectedSql": "SELECT GeraetID, Modell, Baujahr FROM geraete;",
+      "solution": "SELECT GeraetID, Modell, Baujahr FROM geraete;"
+    },
+    {
+      "id": "ftb06",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "A",
+      "title": "RepairPoint · Computer-Spezialisten",
+      "afb": "I",
+      "type": "sql",
+      "rowHint": "3 Ergebniszeilen",
+      "prompt": "Geben Sie alle Informationen über Techniker mit dem Fachgebiet Computer aus.",
+      "starter": "",
+      "expectedSql": "SELECT * FROM techniker WHERE Fachgebiet='Computer';",
+      "solution": "SELECT * FROM techniker WHERE Fachgebiet='Computer';"
+    },
+    {
+      "id": "ftb07",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "A",
+      "title": "RepairPoint · Werkstattplätze sortieren",
+      "afb": "I",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "prompt": "Geben Sie Bezeichnung und Arbeitsplaetze aller Filialen aus, absteigend nach Arbeitsplaetze.",
+      "starter": "",
+      "expectedSql": "SELECT Bezeichnung, Arbeitsplaetze FROM filialen ORDER BY Arbeitsplaetze DESC;",
+      "solution": "SELECT Bezeichnung, Arbeitsplaetze FROM filialen ORDER BY Arbeitsplaetze DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb08",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "A",
+      "title": "RepairPoint · Modelle einer Reihe",
+      "afb": "I",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "prompt": "Geben Sie GeraetID und Modell aller Geräte aus, deren Modellname mit Book beginnt.",
+      "starter": "",
+      "expectedSql": "SELECT GeraetID, Modell FROM geraete WHERE Modell LIKE 'Book%';",
+      "solution": "SELECT GeraetID, Modell FROM geraete WHERE Modell LIKE 'Book%';"
+    },
+    {
+      "id": "ftb09",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "A",
+      "title": "RepairPoint · Noch nicht fertig",
+      "afb": "I",
+      "type": "sql",
+      "rowHint": "20 Ergebniszeilen",
+      "prompt": "Geben Sie ReparaturID und Status aller Reparaturen aus, deren Status nicht fertig ist.",
+      "starter": "",
+      "expectedSql": "SELECT ReparaturID, Status FROM reparaturen WHERE NOT Status='fertig';",
+      "solution": "SELECT ReparaturID, Status FROM reparaturen WHERE NOT Status='fertig';"
+    },
+    {
+      "id": "ftb10",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Kundendienst Leipzig",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "9 Ergebniszeilen",
+      "prompt": "Geben Sie AuftraggeberID, Name und Kundengruppe der Leipziger Auftraggeber alphabetisch nach Name aus.",
+      "starter": "",
+      "expectedSql": "SELECT AuftraggeberID, Name, Kundengruppe FROM auftraggeber WHERE Stadt='Leipzig' ORDER BY Name;",
+      "solution": "SELECT AuftraggeberID, Name, Kundengruppe FROM auftraggeber WHERE Stadt='Leipzig' ORDER BY Name;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb11",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Kostenübersicht",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "13 Ergebniszeilen",
+      "prompt": "Geben Sie ReparaturID, Fehlerbild und Kosten bei Kosten von höchstens 50 Euro aus. Sortieren Sie absteigend nach Kosten.",
+      "starter": "",
+      "expectedSql": "SELECT ReparaturID, Fehlerbild, Kosten FROM reparaturen WHERE Kosten<=50 ORDER BY Kosten DESC;",
+      "solution": "SELECT ReparaturID, Fehlerbild, Kosten FROM reparaturen WHERE Kosten<=50 ORDER BY Kosten DESC;",
+      "orderSensitive": true,
+      "orderGroups": [
+        2,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "ftb12",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Neuere Smartphones",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "4 Ergebniszeilen",
+      "prompt": "Geben Sie GeraetID, Modell und Baujahr der Smartphones ab Baujahr 2023 aus.",
+      "starter": "",
+      "expectedSql": "SELECT GeraetID, Modell, Baujahr FROM geraete WHERE Geraeteart='Smartphone' AND Baujahr>=2023;",
+      "solution": "SELECT GeraetID, Modell, Baujahr FROM geraete WHERE Geraeteart='Smartphone' AND Baujahr>=2023;"
+    },
+    {
+      "id": "ftb13",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Mobile Geräte",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "10 Ergebniszeilen",
+      "prompt": "Geben Sie GeraetID, Modell und Geraeteart für Tablets oder Smartphones aus. Sortieren Sie zuerst nach Geraeteart, dann nach Modell aufsteigend.",
+      "starter": "",
+      "expectedSql": "SELECT GeraetID, Modell, Geraeteart FROM geraete WHERE Geraeteart='Tablet' OR Geraeteart='Smartphone' ORDER BY Geraeteart, Modell;",
+      "solution": "SELECT GeraetID, Modell, Geraeteart FROM geraete WHERE Geraeteart='Tablet' OR Geraeteart='Smartphone' ORDER BY Geraeteart, Modell;",
+      "orderSensitive": true,
+      "orderGroups": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "ftb14",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Pro-Modelle",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "6 Ergebniszeilen",
+      "prompt": "Geben Sie Modell und Baujahr aller Geräte mit Pro im Modellnamen aus, neuestes Baujahr zuerst.",
+      "starter": "",
+      "expectedSql": "SELECT Modell, Baujahr FROM geraete WHERE Modell LIKE '%Pro%' ORDER BY Baujahr DESC;",
+      "solution": "SELECT Modell, Baujahr FROM geraete WHERE Modell LIKE '%Pro%' ORDER BY Baujahr DESC;",
+      "orderSensitive": true,
+      "orderGroups": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "ftb15",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Außerhalb von Leipzig",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "9 Ergebniszeilen",
+      "prompt": "Geben Sie Name, Stadt und Kundengruppe der Auftraggeber außerhalb Leipzigs aus, sortiert nach Stadt und Name.",
+      "starter": "",
+      "expectedSql": "SELECT Name, Stadt, Kundengruppe FROM auftraggeber WHERE NOT Stadt='Leipzig' ORDER BY Stadt, Name;",
+      "solution": "SELECT Name, Stadt, Kundengruppe FROM auftraggeber WHERE NOT Stadt='Leipzig' ORDER BY Stadt, Name;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb16",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Neue Aufträge",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "7 Ergebniszeilen",
+      "prompt": "Geben Sie ReparaturID, Eingang, Fehlerbild und Status aller Reparaturen ab dem 12.11.2026 aus, nach Eingang und ReparaturID aufsteigend.",
+      "starter": "",
+      "expectedSql": "SELECT ReparaturID, Eingang, Fehlerbild, Status FROM reparaturen WHERE Eingang>='2026-11-12' ORDER BY Eingang, ReparaturID;",
+      "solution": "SELECT ReparaturID, Eingang, Fehlerbild, Status FROM reparaturen WHERE Eingang>='2026-11-12' ORDER BY Eingang, ReparaturID;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb17",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Offene Display-Fälle",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "2 Ergebniszeilen",
+      "prompt": "Geben Sie ReparaturID, Fehlerbild und Kosten der offenen Display-Reparaturen nach Kosten absteigend aus.",
+      "starter": "",
+      "expectedSql": "SELECT ReparaturID, Fehlerbild, Kosten FROM reparaturen WHERE Fehlerbild='Display' AND Status='offen' ORDER BY Kosten DESC;",
+      "solution": "SELECT ReparaturID, Fehlerbild, Kosten FROM reparaturen WHERE Fehlerbild='Display' AND Status='offen' ORDER BY Kosten DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb18",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Ausgabetabelle rekonstruieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "prompt": "Schreiben Sie eine Abfrage, die genau diese Ausgabetabelle erzeugt. <strong>Mehrere SQL-Befehle können dieselbe Ausgabe erzeugen.</strong><div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>GeraetID</th><th>Modell</th><th>Baujahr</th></tr></thead><tbody><tr><td>20</td><td>Sound Pro</td><td>2020</td></tr><tr><td>7</td><td>Sound Pro</td><td>2022</td></tr><tr><td>13</td><td>Sound Max</td><td>2023</td></tr><tr><td>3</td><td>Sound Mini</td><td>2024</td></tr><tr><td>17</td><td>Sound Mini</td><td>2024</td></tr></tbody></table></div></div>",
+      "starter": "",
+      "expectedSql": "SELECT GeraetID, Modell, Baujahr FROM geraete WHERE Geraeteart='Kopfhörer' ORDER BY Baujahr, GeraetID;",
+      "solution": "SELECT GeraetID, Modell, Baujahr FROM geraete WHERE Geraeteart='Kopfhörer' ORDER BY Baujahr, GeraetID;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb19",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Falsche Klauselreihenfolge",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "10 Ergebniszeilen",
+      "prompt": "Korrigieren Sie <code>SELECT ReparaturID, Kosten ORDER BY Kosten DESC FROM reparaturen WHERE Kosten&gt;80;</code> so, dass die Abfrage funktioniert.",
+      "starter": "",
+      "expectedSql": "SELECT ReparaturID, Kosten FROM reparaturen WHERE Kosten>80 ORDER BY Kosten DESC;",
+      "solution": "SELECT ReparaturID, Kosten FROM reparaturen WHERE Kosten>80 ORDER BY Kosten DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb20",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Logikfehler korrigieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "prompt": "Gesucht sind nur offene Reparaturen an Akku oder Display. Korrigieren Sie <code>SELECT * FROM reparaturen WHERE Fehlerbild='Akku' OR Fehlerbild='Display' AND Status='offen';</code>.",
+      "starter": "",
+      "expectedSql": "SELECT * FROM reparaturen WHERE (Fehlerbild='Akku' OR Fehlerbild='Display') AND Status='offen';",
+      "solution": "SELECT * FROM reparaturen WHERE (Fehlerbild='Akku' OR Fehlerbild='Display') AND Status='offen';"
+    },
+    {
+      "id": "ftb21",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Werkstattplanung",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "7 Ergebniszeilen",
+      "prompt": "Geben Sie ReparaturID, TechnikerID, Eingang und Kosten der Reparaturen in Arbeit aus. Sortieren Sie nach TechnikerID, dann nach Eingang absteigend.",
+      "starter": "",
+      "expectedSql": "SELECT ReparaturID, TechnikerID, Eingang, Kosten FROM reparaturen WHERE Status='in Arbeit' ORDER BY TechnikerID, Eingang DESC;",
+      "solution": "SELECT ReparaturID, TechnikerID, Eingang, Kosten FROM reparaturen WHERE Status='in Arbeit' ORDER BY TechnikerID, Eingang DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb22",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Kundenorganisationen",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "6 Ergebniszeilen",
+      "prompt": "Geben Sie Name, Stadt und Kundengruppe aller nicht privaten Auftraggeber aus, deren Name ein e enthält. Sortieren Sie nach Name.",
+      "starter": "",
+      "expectedSql": "SELECT Name, Stadt, Kundengruppe FROM auftraggeber WHERE NOT Kundengruppe='Privat' AND Name LIKE '%e%' ORDER BY Name;",
+      "solution": "SELECT Name, Stadt, Kundengruppe FROM auftraggeber WHERE NOT Kundengruppe='Privat' AND Name LIKE '%e%' ORDER BY Name;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb23",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Ältere Modelle",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "7 Ergebniszeilen",
+      "prompt": "Geben Sie Modell, Geraeteart und Baujahr aller Geräte vor 2023 aus, deren Modellname nicht mit Nova beginnt. Sortieren Sie nach Baujahr und Modell.",
+      "starter": "",
+      "expectedSql": "SELECT Modell, Geraeteart, Baujahr FROM geraete WHERE Baujahr<2023 AND Modell NOT LIKE 'Nova%' ORDER BY Baujahr, Modell;",
+      "solution": "SELECT Modell, Geraeteart, Baujahr FROM geraete WHERE Baujahr<2023 AND Modell NOT LIKE 'Nova%' ORDER BY Baujahr, Modell;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb24",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Fehlerbild suchen",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "2 Ergebniszeilen",
+      "prompt": "Geben Sie ReparaturID, Fehlerbild, Kosten und Status aller Fälle aus, deren Fehlerbild mit Lade beginnt und die nicht storniert sind.",
+      "starter": "",
+      "expectedSql": "SELECT ReparaturID, Fehlerbild, Kosten, Status FROM reparaturen WHERE Fehlerbild LIKE 'Lade%' AND NOT Status='storniert';",
+      "solution": "SELECT ReparaturID, Fehlerbild, Kosten, Status FROM reparaturen WHERE Fehlerbild LIKE 'Lade%' AND NOT Status='storniert';"
+    },
+    {
+      "id": "ftb25",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Kostenvoranschlag anpassen",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "1 Datensatz/Datensätze werden geändert",
+      "prompt": "Setzen Sie die Kosten für ReparaturID 5 auf 110 Euro.",
+      "starter": "",
+      "expectedSql": "UPDATE reparaturen SET Kosten=110 WHERE ReparaturID=5;",
+      "solution": "UPDATE reparaturen SET Kosten=110 WHERE ReparaturID=5;",
+      "mode": "mutation",
+      "verifySql": "SELECT * FROM reparaturen ORDER BY ReparaturID;"
+    },
+    {
+      "id": "ftb26",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Servicepauschale",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "4 Datensatz/Datensätze werden geändert",
+      "prompt": "Erhöhen Sie die Kosten aller Software-Reparaturen um 5 Euro.",
+      "starter": "",
+      "expectedSql": "UPDATE reparaturen SET Kosten=Kosten+5 WHERE Fehlerbild='Software';",
+      "solution": "UPDATE reparaturen SET Kosten=Kosten+5 WHERE Fehlerbild='Software';",
+      "mode": "mutation",
+      "verifySql": "SELECT * FROM reparaturen ORDER BY ReparaturID;"
+    },
+    {
+      "id": "ftb27",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "B",
+      "title": "RepairPoint · Stornierungen bereinigen",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "4 Datensatz/Datensätze werden gelöscht",
+      "prompt": "Löschen Sie alle stornierten Reparaturen.",
+      "starter": "",
+      "expectedSql": "DELETE FROM reparaturen WHERE Status='storniert';",
+      "solution": "DELETE FROM reparaturen WHERE Status='storniert';",
+      "mode": "mutation",
+      "verifySql": "SELECT * FROM reparaturen ORDER BY ReparaturID;"
+    },
+    {
+      "id": "ftb28",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "C",
+      "title": "RepairPoint · Betriebskunden in zwei Städten",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "6 Ergebniszeilen",
+      "prompt": "Geben Sie AuftraggeberID, Name, Stadt und Kundengruppe für Firmen oder Vereine aus Leipzig oder Dresden aus. Sortieren Sie nach Stadt und Name.",
+      "starter": "",
+      "expectedSql": "SELECT AuftraggeberID, Name, Stadt, Kundengruppe FROM auftraggeber WHERE (Kundengruppe='Firma' OR Kundengruppe='Verein') AND (Stadt='Leipzig' OR Stadt='Dresden') ORDER BY Stadt, Name;",
+      "solution": "SELECT AuftraggeberID, Name, Stadt, Kundengruppe FROM auftraggeber WHERE (Kundengruppe='Firma' OR Kundengruppe='Verein') AND (Stadt='Leipzig' OR Stadt='Dresden') ORDER BY Stadt, Name;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb29",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "C",
+      "title": "RepairPoint · Prioritätenliste für die Werkstatt",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "8 Ergebniszeilen",
+      "prompt": "Geben Sie ReparaturID, Fehlerbild, Kosten und Status aus: offene oder in Arbeit befindliche Reparaturen mit Kosten ab 70 Euro, aber ohne Mainboard-Fälle. Sortieren Sie absteigend nach Kosten, bei Gleichstand nach ReparaturID.",
+      "starter": "",
+      "expectedSql": "SELECT ReparaturID, Fehlerbild, Kosten, Status FROM reparaturen WHERE (Status='offen' OR Status='in Arbeit') AND Kosten>=70 AND NOT Fehlerbild='Mainboard' ORDER BY Kosten DESC, ReparaturID;",
+      "solution": "SELECT ReparaturID, Fehlerbild, Kosten, Status FROM reparaturen WHERE (Status='offen' OR Status='in Arbeit') AND Kosten>=70 AND NOT Fehlerbild='Mainboard' ORDER BY Kosten DESC, ReparaturID;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb30",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "C",
+      "title": "RepairPoint · Geräte für eine Rückrufaktion",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "prompt": "Geben Sie GeraetID, Modell, Geraeteart und Baujahr der Geräte aus, deren Modellname Book oder Nova enthält, die vor 2024 gebaut wurden und deren Modellname nicht Mini enthält. Sortieren Sie nach Baujahr, Modell, GeraetID.",
+      "starter": "",
+      "expectedSql": "SELECT GeraetID, Modell, Geraeteart, Baujahr FROM geraete WHERE (Modell LIKE '%Book%' OR Modell LIKE '%Nova%') AND Baujahr<2024 AND NOT Modell LIKE '%Mini%' ORDER BY Baujahr, Modell, GeraetID;",
+      "solution": "SELECT GeraetID, Modell, Geraeteart, Baujahr FROM geraete WHERE (Modell LIKE '%Book%' OR Modell LIKE '%Nova%') AND Baujahr<2024 AND NOT Modell LIKE '%Mini%' ORDER BY Baujahr, Modell, GeraetID;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb31",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "C",
+      "title": "RepairPoint · Komplexe Ausgabetabelle",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "8 Ergebniszeilen",
+      "prompt": "Entwickeln Sie selbstständig einen SQL-Befehl, der genau diese Ausgabetabelle liefert. <strong>Mehrere SQL-Befehle können dieselbe Ausgabe erzeugen.</strong><div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>ReparaturID</th><th>Fehlerbild</th><th>Kosten</th><th>Status</th></tr></thead><tbody><tr><td>28</td><td>Display</td><td>129.0</td><td>in Arbeit</td></tr><tr><td>5</td><td>Display</td><td>119.0</td><td>offen</td></tr><tr><td>16</td><td>Display</td><td>109.0</td><td>in Arbeit</td></tr><tr><td>21</td><td>Display</td><td>99.0</td><td>in Arbeit</td></tr><tr><td>9</td><td>Akku</td><td>85.0</td><td>in Arbeit</td></tr><tr><td>22</td><td>Akku</td><td>75.0</td><td>offen</td></tr><tr><td>10</td><td>Display</td><td>69.0</td><td>offen</td></tr><tr><td>2</td><td>Akku</td><td>65.0</td><td>offen</td></tr></tbody></table></div></div>",
+      "starter": "",
+      "expectedSql": "SELECT ReparaturID, Fehlerbild, Kosten, Status FROM reparaturen WHERE (Fehlerbild='Display' OR Fehlerbild='Akku') AND Kosten>=55 AND NOT Status='fertig' ORDER BY Kosten DESC, ReparaturID;",
+      "solution": "SELECT ReparaturID, Fehlerbild, Kosten, Status FROM reparaturen WHERE (Fehlerbild='Display' OR Fehlerbild='Akku') AND Kosten>=55 AND NOT Status='fertig' ORDER BY Kosten DESC, ReparaturID;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb32",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "C",
+      "title": "RepairPoint · Gefährliches UPDATE korrigieren",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "2 Datensatz/Datensätze werden geändert",
+      "prompt": "Nur offene Display-Reparaturen sollen um 10 % günstiger werden. Korrigieren Sie <code>UPDATE reparaturen SET Kosten=Kosten*0.90;</code>.",
+      "starter": "",
+      "expectedSql": "UPDATE reparaturen SET Kosten=Kosten*0.90 WHERE Status='offen' AND Fehlerbild='Display';",
+      "solution": "UPDATE reparaturen SET Kosten=Kosten*0.90 WHERE Status='offen' AND Fehlerbild='Display';",
+      "mode": "mutation",
+      "verifySql": "SELECT * FROM reparaturen ORDER BY ReparaturID;"
+    },
+    {
+      "id": "ftb33",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "C",
+      "title": "RepairPoint · Aufträge gezielt abschließen",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "2 Datensatz/Datensätze werden geändert",
+      "prompt": "Setzen Sie den Status aller Software-Reparaturen mit Eingang ab dem 01.11.2026, die aktuell offen sind, auf fertig.",
+      "starter": "",
+      "expectedSql": "UPDATE reparaturen SET Status='fertig' WHERE Fehlerbild='Software' AND Eingang>='2026-11-01' AND Status='offen';",
+      "solution": "UPDATE reparaturen SET Status='fertig' WHERE Fehlerbild='Software' AND Eingang>='2026-11-01' AND Status='offen';",
+      "mode": "mutation",
+      "verifySql": "SELECT * FROM reparaturen ORDER BY ReparaturID;"
+    },
+    {
+      "id": "ftb34",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "C",
+      "title": "RepairPoint · Alte Stornierungen löschen",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "2 Datensatz/Datensätze werden gelöscht",
+      "prompt": "Löschen Sie nur stornierte Reparaturen vor dem 01.11.2026, deren Kosten unter 60 Euro liegen.",
+      "starter": "",
+      "expectedSql": "DELETE FROM reparaturen WHERE Status='storniert' AND Eingang<'2026-11-01' AND Kosten<60;",
+      "solution": "DELETE FROM reparaturen WHERE Status='storniert' AND Eingang<'2026-11-01' AND Kosten<60;",
+      "mode": "mutation",
+      "verifySql": "SELECT * FROM reparaturen ORDER BY ReparaturID;"
+    },
+    {
+      "id": "ftb35",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "C",
+      "title": "RepairPoint · Kostenkontrolle November",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "4 Ergebniszeilen",
+      "prompt": "Geben Sie ReparaturID, Eingang, Fehlerbild, Kosten aus: Aufträge ab dem 01.11.2026 mit Mainboard- oder Display-Fehler, Kosten über 90 Euro, nicht storniert. Sortieren Sie absteigend nach Kosten.",
+      "starter": "",
+      "expectedSql": "SELECT ReparaturID, Eingang, Fehlerbild, Kosten FROM reparaturen WHERE Eingang>='2026-11-01' AND (Fehlerbild='Mainboard' OR Fehlerbild='Display') AND Kosten>90 AND NOT Status='storniert' ORDER BY Kosten DESC;",
+      "solution": "SELECT ReparaturID, Eingang, Fehlerbild, Kosten FROM reparaturen WHERE Eingang>='2026-11-01' AND (Fehlerbild='Mainboard' OR Fehlerbild='Display') AND Kosten>90 AND NOT Status='storniert' ORDER BY Kosten DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ftb36",
+      "chapter": "test2",
+      "isTest": true,
+      "database": "test2",
+      "testGroup": "C",
+      "title": "RepairPoint · Letzte Transfermission",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "prompt": "Erzeugen Sie genau diese Ergebnistabelle. <strong>Mehrere SQL-Befehle können dieselbe Ausgabe erzeugen.</strong><div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>GeraetID</th><th>Modell</th><th>Geraeteart</th><th>Baujahr</th></tr></thead><tbody><tr><td>11</td><td>Work Pro 16</td><td>Notebook</td><td>2025</td></tr><tr><td>6</td><td>Book Pro 15</td><td>Notebook</td><td>2024</td></tr><tr><td>15</td><td>Book Pro 14</td><td>Notebook</td><td>2024</td></tr><tr><td>16</td><td>Tab Plus</td><td>Tablet</td><td>2025</td></tr><tr><td>8</td><td>Tab Plus</td><td>Tablet</td><td>2023</td></tr></tbody></table></div></div>",
+      "starter": "",
+      "expectedSql": "SELECT GeraetID, Modell, Geraeteart, Baujahr FROM geraete WHERE (Geraeteart='Tablet' OR Geraeteart='Notebook') AND Baujahr>=2023 AND Modell LIKE '%P%' ORDER BY Geraeteart, Baujahr DESC, GeraetID;",
+      "solution": "SELECT GeraetID, Modell, Geraeteart, Baujahr FROM geraete WHERE (Geraeteart='Tablet' OR Geraeteart='Notebook') AND Baujahr>=2023 AND Modell LIKE '%P%' ORDER BY Geraeteart, Baujahr DESC, GeraetID;",
+      "orderSensitive": true
     }
   ],
   "bonusTasks": [
@@ -2843,7 +3611,7 @@ window.SQL_COURSE = {
       "afb": "II",
       "type": "free",
       "bonus": true,
-      "rowHint": "0 – Reflexionsaufgabe",
+      "rowHint": "Selbstkontrolle",
       "external": "https://sql-island.informatik.uni-kl.de/",
       "prompt": "Öffnen Sie SQL Island und notieren Sie zwei SQL-Ideen oder Vorgehensweisen, die Ihnen dort geholfen haben.",
       "solution": "Individuelle Reflexion; sinnvoll sind z. B. schrittweises Filtern, das Testen einzelner Bedingungen oder das gezielte Auswählen von Spalten."
@@ -2855,7 +3623,7 @@ window.SQL_COURSE = {
       "afb": "III",
       "type": "free",
       "bonus": true,
-      "rowHint": "0 – Reflexionsaufgabe",
+      "rowHint": "Selbstkontrolle",
       "prompt": "Beschreiben Sie ein systematisches Vorgehen, mit dem Sie einen komplexen SQL-Befehl vor dem Ausführen fachlich prüfen.",
       "solution": "Sinnvoll: Tabelle und Ausgabespalten prüfen; Bedingungen einzeln kontrollieren; AND/OR mit Klammern strukturieren; LIKE-Muster prüfen; Sortierung zuletzt ergänzen; angekündigte Zeilenzahl als Plausibilitätskontrolle nutzen."
     }
@@ -3067,7 +3835,7 @@ window.SQL_COURSE = {
   "finalCase": {
     "title": "MoveNow Leipzig",
     "subtitle": "Transferdatenbank · Fahrradverleih",
-    "intro": "Im Abschlusstest arbeiten Sie nicht mehr mit EventHub. Sie übertragen Ihre SQL-Kompetenzen auf die neue Datenbank MoveNow Leipzig. Lesen Sie zuerst ER-Modell und Relationenmodell, erkunden Sie anschließend die Tabellen im eigenen Test-SQL-Labor und lösen Sie danach die Aufgaben.",
+    "intro": "Im Abschlusstest arbeiten Sie nicht mehr mit EventHub. Sie übertragen Ihre SQL-Kompetenzen auf die neue Datenbank MoveNow Leipzig. Lesen Sie zuerst ER-Modell und Relationenmodell, erkunden Sie anschließend die Tabellen im eigenen Test-SQL-Labor und lösen Sie danach die Aufgaben. MoveNow ist ein fiktiver Fahrradverleih. Jede Ausleihe erfasst genau einen Kunden und ein Fahrrad; jedes Fahrrad gehört zu einer Station und kann mehrere Wartungsvorgänge haben. Ausleihe ist als eigener Entitätstyp dargestellt, da ein Kunde dasselbe Fahrrad auch mehrmals ausleihen kann.",
     "tables": [
       {
         "name": "kunden",
@@ -3083,22 +3851,104 @@ window.SQL_COURSE = {
       },
       {
         "name": "fahrraeder",
-        "key": "PK RadID · FK StationsID",
+        "key": "PK RadID · FK StationsID → stationen",
         "fields": "Modell · Typ · PreisProTag · Status",
         "count": 24
       },
       {
         "name": "ausleihen",
-        "key": "PK AusleihID · FK KundenID · RadID",
+        "key": "PK AusleihID · FK KundenID → kunden · FK RadID → fahrraeder",
         "fields": "Startdatum · Enddatum · Status",
         "count": 32
       },
       {
         "name": "wartungen",
-        "key": "PK WartungID · FK RadID",
+        "key": "PK WartungID · FK RadID → fahrraeder",
         "fields": "Datum · Art · Kosten",
         "count": 18
       }
-    ]
+    ],
+    "startTable": "fahrraeder",
+    "relationExample": "Beispiel: Jede Station kann viele Fahrräder beherbergen. Deshalb steht StationsID als Fremdschlüssel in fahrraeder. In ausleihen verweisen KundenID und RadID auf die jeweilige Kundin bzw. den jeweiligen Kunden und das Fahrrad. Wartungen besitzen eine eigene WartungID und verweisen auf das betreffende Fahrrad."
+  },
+  "finalCases": {
+    "test": {
+      "title": "MoveNow Leipzig",
+      "subtitle": "Transferdatenbank · Fahrradverleih",
+      "intro": "Im Abschlusstest arbeiten Sie nicht mehr mit EventHub. Sie übertragen Ihre SQL-Kompetenzen auf die neue Datenbank MoveNow Leipzig. Lesen Sie zuerst ER-Modell und Relationenmodell, erkunden Sie anschließend die Tabellen im eigenen Test-SQL-Labor und lösen Sie danach die Aufgaben. MoveNow ist ein fiktiver Fahrradverleih. Jede Ausleihe erfasst genau einen Kunden und ein Fahrrad; jedes Fahrrad gehört zu einer Station und kann mehrere Wartungsvorgänge haben. Ausleihe ist als eigener Entitätstyp dargestellt, da ein Kunde dasselbe Fahrrad auch mehrmals ausleihen kann.",
+      "tables": [
+        {
+          "name": "kunden",
+          "key": "PK KundenID",
+          "fields": "Name · Stadt · Kundentyp · RegistriertAm",
+          "count": 20
+        },
+        {
+          "name": "stationen",
+          "key": "PK StationsID",
+          "fields": "Bezeichnung · Stadtteil · Kapazitaet",
+          "count": 6
+        },
+        {
+          "name": "fahrraeder",
+          "key": "PK RadID · FK StationsID → stationen",
+          "fields": "Modell · Typ · PreisProTag · Status",
+          "count": 24
+        },
+        {
+          "name": "ausleihen",
+          "key": "PK AusleihID · FK KundenID → kunden · FK RadID → fahrraeder",
+          "fields": "Startdatum · Enddatum · Status",
+          "count": 32
+        },
+        {
+          "name": "wartungen",
+          "key": "PK WartungID · FK RadID → fahrraeder",
+          "fields": "Datum · Art · Kosten",
+          "count": 18
+        }
+      ],
+      "startTable": "fahrraeder",
+      "relationExample": "Beispiel: Jede Station kann viele Fahrräder beherbergen. Deshalb steht StationsID als Fremdschlüssel in fahrraeder. In ausleihen verweisen KundenID und RadID auf die jeweilige Kundin bzw. den jeweiligen Kunden und das Fahrrad. Wartungen besitzen eine eigene WartungID und verweisen auf das betreffende Fahrrad."
+    },
+    "test2": {
+      "title": "RepairPoint Leipzig",
+      "subtitle": "Transferdatenbank · Reparaturservice für Elektronik",
+      "intro": "Sie arbeiten bei RepairPoint, einem fiktiven Reparaturbetrieb für Smartphones, Notebooks, Tablets und Kopfhörer. Die Auftragsannahme erfasst Geräte, ordnet Reparaturen den zuständigen Technikern zu und verwaltet Kosten und Bearbeitungsstatus. Übertragen Sie Ihre SQL-Kompetenzen auf diese neue Datenbank. Erkunden Sie zunächst die Tabellen. Jeder Reparaturauftrag betrifft ein Gerät und einen Techniker; jedes Gerät gehört einem Auftraggeber und jeder Techniker ist einer Filiale zugeordnet.",
+      "tables": [
+        {
+          "name": "auftraggeber",
+          "key": "PK AuftraggeberID",
+          "fields": "Name · Stadt · Kundengruppe",
+          "count": 18
+        },
+        {
+          "name": "filialen",
+          "key": "PK FilialID",
+          "fields": "Bezeichnung · Stadtteil · Arbeitsplaetze",
+          "count": 5
+        },
+        {
+          "name": "techniker",
+          "key": "PK TechnikerID · FK FilialID → filialen",
+          "fields": "Name · Fachgebiet",
+          "count": 8
+        },
+        {
+          "name": "geraete",
+          "key": "PK GeraetID · FK AuftraggeberID → auftraggeber",
+          "fields": "Modell · Geraeteart · Baujahr",
+          "count": 22
+        },
+        {
+          "name": "reparaturen",
+          "key": "PK ReparaturID · FK TechnikerID → techniker · FK GeraetID → geraete",
+          "fields": "Eingang · Fehlerbild · Kosten · Status",
+          "count": 30
+        }
+      ],
+      "startTable": "reparaturen",
+      "relationExample": "Beispiel: Ein Auftraggeber kann mehrere Geräte besitzen. Daher enthält geraete den Fremdschlüssel AuftraggeberID. In reparaturen werden GeraetID und TechnikerID als Fremdschlüssel gespeichert. Über FilialID in techniker ist jeder Techniker seiner Filiale zugeordnet."
+    }
   }
 };

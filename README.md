@@ -1,11 +1,11 @@
 # SQL Quest Leipzig
 
-Interaktiver SQL-Lernkurs für Netlify mit der festen Kursdatenbank **EventHub Leipzig** und einer getrennten Transferdatenbank **MoveNow Leipzig** für den Abschlusstest.
+Interaktiver SQL-Lernkurs für Netlify mit der festen Kursdatenbank **EventHub Leipzig** und zwei getrennten Transferdatenbanken **MoveNow Leipzig** und **RepairPoint Leipzig** für die Abschlusstests.
 
 ## Architektur
 
 - **Frontend:** statisches HTML/CSS/JavaScript in `public/`
-- **SQL-Übungsdatenbanken:** zwei getrennte SQLite-Datenbanken über `sql.js`/WebAssembly direkt im Browser (`seed.sql` für EventHub, `test-seed.sql` für MoveNow)
+- **SQL-Übungsdatenbanken:** drei getrennte SQLite-Datenbanken über `sql.js`/WebAssembly direkt im Browser (`seed.sql` für EventHub, `test-seed.sql` für MoveNow, `test2-seed.sql` für RepairPoint)
 - **Konten, Klassen, Fortschritt, XP:** Netlify Functions + Netlify Blobs
 - **Kein Supabase und kein Supabase-SQL-Editor erforderlich**
 - **Kein allgemeiner AUTH-Schlüssel erforderlich**
@@ -34,7 +34,10 @@ Die relationale SQL-Übungsdatenbank läuft isoliert pro Browser. Dadurch könne
 6. **LIKE, AND, OR und Klammern**
 7. **UPDATE und DELETE**
 8. **Bonuskapitel INNER JOIN:** Schlüsselbeziehungen aus dem Datenmodell werden in echte Mehrtabellenabfragen überführt.
-9. **Abschlusstest mit neuer Transferdatenbank MoveNow Leipzig:** eigenes ER-Modell in Chen-Notation, eigenes Relationenmodell, eigenes SQL-Labor und neue Aufgaben
+9. **Abschlusstest 1: MoveNow Leipzig** (Fahrradverleih)
+10. **Abschlusstest 2: RepairPoint Leipzig** (Elektronik-Reparaturbetrieb)
+
+Beide Tests haben jeweils ein vollständiges Chen-ER-Modell, ein Relationenmodell, eine eigene Datenbankübersicht, ein separates SQL-Labor und 36 eigenständige Aufgaben.
 
 Innerhalb der Kapitel steigt die Schwierigkeit. Spätere Aufgaben geben keine Teile des SQL-Befehls mehr vor. Kapitel 4 bis 6 enthalten besonders viele kumulative Aufgaben, in denen zuvor gelernte Klauseln kombiniert werden.
 
@@ -42,7 +45,7 @@ Innerhalb der Kapitel steigt die Schwierigkeit. Spätere Aufgaben geben keine Te
 
 - **100 reguläre Aufgaben**
 - **25 × AFB I, 50 × AFB II, 25 × AFB III**
-- **36 reguläre Aufgaben im Abschlusstest**: 9 × AFB I, 18 × AFB II, 9 × AFB III
+- **je 36 reguläre Aufgaben in beiden Abschlusstests**: 9 × AFB I, 18 × AFB II, 9 × AFB III
 - **13 Aufgaben im Bonuskapitel INNER JOIN**, ausschließlich AFB II/III
 - zusätzlich **8 Bonusmissionen** in AFB II/III
 - echte SQL-Abfragen mit Ergebnistabellen
@@ -72,7 +75,7 @@ Das Bonuskapitel erklärt INNER JOIN über die bereits bekannten Beziehungen des
 - Klassenbasierter Lehrerzugang
 - Nutzer löschen, Passwörter zurücksetzen, Fortschritt einzeln oder klassenweit zurücksetzen
 - SQL-Labor mit Tabellenbrowser und Reset-Funktion für EventHub
-- separates MoveNow-SQL-Labor direkt im Abschlusstest mit eigenem Reset und Tabellenbrowser
+- zwei separate Test-SQL-Labore mit eigenem Reset und Tabellenbrowser
 - W3Schools-Videos und Tutorialseiten aus dem Unterrichtsmaterial verlinkt
 - XP, Kapitel-Badges, Themes, Avatare, Haustiere und Outfits
 - 10-Punkte-Selbstcheck auf Skala 1–5 mit reversiblem Erledigt-Status
@@ -103,4 +106,20 @@ Das Bonuskapitel erklärt JOINs jetzt zunächst ohne Tabellenaliase und führt a
 
 Der Abschlusstest verwendet bewusst **nicht** die EventHub-Datenbank. Die neue Datenbank bildet einen Fahrradverleih ab und enthält die Tabellen `kunden`, `stationen`, `fahrraeder`, `ausleihen` und `wartungen`. Vor den Aufgaben wird die Datenbank erneut über ein **ER-Modell in Chen-Notation** und das daraus abgeleitete Relationenmodell eingeführt. Die Schülerinnen und Schüler können alle Tabellen in einem eigenen Test-SQL-Labor erkunden.
 
-Der Test umfasst 36 reguläre Aufgaben mit ansteigender Schwierigkeit und überträgt SELECT, FROM, WHERE, ORDER BY, NOT, LIKE, AND, OR, UPDATE und DELETE auf den neuen Datenbankfall. **INNER JOIN ist bewusst kein Bestandteil des Abschlusstests**, da dieses Thema ausschließlich im freiwilligen Bonuskapitel behandelt wird.
+Jeder Test umfasst 36 reguläre Aufgaben mit ansteigender Schwierigkeit und überträgt SELECT, FROM, WHERE, ORDER BY, NOT, LIKE, AND, OR, UPDATE und DELETE auf den neuen Datenbankfall. **INNER JOIN ist bewusst kein Bestandteil des Abschlusstests**, da dieses Thema ausschließlich im freiwilligen Bonuskapitel behandelt wird.
+
+
+## Version 2.4 – zweiter Abschlusstest und Kursprüfung (27.11.2026)
+
+- RepairPoint: `auftraggeber` (18), `filialen` (5), `techniker` (8), `geraete` (22), `reparaturen` (30). Alle Daten sind fiktiv.
+- MoveNow- und RepairPoint-Test: je 36 Aufgaben (33 SQL, 3 Theorie), ausschließlich reguläre SQL-Inhalte. INNER JOIN bleibt freiwillig im Bonuskapitel.
+- Alle drei Chen-Modelle neu gezeichnet, als vollständige skalierbare SVG-Grafik sichtbar; mit Vergrößerung und separater Ansicht. Die Vorgangstabellen BUCHUNG, EINSATZ und AUSLEIHE sind als eigene Entitätstypen mit Schlüssel dargestellt.
+- Aufgabenversuche nutzen immer den ursprünglichen Datenbestand. Das freie Labor bleibt davon getrennt.
+- Bei Änderungen wird der komplette Datenbankzustand verglichen; bei Sortiergleichständen werden zulässige Reihenfolgen innerhalb gleicher Sortierwerte akzeptiert.
+- Lehrerbereich zählt die regulären Aufgaben und beide Tests getrennt. Bisherige Aufgaben-IDs und Speicher-Namensräume bleiben bestehen. Die neue Testserie nutzt `ftb01` bis `ftb36`.
+- Fortschrittsanzeige, mobile Navigation, Wiederaufnahme der letzten Ansicht und Selbstcheck verbessert. Beim Lehrer-Reset werden die betroffenen Sitzungen beendet; Schülerinnen und Schüler müssen sich erneut anmelden.
+- Automatischer SQL-Prüflauf nach `npm install`: `npm run qa`.
+
+**Update eines bestehenden Repositories:** Dateien aus diesem ZIP vollständig übernehmen; die bisherigen Netlify-Umgebungsvariablen und Blobs-Stores bleiben gleich. Ein bestehender Kursstand wird durch das Update nicht absichtlich gelöscht. Die neuen Testaufgaben starten ohne bisherigen Fortschritt.
+
+**Prüfgrenze:** Der SQL-Datenbestand wurde mit lokalem SQLite getestet und die Darstellung mit Chromium geprüft. Die npm-Installation und das Live-Deployment konnten in der Erstellungsumgebung wegen fehlender Netzwerk-/Registry-Verbindung nicht ausgeführt werden. Nach dem GitHub-Upload bitte den Netlify-Build und den Login testen.
