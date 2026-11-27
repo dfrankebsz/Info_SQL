@@ -123,3 +123,7 @@ Jeder Test umfasst 36 reguläre Aufgaben mit ansteigender Schwierigkeit und übe
 **Update eines bestehenden Repositories:** Dateien aus diesem ZIP vollständig übernehmen; die bisherigen Netlify-Umgebungsvariablen und Blobs-Stores bleiben gleich. Ein bestehender Kursstand wird durch das Update nicht absichtlich gelöscht. Die neuen Testaufgaben starten ohne bisherigen Fortschritt.
 
 **Prüfgrenze:** Der SQL-Datenbestand wurde mit lokalem SQLite getestet und die Darstellung mit Chromium geprüft. Die npm-Installation und das Live-Deployment konnten in der Erstellungsumgebung wegen fehlender Netzwerk-/Registry-Verbindung nicht ausgeführt werden. Nach dem GitHub-Upload bitte den Netlify-Build und den Login testen.
+
+## Version 2.4.1 – Korrektur der letzten UPDATE-Aufgabe
+
+Aufgabe c10: Gaming- oder Sport-Veranstaltungen ab 10 € erhalten 10 % Preisnachlass. Aufgabenstellung, Musterlösung und Hinweis sind auf genau vier betroffene Datensätze abgestimmt. Seed-Daten, Aufgaben-IDs und Speicherstruktur bleiben unverändert.

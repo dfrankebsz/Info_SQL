@@ -2,7 +2,7 @@ window.SQL_COURSE = {
   "meta": {
     "title": "SQL Quest Leipzig",
     "subtitle": "EventHub · MoveNow · RepairPoint",
-    "version": "2.4",
+    "version": "2.4.1",
     "created": "27.11.2026"
   },
   "chapters": [
@@ -1587,13 +1587,13 @@ window.SQL_COURSE = {
       "title": "Mehrere Kategorien gemeinsam ändern",
       "afb": "III",
       "type": "sql",
-      "prompt": "Reduzieren Sie die Preise aller Veranstaltungen aus <strong>Gaming oder Sport</strong> um <strong>10 %</strong>. Formulieren Sie den vollständigen Befehl selbstständig.",
+      "prompt": "Reduzieren Sie die Preise aller Veranstaltungen aus <strong>Gaming oder Sport</strong>, die mindestens <strong>10 €</strong> kosten, um <strong>10 %</strong>. Formulieren Sie den vollständigen Befehl selbstständig.",
       "starter": "",
-      "expectedSql": "UPDATE veranstaltungen SET Preis = Preis * 0.90 WHERE Kategorie='Gaming' OR Kategorie='Sport';",
-      "solution": "UPDATE veranstaltungen SET Preis = Preis * 0.90 WHERE Kategorie='Gaming' OR Kategorie='Sport';",
+      "expectedSql": "UPDATE veranstaltungen SET Preis = Preis * 0.90 WHERE (Kategorie='Gaming' OR Kategorie='Sport') AND Preis >= 10;",
+      "solution": "UPDATE veranstaltungen SET Preis = Preis * 0.90 WHERE (Kategorie='Gaming' OR Kategorie='Sport') AND Preis >= 10;",
       "mode": "mutation",
       "verifySql": "SELECT EventID,Kategorie,Preis FROM veranstaltungen ORDER BY EventID;",
-      "rowHint": "5 Datensatz/Datensätze werden geändert"
+      "rowHint": "4 Datensätze werden geändert"
     },
     {
       "id": "w15",
