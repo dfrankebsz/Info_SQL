@@ -1,11 +1,11 @@
 # SQL Quest Leipzig
 
-Interaktiver SQL-Lernkurs für Netlify mit der festen Übungsdatenbank **EventHub Leipzig**.
+Interaktiver SQL-Lernkurs für Netlify mit der festen Kursdatenbank **EventHub Leipzig** und einer getrennten Transferdatenbank **MoveNow Leipzig** für den Abschlusstest.
 
 ## Architektur
 
 - **Frontend:** statisches HTML/CSS/JavaScript in `public/`
-- **SQL-Übungsdatenbank:** SQLite über `sql.js`/WebAssembly direkt im Browser
+- **SQL-Übungsdatenbanken:** zwei getrennte SQLite-Datenbanken über `sql.js`/WebAssembly direkt im Browser (`seed.sql` für EventHub, `test-seed.sql` für MoveNow)
 - **Konten, Klassen, Fortschritt, XP:** Netlify Functions + Netlify Blobs
 - **Kein Supabase und kein Supabase-SQL-Editor erforderlich**
 - **Kein allgemeiner AUTH-Schlüssel erforderlich**
@@ -34,7 +34,7 @@ Die relationale SQL-Übungsdatenbank läuft isoliert pro Browser. Dadurch könne
 6. **LIKE, AND, OR und Klammern**
 7. **UPDATE und DELETE**
 8. **Bonuskapitel INNER JOIN:** Schlüsselbeziehungen aus dem Datenmodell werden in echte Mehrtabellenabfragen überführt.
-9. **Abschlusstest**
+9. **Abschlusstest mit neuer Transferdatenbank MoveNow Leipzig:** eigenes ER-Modell in Chen-Notation, eigenes Relationenmodell, eigenes SQL-Labor und neue Aufgaben
 
 Innerhalb der Kapitel steigt die Schwierigkeit. Spätere Aufgaben geben keine Teile des SQL-Befehls mehr vor. Kapitel 4 bis 6 enthalten besonders viele kumulative Aufgaben, in denen zuvor gelernte Klauseln kombiniert werden.
 
@@ -42,8 +42,8 @@ Innerhalb der Kapitel steigt die Schwierigkeit. Spätere Aufgaben geben keine Te
 
 - **100 reguläre Aufgaben**
 - **25 × AFB I, 50 × AFB II, 25 × AFB III**
-- **24 Aufgaben im Abschlusstest**
-- **12 Aufgaben im Bonuskapitel INNER JOIN**, ausschließlich AFB II/III
+- **36 reguläre Aufgaben im Abschlusstest**: 9 × AFB I, 18 × AFB II, 9 × AFB III
+- **13 Aufgaben im Bonuskapitel INNER JOIN**, ausschließlich AFB II/III
 - zusätzlich **8 Bonusmissionen** in AFB II/III
 - echte SQL-Abfragen mit Ergebnistabellen
 - Tabellenfilter im Detektivfall
@@ -71,7 +71,8 @@ Das Bonuskapitel erklärt INNER JOIN über die bereits bekannten Beziehungen des
 - Gastmodus sowie Konten mit Klasse + Nickname + Passwort
 - Klassenbasierter Lehrerzugang
 - Nutzer löschen, Passwörter zurücksetzen, Fortschritt einzeln oder klassenweit zurücksetzen
-- SQL-Labor mit Tabellenbrowser und Reset-Funktion
+- SQL-Labor mit Tabellenbrowser und Reset-Funktion für EventHub
+- separates MoveNow-SQL-Labor direkt im Abschlusstest mit eigenem Reset und Tabellenbrowser
 - W3Schools-Videos und Tutorialseiten aus dem Unterrichtsmaterial verlinkt
 - XP, Kapitel-Badges, Themes, Avatare, Haustiere und Outfits
 - 10-Punkte-Selbstcheck auf Skala 1–5 mit reversiblem Erledigt-Status
@@ -91,3 +92,15 @@ npx netlify dev
 ```
 
 Für Anmeldung und Netlify Blobs ist `netlify dev` oder ein echtes Netlify-Deployment erforderlich.
+
+
+## INNER JOIN – didaktische Ergänzung in Version 2.2.1
+
+Das Bonuskapitel erklärt JOINs jetzt zunächst ohne Tabellenaliase und führt anschließend die Alias-Schreibweise mit `AS` ein. Dabei wird ausdrücklich erläutert, dass z. B. `buchungen AS b` den selbst gewählten Kurznamen `b` festlegt und `b.BuchungID` die Spalte `BuchungID` aus dieser Tabelle bezeichnet. Eine zusätzliche Verständnisaufgabe lässt die Alias-Schreibweise zuordnen, bevor die ersten JOIN-Abfragen bearbeitet werden.
+
+
+## Abschlusstest – Transferdatenbank MoveNow Leipzig
+
+Der Abschlusstest verwendet bewusst **nicht** die EventHub-Datenbank. Die neue Datenbank bildet einen Fahrradverleih ab und enthält die Tabellen `kunden`, `stationen`, `fahrraeder`, `ausleihen` und `wartungen`. Vor den Aufgaben wird die Datenbank erneut über ein **ER-Modell in Chen-Notation** und das daraus abgeleitete Relationenmodell eingeführt. Die Schülerinnen und Schüler können alle Tabellen in einem eigenen Test-SQL-Labor erkunden.
+
+Der Test umfasst 36 reguläre Aufgaben mit ansteigender Schwierigkeit und überträgt SELECT, FROM, WHERE, ORDER BY, NOT, LIKE, AND, OR, UPDATE und DELETE auf den neuen Datenbankfall. **INNER JOIN ist bewusst kein Bestandteil des Abschlusstests**, da dieses Thema ausschließlich im freiwilligen Bonuskapitel behandelt wird.

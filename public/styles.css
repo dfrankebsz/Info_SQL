@@ -12,3 +12,10 @@
 .filter-lab{margin-top:.85rem;border:1px solid var(--line);border-radius:14px;padding:.9rem;background:#fbfcfe}.filter-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem;margin-bottom:.75rem}.filter-field{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}.filter-field select,.filter-field input{width:100%;padding:.6rem;border:1px solid #cfd7e6;border-radius:9px;background:#fff}.filter-multi{border:1px solid #d8dee9;border-radius:10px;padding:.55rem}.filter-multi legend{font-weight:800;padding:0 .3rem}.filter-multi label{display:inline-flex;gap:.3rem;align-items:center;margin:.25rem .65rem .25rem 0;font-weight:500}.filter-status{padding:.55rem .7rem;border-radius:9px;background:#eef4ff;color:#23408f;margin-bottom:.6rem}.filter-table{max-height:310px;overflow:auto;border:1px solid var(--line);border-radius:10px}.target-output{margin:.85rem 0;padding:.75rem;border:1px solid #cfd8ee;border-radius:12px;background:#f8faff}.target-output p{margin:.1rem 0 .5rem}.table-scroll{overflow:auto}.target-output .data-table{min-width:420px}
 @media(max-width:900px){.schema-grid{grid-template-columns:1fr 1fr}.er-diagram.chen{min-width:900px}}
 @media(max-width:560px){.schema-grid{grid-template-columns:1fr}.filter-controls{grid-template-columns:1fr}}
+
+/* v2.3: eigener MoveNow-Abschlusstest */
+.test-lab{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:0 5px 18px rgba(15,23,42,.04)}
+.test-lab .sql-input{width:100%;min-height:190px;background:#0b1736;color:#dce7ff;border:0;border-radius:12px;padding:1rem;font:15px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.test-lab .lab-toolbar select{padding:.55rem .7rem;border:1px solid #cfd7e6;border-radius:9px;background:#fff}
+.schema-card em{display:block;margin-top:.45rem;font-size:.78rem;color:#475467;font-style:normal;font-weight:700}
+.test-task-section{margin-top:2rem}

@@ -13,7 +13,7 @@
   let progress = defaultProgress();
   let session = localStorage.getItem('sqlq_session') || '';
   let currentUser = null;
-  let SQL = null, seedSql = '', labDb = null;
+  let SQL = null, seedSql = '', testSeedSql = '', labDb = null, testLabDb = null;
   let currentView = 'home';
   let syncTimer = null;
   let selectedDragChip = null;
@@ -33,9 +33,13 @@
 
   async function initDatabase(){
     try{
-      seedSql = await fetch('seed.sql').then(r => {if(!r.ok) throw new Error('seed.sql fehlt'); return r.text();});
+      [seedSql, testSeedSql] = await Promise.all([
+        fetch('seed.sql').then(r => {if(!r.ok) throw new Error('seed.sql fehlt'); return r.text();}),
+        fetch('test-seed.sql').then(r => {if(!r.ok) throw new Error('test-seed.sql fehlt'); return r.text();})
+      ]);
       SQL = await window.initSqlJs({locateFile:file => `vendor/${file}`});
       resetLabDb();
+      resetTestLabDb();
       refreshAllFilterTasks();
       $('#labStatus').textContent = 'Datenbank bereit';
     }catch(err){
@@ -43,12 +47,18 @@
       $('#labResult').innerHTML = `<div class="feedback bad">${escapeHtml(err.message)}. Prüfen Sie die Internetverbindung, da sql.js als Bibliothek geladen wird.</div>`;
     }
   }
-  function freshDb(){ const db = new SQL.Database(); db.exec(seedSql); return db; }
-  function resetLabDb(){ if(!SQL) return; try{ labDb?.close(); }catch{} labDb=freshDb(); refreshTableSelect(); }
+  function freshDb(seedText=seedSql){ const db = new SQL.Database(); db.exec(seedText); return db; }
+  function resetLabDb(){ if(!SQL) return; try{ labDb?.close(); }catch{} labDb=freshDb(seedSql); refreshTableSelect(); }
+  function resetTestLabDb(){ if(!SQL || !testSeedSql) return; try{ testLabDb?.close(); }catch{} testLabDb=freshDb(testSeedSql); refreshTestTableSelect(); }
   function refreshTableSelect(){
     if(!labDb) return;
     const names = labDb.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name;")[0]?.values.flat() || [];
-    $('#tableSelect').innerHTML = names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+    if($('#tableSelect')) $('#tableSelect').innerHTML = names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+  }
+  function refreshTestTableSelect(){
+    if(!testLabDb || !$('#testTableSelect')) return;
+    const names = testLabDb.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name;")[0]?.values.flat() || [];
+    $('#testTableSelect').innerHTML = names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
   }
 
   function loadGuest(){
@@ -252,11 +262,97 @@
 
   function renderJoinBridge(){ return `<section class="section"><div class="chapter-head"><div><h3>Join-Pfade in EventHub</h3><p>Klicken Sie auf eine Tabelle, um sie im SQL-Labor zu öffnen. Folgen Sie den Fremdschlüsseln wie einem Weg durch das Relationenmodell.</p></div></div><div class="schema-grid"><button class="schema-card" data-open-table="kunden"><strong>kunden</strong><small>PK KundenID</small><span>1 → n zu buchungen</span></button><button class="schema-card" data-open-table="buchungen"><strong>buchungen</strong><small>FK KundenID · EventID</small><span>Verbindet Kunde und Veranstaltung</span></button><button class="schema-card" data-open-table="veranstaltungen"><strong>veranstaltungen</strong><small>PK EventID · FK OrtID</small><span>n → 1 zu orte</span></button><button class="schema-card" data-open-table="orte"><strong>orte</strong><small>PK OrtID</small><span>Veranstaltungsort</span></button><button class="schema-card" data-open-table="einsaetze"><strong>einsaetze</strong><small>FK EventID · MitarbeiterID</small><span>Verbindet Event und Mitarbeitende</span></button><button class="schema-card" data-open-table="mitarbeitende"><strong>mitarbeitende</strong><small>PK MitarbeiterID</small><span>Personaldaten</span></button></div><div class="syntax"><code>FROM buchungen b<br>INNER JOIN kunden k ON b.KundenID = k.KundenID<br>INNER JOIN veranstaltungen v ON b.EventID = v.EventID</code></div></section>`; }
 
-  function renderTest(){
-    currentView='test'; const ts=C.tasks.filter(t=>t.isTest); const done=ts.filter(t=>progress.completed?.[t.id]).length;
-    $('#main').innerHTML=`<section class="hero"><span class="badge">Abschlusstest</span><h1>SQL Kompetenz-Check</h1><p>Der Test bündelt die wichtigsten Kompetenzen. Die Aufgaben bleiben einzeln überprüfbar; bei jeder SQL-Aufgabe sehen Sie weiterhin die erwartete Ergebniszahl.</p><div class="hero-actions"><strong>${done}/${ts.length} erledigt</strong></div></section><div class="task-grid">${ts.map(renderTask).join('')}</div>`; hydrateTaskState();
+  function renderTestER(){
+    return `<div class="er-wrap"><div class="er-legend"><span><i class="legend-entity"></i> Entitätstyp</span><span><i class="legend-relation"></i> Beziehung</span><span><i class="legend-attribute"></i> Attribut</span><span><u>unterstrichen</u> = Primärschlüssel</span></div>
+    <svg class="er-diagram chen" viewBox="0 0 1220 760" role="img" aria-label="ER-Modell MoveNow Leipzig in Chen-Notation">
+      <!-- KUNDE -->
+      <rect class="er-entity" x="70" y="300" width="170" height="62"/><text class="er-text center" x="155" y="337">KUNDE</text>
+      <line class="er-line" x1="120" y1="300" x2="85" y2="235"/><ellipse class="er-attribute" cx="75" cy="200" rx="68" ry="27"/><text class="er-small center underline" x="75" y="205">KundenID</text>
+      <line class="er-line" x1="155" y1="300" x2="155" y2="225"/><ellipse class="er-attribute" cx="155" cy="190" rx="62" ry="27"/><text class="er-small center" x="155" y="195">Name</text>
+      <line class="er-line" x1="205" y1="300" x2="245" y2="235"/><ellipse class="er-attribute" cx="275" cy="200" rx="62" ry="27"/><text class="er-small center" x="275" y="205">Stadt</text>
+      <line class="er-line" x1="105" y1="362" x2="70" y2="415"/><ellipse class="er-attribute" cx="60" cy="450" rx="72" ry="27"/><text class="er-small center" x="60" y="455">Kundentyp</text>
+      <line class="er-line" x1="195" y1="362" x2="235" y2="415"/><ellipse class="er-attribute" cx="270" cy="450" rx="82" ry="27"/><text class="er-small center" x="270" y="455">RegistriertAm</text>
+
+      <!-- LEIHT -->
+      <polygon class="er-relation" points="330,295 420,330 330,365 240,330"/><text class="er-small center" x="330" y="335">leiht</text>
+      <line class="er-line" x1="240" y1="330" x2="240" y2="330"/><text class="cardinality" x="253" y="315">n</text>
+      <line class="er-line" x1="420" y1="330" x2="500" y2="330"/><text class="cardinality" x="455" y="315">m</text>
+      <line class="er-line" x1="330" y1="295" x2="330" y2="235"/><ellipse class="er-attribute" cx="330" cy="205" rx="72" ry="27"/><text class="er-small center" x="330" y="210">Startdatum</text>
+      <line class="er-line" x1="300" y1="365" x2="275" y2="420"/><ellipse class="er-attribute" cx="270" cy="455" rx="72" ry="27"/><text class="er-small center" x="270" y="460">Enddatum</text>
+      <line class="er-line" x1="360" y1="365" x2="395" y2="420"/><ellipse class="er-attribute" cx="420" cy="455" rx="62" ry="27"/><text class="er-small center" x="420" y="460">Status</text>
+
+      <!-- FAHRRAD -->
+      <rect class="er-entity" x="500" y="300" width="180" height="62"/><text class="er-text center" x="590" y="337">FAHRRAD</text>
+      <line class="er-line" x1="530" y1="300" x2="505" y2="235"/><ellipse class="er-attribute" cx="495" cy="200" rx="62" ry="27"/><text class="er-small center underline" x="495" y="205">RadID</text>
+      <line class="er-line" x1="570" y1="300" x2="570" y2="225"/><ellipse class="er-attribute" cx="570" cy="190" rx="62" ry="27"/><text class="er-small center" x="570" y="195">Modell</text>
+      <line class="er-line" x1="635" y1="300" x2="675" y2="235"/><ellipse class="er-attribute" cx="700" cy="200" rx="58" ry="27"/><text class="er-small center" x="700" y="205">Typ</text>
+      <line class="er-line" x1="530" y1="362" x2="500" y2="420"/><ellipse class="er-attribute" cx="485" cy="455" rx="82" ry="27"/><text class="er-small center" x="485" y="460">PreisProTag</text>
+      <line class="er-line" x1="635" y1="362" x2="670" y2="420"/><ellipse class="er-attribute" cx="690" cy="455" rx="62" ry="27"/><text class="er-small center" x="690" y="460">Status</text>
+
+      <!-- STEHT AN -->
+      <polygon class="er-relation" points="785,295 875,330 785,365 695,330"/><text class="er-small center" x="785" y="326"><tspan x="785">steht</tspan><tspan x="785" dy="14">an</tspan></text>
+      <line class="er-line" x1="680" y1="330" x2="695" y2="330"/><text class="cardinality" x="685" y="315">n</text>
+      <line class="er-line" x1="875" y1="330" x2="940" y2="330"/><text class="cardinality" x="905" y="315">1</text>
+
+      <!-- STATION -->
+      <rect class="er-entity" x="940" y="300" width="180" height="62"/><text class="er-text center" x="1030" y="337">STATION</text>
+      <line class="er-line" x1="980" y1="300" x2="955" y2="235"/><ellipse class="er-attribute" cx="945" cy="200" rx="72" ry="27"/><text class="er-small center underline" x="945" y="205">StationsID</text>
+      <line class="er-line" x1="1030" y1="300" x2="1030" y2="225"/><ellipse class="er-attribute" cx="1030" cy="190" rx="82" ry="27"/><text class="er-small center" x="1030" y="195">Bezeichnung</text>
+      <line class="er-line" x1="1090" y1="300" x2="1130" y2="240"/><ellipse class="er-attribute" cx="1150" cy="205" rx="68" ry="27"/><text class="er-small center" x="1150" y="210">Stadtteil</text>
+      <line class="er-line" x1="1030" y1="362" x2="1030" y2="420"/><ellipse class="er-attribute" cx="1030" cy="455" rx="72" ry="27"/><text class="er-small center" x="1030" y="460">Kapazitaet</text>
+
+      <!-- HAT / WARTUNG -->
+      <polygon class="er-relation" points="590,535 670,570 590,605 510,570"/><text class="er-small center" x="590" y="575">hat</text>
+      <line class="er-line" x1="590" y1="362" x2="590" y2="535"/><text class="cardinality" x="605" y="510">1</text>
+      <line class="er-line" x1="590" y1="605" x2="590" y2="650"/><text class="cardinality" x="605" y="635">n</text>
+      <rect class="er-entity" x="500" y="650" width="180" height="62"/><text class="er-text center" x="590" y="687">WARTUNG</text>
+      <line class="er-line" x1="500" y1="665" x2="430" y2="640"/><ellipse class="er-attribute" cx="375" cy="625" rx="78" ry="27"/><text class="er-small center underline" x="375" y="630">WartungID</text>
+      <line class="er-line" x1="525" y1="712" x2="475" y2="735"/><ellipse class="er-attribute" cx="430" cy="735" rx="58" ry="24"/><text class="er-small center" x="430" y="740">Datum</text>
+      <line class="er-line" x1="590" y1="712" x2="590" y2="735"/><ellipse class="er-attribute" cx="590" cy="735" rx="58" ry="24"/><text class="er-small center" x="590" y="740">Art</text>
+      <line class="er-line" x1="655" y1="712" x2="705" y2="735"/><ellipse class="er-attribute" cx="750" cy="735" rx="58" ry="24"/><text class="er-small center" x="750" y="740">Kosten</text>
+    </svg>
+    <div class="er-info"><strong>Vom ER- zum Relationenmodell:</strong> Die n:m-Beziehung <em>leiht</em> wird als Tabelle <code>ausleihen</code> umgesetzt und erhält zusätzlich die eigene <code>AusleihID</code>. Die n:1-Beziehung <em>steht an</em> wird durch <code>StationsID</code> als Fremdschlüssel in <code>fahrraeder</code> umgesetzt. Eine Wartung gehört jeweils zu einem Fahrrad; deshalb enthält <code>wartungen</code> die <code>RadID</code> als Fremdschlüssel.</div></div>`;
   }
-  function renderBonus(){ currentView='bonus'; $('#main').innerHTML=`<section class="hero"><span class="badge">Bonus</span><h1>Extra Queries</h1><p>Bonusmissionen liegen in AFB II und III und geben zusätzliche XP.</p></section><div class="task-grid">${C.bonusTasks.map(renderTask).join('')}</div>`; hydrateTaskState(); }
+
+  function renderTestRelationalOverview(){
+    const cards=(C.finalCase?.tables||[]).map(t=>`<button class="schema-card" data-open-test-table="${escapeHtml(t.name)}"><strong>${escapeHtml(t.name)}</strong><small>${escapeHtml(t.key)}</small><span>${escapeHtml(t.fields)}</span><em>${t.count} Datensätze</em></button>`).join('');
+    return `<section class="section"><div class="chapter-head"><div><h3>Relationenmodell der Testdatenbank</h3><p>Diese Tabellen stehen nur im Abschlusstest zur Verfügung. Klicken Sie auf eine Tabelle, um sie im Test-SQL-Labor zu öffnen.</p></div></div><div class="schema-grid">${cards}</div>
+    <div class="warning"><strong>Wichtig:</strong> Die Tabellen- und Attributnamen unterscheiden sich bewusst von EventHub. Prüfen Sie vor jeder Abfrage, welche Tabelle die benötigten Informationen enthält und welche Spalten exakt so benannt sind.</div></section>`;
+  }
+
+  function renderTestLab(){
+    return `<section class="section test-lab" id="testSqlLab"><div class="chapter-head"><div><span class="badge">Eigene Testdatenbank</span><h3>SQL-Labor · MoveNow Leipzig</h3><p>Hier können Sie die neue Datenbank frei erkunden. Änderungen wirken nur auf Ihre aktuelle Laborinstanz. Mit „Testdatenbank zurücksetzen“ stellen Sie jederzeit den Ausgangszustand wieder her.</p></div></div>
+      <div class="lab-toolbar"><select id="testTableSelect" aria-label="Tabelle der Testdatenbank"></select><button class="btn small" data-testlab-show>Ausgewählte Tabelle anzeigen</button><button class="btn small" data-testlab-reset>Testdatenbank zurücksetzen</button></div>
+      <textarea id="testLabSql" class="sql-input" spellcheck="false" placeholder="Schreiben Sie hier SQL für MoveNow …">SELECT *\nFROM fahrraeder;</textarea>
+      <div class="task-actions"><button class="btn primary" data-testlab-run>▶ SQL ausführen</button><span id="testLabStatus">Testdatenbank wird geladen …</span></div>
+      <div class="result-box" id="testLabResult"></div>
+    </section>`;
+  }
+
+  function renderTest(){
+    currentView='test';
+    const ts=C.tasks.filter(t=>t.isTest), done=ts.filter(t=>progress.completed?.[t.id]).length;
+    const groups=[
+      ['A','Teil A · Datenbank lesen und Grundbefehle','Orientieren Sie sich zuerst in der neuen Datenbank und übertragen Sie die grundlegenden SQL-Befehle.'],
+      ['B','Teil B · Filtern, sortieren, kombinieren und Daten verändern','Hier werden mehrere bereits gelernte Befehle zunehmend miteinander kombiniert.'],
+      ['C','Teil C · Transfer und komplexe Geschäftsfälle','Die Aufgaben sind bewusst offen formuliert. Entwickeln Sie vollständige SQL-Statements selbstständig.']
+    ];
+    const taskSections=groups.map(([id,title,desc])=>`<section class="section test-task-section"><div class="chapter-head"><div><h2>${title}</h2><p>${desc}</p></div><strong>${ts.filter(t=>t.testGroup===id&&progress.completed?.[t.id]).length}/${ts.filter(t=>t.testGroup===id).length}</strong></div><div class="task-grid">${ts.filter(t=>t.testGroup===id).map(renderTask).join('')}</div></section>`).join('');
+    $('#main').innerHTML=`<section class="hero"><span class="badge">Abschlusstest · neue Datenbank</span><h1>${escapeHtml(C.finalCase?.title||'MoveNow Leipzig')}</h1><p>${escapeHtml(C.finalCase?.intro||'Übertragen Sie Ihre SQL-Kompetenzen auf einen neuen Datenbankfall.')}</p><div class="hero-actions"><strong>${done}/${ts.length} reguläre Testaufgaben erledigt</strong><a class="btn" href="#testSqlLab">Zum Test-SQL-Labor</a></div></section>
+      <section class="section"><div class="chapter-head"><div><h2>Datenbankübersicht</h2><p>Lesen Sie das Modell wie zu Beginn des Kurses: zuerst die konzeptionelle Ebene in Chen-Notation, danach das konkrete Relationenmodell.</p></div></div>${renderTestER()}</section>
+      ${renderTestRelationalOverview()}
+      ${renderTestLab()}
+      ${taskSections}`;
+    hydrateTaskState();
+    refreshTestTableSelect();
+    if(testLabDb && $('#testLabStatus')) $('#testLabStatus').textContent='Testdatenbank bereit';
+  }
+  function renderBonus(){
+    currentView='bonus';
+    const tasks=C.bonusTasks;
+    $('#main').innerHTML=`<section class="hero"><span class="badge">Bonus</span><h1>Extra Queries</h1><p>Bonusmissionen liegen in AFB II und III und geben zusätzliche XP.</p></section><div class="task-grid">${tasks.map(renderTask).join('')}</div>`;
+    hydrateTaskState();
+  }
 
   function renderTask(t){
     const done=!!progress.completed?.[t.id];
@@ -277,7 +373,7 @@
     } else if(t.type==='free'){
       body=`<textarea data-answer="${t.id}" rows="5" placeholder="Ihre fachliche Antwort …">${escapeHtml(answer)}</textarea><div class="task-actions"><button class="btn small" data-save-free="${t.id}">Antwort speichern</button>${ext}</div><div class="self-check ${solutionSeen?'':'hidden'}" data-self="${t.id}"><p>Vergleichen Sie Ihre Antwort mit der Musterlösung.</p><div class="task-actions"><button class="btn small primary" data-self-ok="${t.id}">Richtig – als korrekt werten</button><button class="btn small" data-self-retry="${t.id}">Nochmal bearbeiten</button></div></div>`;
     } else if(t.type==='sql'){
-      const sql=answer || t.starter || ''; body=`<textarea class="sql-input" data-sql="${t.id}" spellcheck="false" placeholder="Schreiben Sie hier Ihren vollständigen SQL-Befehl …">${escapeHtml(sql)}</textarea><div class="task-actions"><button class="btn small" data-run-task="${t.id}">▶ Ausführen</button><button class="btn small primary" data-check-task="${t.id}">✓ Ergebnis prüfen</button><button class="btn small" data-to-lab="${t.id}">Im großen SQL-Labor öffnen</button></div><div class="result-box task-result" id="result-${t.id}"></div>`;
+      const sql=answer || t.starter || ''; const labLabel=t.database==='test'?'Im Test-SQL-Labor öffnen':'Im großen SQL-Labor öffnen'; body=`<textarea class="sql-input" data-sql="${t.id}" spellcheck="false" placeholder="Schreiben Sie hier Ihren vollständigen SQL-Befehl …">${escapeHtml(sql)}</textarea><div class="task-actions"><button class="btn small" data-run-task="${t.id}">▶ Ausführen</button><button class="btn small primary" data-check-task="${t.id}">✓ Ergebnis prüfen</button><button class="btn small" data-to-lab="${t.id}">${labLabel}</button></div><div class="result-box task-result" id="result-${t.id}"></div>`;
     } else if(t.type==='filter'){
       body=renderFilterTask(t);
     }
@@ -326,11 +422,15 @@
     const sol=e.target.closest('[data-solution]'); if(sol){revealSolution(sol.dataset.solution);return;}
     const check=e.target.closest('[data-check]'); if(check){checkObjective(check.dataset.check);return;}
     const openTable=e.target.closest('[data-open-table]'); if(openTable){const n=openTable.dataset.openTable;$('#labSql').value=`SELECT *\nFROM ${n};`;$('#labPanel').classList.add('open');runLabSql();return;}
+    const openTestTable=e.target.closest('[data-open-test-table]'); if(openTestTable){const n=openTestTable.dataset.openTestTable;if($('#testLabSql')){$('#testLabSql').value=`SELECT *\nFROM ${n};`;runTestLabSql();$('#testSqlLab')?.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+    if(e.target.closest('[data-testlab-run]')){runTestLabSql();return;}
+    if(e.target.closest('[data-testlab-show]')){const n=$('#testTableSelect')?.value;if(n&&$('#testLabSql')){$('#testLabSql').value=`SELECT *\nFROM ${n};`;runTestLabSql();}return;}
+    if(e.target.closest('[data-testlab-reset]')){if(confirm('Testdatenbank MoveNow auf den Ausgangszustand zurücksetzen?')){resetTestLabDb();if($('#testLabResult'))$('#testLabResult').innerHTML='';if($('#testLabStatus'))$('#testLabStatus').textContent='Ausgangszustand wiederhergestellt';}return;}
     const fcheck=e.target.closest('[data-check-filter]'); if(fcheck){checkFilterTask(fcheck.dataset.checkFilter);return;}
     const freset=e.target.closest('[data-reset-filter]'); if(freset){resetFilterTask(freset.dataset.resetFilter);return;}
     const run=e.target.closest('[data-run-task]'); if(run){runTaskSql(run.dataset.runTask,false);return;}
     const checksql=e.target.closest('[data-check-task]'); if(checksql){checkSqlTask(checksql.dataset.checkTask);return;}
-    const tolab=e.target.closest('[data-to-lab]'); if(tolab){const id=tolab.dataset.toLab;$('#labSql').value=$(`[data-sql="${id}"]`)?.value||'';$('#labPanel').classList.add('open');return;}
+    const tolab=e.target.closest('[data-to-lab]'); if(tolab){const id=tolab.dataset.toLab,t=taskMap[id],sql=$(`[data-sql="${id}"]`)?.value||'';if(t?.database==='test'&&$('#testLabSql')){$('#testLabSql').value=sql;$('#testSqlLab')?.scrollIntoView({behavior:'smooth',block:'start'});}else{$('#labSql').value=sql;$('#labPanel').classList.add('open');}return;}
     const save=e.target.closest('[data-save-free]'); if(save){saveFree(save.dataset.saveFree);return;}
     const selfok=e.target.closest('[data-self-ok]'); if(selfok){completeTask(selfok.dataset.selfOk); showFeedback(selfok.dataset.selfOk,true,'Selbstkontrolle gespeichert.');return;}
     const retry=e.target.closest('[data-self-retry]'); if(retry){const id=retry.dataset.selfRetry; $(`[data-self="${id}"]`)?.classList.add('hidden'); $(`#solution-${id}`)?.classList.remove('visible'); return;}
@@ -390,16 +490,28 @@
     try{const result=labDb.exec(sql);const changed=labDb.getRowsModified();renderSqlResult($('#labResult'),result,changed);$('#labStatus').textContent=result.length?`${result[0].values.length} Zeile(n) im ersten Resultset`: `${changed} Zeile(n) geändert`;refreshTableSelect();}
     catch(e){$('#labResult').innerHTML=`<div class="feedback bad">${escapeHtml(e.message)}</div>`;$('#labStatus').textContent='Fehler';}
   }
+  function runTestLabSql(){
+    if(!testLabDb||!$('#testLabSql')){if($('#testLabStatus'))$('#testLabStatus').textContent='SQL-Engine noch nicht bereit';return;}
+    const sql=$('#testLabSql').value.trim(); if(!sql)return;
+    try{const result=testLabDb.exec(sql);const changed=testLabDb.getRowsModified();renderSqlResult($('#testLabResult'),result,changed);$('#testLabStatus').textContent=result.length?`${result[0].values.length} Zeile(n) im ersten Resultset`: `${changed} Zeile(n) geändert`;refreshTestTableSelect();}
+    catch(e){$('#testLabResult').innerHTML=`<div class="feedback bad">${escapeHtml(e.message)}</div>`;$('#testLabStatus').textContent='Fehler';}
+  }
   function runTaskSql(id){
-    if(!labDb)return; const area=$(`[data-sql="${id}"]`); const sql=area.value.trim(); progress.answers[id]=sql;saveLocal();
-    try{const r=labDb.exec(sql);const changed=labDb.getRowsModified();renderSqlResult($(`#result-${id}`),r,changed);}
+    const t=taskMap[id];
+    if(!SQL || (!labDb && t?.database!=='test'))return;
+    const area=$(`[data-sql="${id}"]`), sql=area.value.trim(); progress.answers[id]=sql;saveLocal();
+    let tempDb=null, db=labDb;
+    if(t?.database==='test'){tempDb=freshDb(testSeedSql);db=tempDb;}
+    try{const r=db.exec(sql);const changed=db.getRowsModified();renderSqlResult($(`#result-${id}`),r,changed);if(t?.database!=='test')refreshTableSelect();}
     catch(e){$(`#result-${id}`).innerHTML=`<div class="feedback bad">${escapeHtml(e.message)}</div>`;}
+    finally{try{tempDb?.close();}catch{}}
   }
   function checkSqlTask(id){
     if(!SQL)return; const t=taskMap[id], sql=$(`[data-sql="${id}"]`)?.value.trim()||''; progress.answers[id]=sql;saveLocal(); if(!sql){showFeedback(id,false,'Bitte geben Sie zuerst einen SQL-Befehl ein.');return;}
+    const taskSeed=t?.database==='test'?testSeedSql:seedSql;
     let u,e;
     try{
-      u=freshDb(); e=freshDb();
+      u=freshDb(taskSeed); e=freshDb(taskSeed);
       const ur=u.exec(sql); e.exec(t.expectedSql);
       let ok;
       if(t.mode==='mutation') ok=compareResults(u.exec(t.verifySql),e.exec(t.verifySql),true);

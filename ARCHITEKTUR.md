@@ -2,7 +2,10 @@
 
 Browser
 → statischer Netlify-Kurs
-→ sql.js / SQLite-WASM für die persönliche Übungsdatenbank
+→ sql.js / SQLite-WASM für zwei persönliche Übungsdatenbanken
+
+- `public/seed.sql` → EventHub Leipzig für die Lernkapitel
+- `public/test-seed.sql` → MoveNow Leipzig ausschließlich für den Abschlusstest
 
 Browser
 → Netlify Functions
@@ -11,11 +14,13 @@ Browser
 ## Trennung der Verantwortlichkeiten
 
 **SQLite/sql.js**
-- EventHub-Tabellen und Seed-Datensätze
+- EventHub-Tabellen und Seed-Datensätze für den Kurs
+- MoveNow-Tabellen und eigener Seed-Datensatz für den Transfer-Abschlusstest
 - echte SELECT-/UPDATE-/DELETE-Ausführung
-- echte INNER-JOIN-Abfragen über zwei, drei und vier Tabellen
+- echte INNER-JOIN-Abfragen
 - Ergebnistabellen und automatische Ergebnisprüfung
-- pro Browser isoliert und jederzeit zurücksetzbar
+- zwei voneinander getrennte Laborinstanzen, jeweils jederzeit zurücksetzbar
+- Prüfaufgaben werden immer gegen eine frische Instanz des passenden Seeds kontrolliert
 
 **Netlify Blobs**
 - Nutzerkonten und Passwort-Hashes

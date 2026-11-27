@@ -2,7 +2,7 @@ window.SQL_COURSE = {
   "meta": {
     "title": "SQL Quest Leipzig",
     "subtitle": "EventHub-Datenbank · SQL Schritt für Schritt",
-    "version": "2.2",
+    "version": "2.3.1",
     "created": "20.11.2026"
   },
   "chapters": [
@@ -128,8 +128,8 @@ window.SQL_COURSE = {
       "id": "join",
       "icon": "🔗",
       "title": "8 · Bonus · INNER JOIN",
-      "subtitle": "Informationen aus mehreren Tabellen verbinden",
-      "intro": "<p>Dieses Bonuskapitel erweitert Ihre SQL-Kompetenz um <strong>INNER JOIN</strong>. Ein INNER JOIN verbindet Datensätze aus zwei oder mehr Tabellen über zusammengehörige Schlüsselwerte. Im Ergebnis erscheinen nur Zeilen, für die auf beiden Seiten ein passender Wert vorhanden ist.</p><div class=\"syntax\"><code>SELECT b.BuchungID, k.Name<br>FROM buchungen b<br>INNER JOIN kunden k<br>&nbsp;&nbsp;ON b.KundenID = k.KundenID;</code></div><p>Die <strong>ON-Bedingung</strong> beschreibt, welche Schlüssel zusammengehören. Tabellenaliasnamen wie <code>b</code> und <code>k</code> sind kurze Ersatznamen und machen längere Abfragen übersichtlicher.</p><div class=\"warning\"><strong>Querverbindung zum Datenmodell:</strong> Das ER-Modell zeigt, welche Entitätstypen miteinander verbunden sind. Im Relationenmodell erkennen Sie diese Verbindung an Primär- und Fremdschlüsseln. INNER JOIN nutzt genau diese Schlüsselbeziehungen, um Informationen wieder zusammenzuführen.</div>",
+      "subtitle": "Tabellen Schritt für Schritt über Schlüssel verbinden",
+      "intro": "<p><strong>Was ist ein INNER JOIN?</strong> Stellen Sie sich zwei Tabellen wie zwei Listen vor, die über eine gemeinsame ID zusammengehören. Ein <strong>INNER JOIN</strong> verbindet passende Datensätze aus diesen Tabellen zu einer gemeinsamen Ausgabetabelle. Dabei erscheinen nur Datensätze, für die die Join-Bedingung auf beiden Seiten passt.</p><div class=\"warning\"><strong>Bezug zum bereits Gelernten:</strong> Im ER-Modell sehen Sie Beziehungen zwischen Entitätstypen. Im Relationenmodell werden diese Beziehungen über Primär- und Fremdschlüssel umgesetzt. Ein INNER JOIN nutzt genau diese Schlüssel, um zusammengehörige Informationen wieder nebeneinander anzuzeigen.</div><p><strong>Schritt 1: erst einmal ohne Abkürzungen.</strong> Angenommen, Sie möchten zu jeder Buchung den Namen der Kundin bzw. des Kunden sehen. Die Tabelle <code>buchungen</code> enthält die <code>KundenID</code> als Fremdschlüssel. Die Tabelle <code>kunden</code> enthält dieselbe <code>KundenID</code> als Primärschlüssel.</p><div class=\"syntax\"><code>SELECT buchungen.BuchungID, kunden.Name, buchungen.AnzahlTickets<br>FROM buchungen<br>INNER JOIN kunden<br>&nbsp;&nbsp;ON buchungen.KundenID = kunden.KundenID;</code></div><p>Lesen Sie die letzte Zeile wie einen Satz: <strong>Verbinde eine Buchung mit genau dem Kundendatensatz, dessen KundenID gleich ist.</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>Teil</th><th>Bedeutung</th></tr></thead><tbody><tr><td><code>FROM buchungen</code></td><td>Mit dieser Tabelle beginnen wir.</td></tr><tr><td><code>INNER JOIN kunden</code></td><td>Diese zweite Tabelle soll verbunden werden.</td></tr><tr><td><code>ON buchungen.KundenID = kunden.KundenID</code></td><td>Hier legen wir fest, welche Datensätze zusammengehören.</td></tr><tr><td><code>buchungen.BuchungID</code></td><td>Der Punkt bedeutet: Spalte <code>BuchungID</code> aus der Tabelle <code>buchungen</code>.</td></tr><tr><td><code>kunden.Name</code></td><td>Spalte <code>Name</code> aus der Tabelle <code>kunden</code>.</td></tr></tbody></table></div><p><strong>Schritt 2: Warum stehen später nur noch <code>b.</code> und <code>k.</code> davor?</strong> Das sind selbst gewählte <strong>Tabellenaliasnamen</strong> – also kurze Ersatznamen. Nach dem Tabellennamen wird der Alias festgelegt. Zur besseren Lesbarkeit verwenden wir hier ausdrücklich <code>AS</code>:</p><div class=\"syntax\"><code>FROM buchungen AS b<br>INNER JOIN kunden AS k</code></div><p>Damit gilt ab dieser Stelle:</p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>Alias</th><th>steht für</th><th>Beispiel</th></tr></thead><tbody><tr><td><code>b</code></td><td><code>buchungen</code></td><td><code>b.BuchungID</code> = Spalte BuchungID aus buchungen</td></tr><tr><td><code>k</code></td><td><code>kunden</code></td><td><code>k.Name</code> = Spalte Name aus kunden</td></tr></tbody></table></div><p>Die Buchstaben sind <strong>nicht vorgegeben</strong>. Man könnte auch <code>bu</code> und <code>ku</code> verwenden. Üblich sind kurze, gut erkennbare Kürzel – häufig der Anfangsbuchstabe des Tabellennamens. Wichtig ist nur, dass Sie denselben Alias danach konsequent weiterverwenden.</p><p>Die gleiche Abfrage mit Aliasnamen lautet deshalb:</p><div class=\"syntax\"><code>SELECT b.BuchungID, k.Name, b.AnzahlTickets<br>FROM buchungen AS b<br>INNER JOIN kunden AS k<br>&nbsp;&nbsp;ON b.KundenID = k.KundenID;</code></div><p><strong>So können Sie die Abfrage lesen:</strong> Starte bei <code>buchungen</code> und nenne diese Tabelle kurz <code>b</code>. Verbinde sie mit <code>kunden</code>, kurz <code>k</code>. Verbinde immer dann, wenn <code>b.KundenID</code> und <code>k.KundenID</code> gleich sind. Gib anschließend BuchungID, Kundenname und AnzahlTickets aus.</p><div class=\"warning\"><strong>Merksatz:</strong> <code>Alias.Spalte</code> bedeutet immer: „Nimm diese Spalte aus dieser Tabelle.“ Der Punkt ist also kein Rechenzeichen. Er trennt Tabellenalias und Spaltenname.</div><p><strong>Schritt 3: mehrere Tabellen verbinden.</strong> Wenn zusätzlich der Veranstaltungstitel benötigt wird, kommt ein zweiter INNER JOIN hinzu. Die Tabelle <code>buchungen</code> kennt über <code>EventID</code> auch die zugehörige Veranstaltung:</p><div class=\"syntax\"><code>SELECT k.Name, v.Titel, b.AnzahlTickets<br>FROM buchungen AS b<br>INNER JOIN kunden AS k<br>&nbsp;&nbsp;ON b.KundenID = k.KundenID<br>INNER JOIN veranstaltungen AS v<br>&nbsp;&nbsp;ON b.EventID = v.EventID;</code></div><p>Gehen Sie bei JOINs immer in dieser Reihenfolge vor: <strong>1. benötigte Tabellen bestimmen → 2. gemeinsame Schlüssel finden → 3. ON-Bedingung formulieren → 4. gewünschte Spalten auswählen → 5. bei Bedarf WHERE und ORDER BY ergänzen.</strong></p>",
       "videos": [
         [
           "W3Schools · SQL JOINs",
@@ -1975,6 +1975,35 @@ window.SQL_COURSE = {
       "solution": "veranstaltungen ↔ orte über OrtID; buchungen ↔ kunden über KundenID; buchungen ↔ veranstaltungen über EventID."
     },
     {
+      "id": "bj2a",
+      "chapter": "join",
+      "bonus": true,
+      "title": "Alias-Schreibweise entschlüsseln",
+      "afb": "II",
+      "type": "drag",
+      "rowHint": "Bonus · Verständnisaufgabe",
+      "prompt": "Ordnen Sie die Teile der Abfrage ihrer Bedeutung zu. In <code>FROM buchungen AS b</code> wird <code>b</code> als kurzer Ersatzname für die Tabelle <code>buchungen</code> festgelegt.",
+      "pairs": [
+        [
+          "<code>b</code>",
+          "Alias für die Tabelle buchungen"
+        ],
+        [
+          "<code>k</code>",
+          "Alias für die Tabelle kunden"
+        ],
+        [
+          "<code>b.KundenID</code>",
+          "Spalte KundenID aus der Tabelle buchungen"
+        ],
+        [
+          "<code>k.KundenID</code>",
+          "Spalte KundenID aus der Tabelle kunden"
+        ]
+      ],
+      "solution": "<code>b</code> steht für <code>buchungen</code>, <code>k</code> für <code>kunden</code>. Der Punkt trennt Tabellenalias und Spaltenname."
+    },
+    {
       "id": "bj3",
       "chapter": "join",
       "bonus": true,
@@ -1982,10 +2011,10 @@ window.SQL_COURSE = {
       "afb": "II",
       "type": "sql",
       "rowHint": "Bonus · 20 Ergebniszeilen",
-      "starter": "SELECT v.EventID, v.Titel, o.Bezeichnung, o.Stadt\nFROM veranstaltungen v\nINNER JOIN orte o\n  ON ;",
-      "prompt": "Vervollständigen Sie den INNER JOIN zwischen <code>veranstaltungen</code> und <code>orte</code>.",
-      "expectedSql": "SELECT v.EventID, v.Titel, o.Bezeichnung, o.Stadt FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID;",
-      "solution": "SELECT v.EventID, v.Titel, o.Bezeichnung, o.Stadt FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID;"
+      "starter": "SELECT v.EventID, v.Titel, o.Bezeichnung, o.Stadt\nFROM veranstaltungen AS v\nINNER JOIN orte AS o\n  ON ;",
+      "prompt": "Vervollständigen Sie den INNER JOIN zwischen <code>veranstaltungen</code> und <code>orte</code>. Im Startcode wurde <code>veranstaltungen</code> mit <code>AS v</code> auf den Alias <code>v</code> und <code>orte</code> mit <code>AS o</code> auf den Alias <code>o</code> verkürzt. Formulieren Sie die passende <code>ON</code>-Bedingung.",
+      "expectedSql": "SELECT v.EventID, v.Titel, o.Bezeichnung, o.Stadt FROM veranstaltungen AS v INNER JOIN orte AS o ON v.OrtID=o.OrtID;",
+      "solution": "SELECT v.EventID, v.Titel, o.Bezeichnung, o.Stadt FROM veranstaltungen AS v INNER JOIN orte AS o ON v.OrtID=o.OrtID;"
     },
     {
       "id": "bj4",
@@ -1996,9 +2025,9 @@ window.SQL_COURSE = {
       "type": "sql",
       "rowHint": "Bonus · 32 Ergebniszeilen",
       "starter": "",
-      "prompt": "Geben Sie BuchungID, Kundenname und AnzahlTickets aus. Verbinden Sie dafür <code>buchungen</code> mit <code>kunden</code>.",
-      "expectedSql": "SELECT b.BuchungID, k.Name, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID;",
-      "solution": "SELECT b.BuchungID, k.Name, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID;"
+      "prompt": "Geben Sie BuchungID, Kundenname und AnzahlTickets aus. Verbinden Sie dafür <code>buchungen</code> mit <code>kunden</code>. Sie dürfen die vollständigen Tabellennamen verwenden oder eigene Aliase vergeben, z. B. <code>buchungen AS b</code> und <code>kunden AS k</code>.",
+      "expectedSql": "SELECT b.BuchungID, k.Name, b.AnzahlTickets FROM buchungen AS b INNER JOIN kunden AS k ON b.KundenID=k.KundenID;",
+      "solution": "SELECT b.BuchungID, k.Name, b.AnzahlTickets FROM buchungen AS b INNER JOIN kunden AS k ON b.KundenID=k.KundenID;"
     },
     {
       "id": "bj5",
@@ -2010,8 +2039,8 @@ window.SQL_COURSE = {
       "rowHint": "Bonus · 3 Ergebniszeilen",
       "starter": "",
       "prompt": "Geben Sie Titel, Veranstaltungsort und Preis aller <strong>Tech-Veranstaltungen</strong> aus. Verbinden Sie Veranstaltungen und Orte und sortieren Sie nach Preis.",
-      "expectedSql": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
-      "solution": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
+      "expectedSql": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen AS v INNER JOIN orte AS o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
+      "solution": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen AS v INNER JOIN orte AS o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
       "orderSensitive": true
     },
     {
@@ -2024,8 +2053,8 @@ window.SQL_COURSE = {
       "rowHint": "Bonus · 32 Ergebniszeilen",
       "starter": "",
       "prompt": "Geben Sie BuchungID, Kundenname, Veranstaltungstitel und AnzahlTickets aus. Verbinden Sie dafür <code>buchungen</code>, <code>kunden</code> und <code>veranstaltungen</code>.",
-      "expectedSql": "SELECT b.BuchungID, k.Name, v.Titel, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID;",
-      "solution": "SELECT b.BuchungID, k.Name, v.Titel, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID;"
+      "expectedSql": "SELECT b.BuchungID, k.Name, v.Titel, b.AnzahlTickets FROM buchungen AS b INNER JOIN kunden AS k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen AS v ON b.EventID=v.EventID;",
+      "solution": "SELECT b.BuchungID, k.Name, v.Titel, b.AnzahlTickets FROM buchungen AS b INNER JOIN kunden AS k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen AS v ON b.EventID=v.EventID;"
     },
     {
       "id": "bj7",
@@ -2035,10 +2064,10 @@ window.SQL_COURSE = {
       "afb": "III",
       "type": "sql",
       "rowHint": "Bonus · 24 Ergebniszeilen",
-      "starter": "SELECT v.Titel, m.Vorname, m.Nachname, e.Rolle\nFROM einsaetze e\nINNER JOIN veranstaltungen v ON e.MitarbeiterID = v.EventID\nINNER JOIN mitarbeitende m ON e.EventID = m.MitarbeiterID;",
+      "starter": "SELECT v.Titel, m.Vorname, m.Nachname, e.Rolle\nFROM einsaetze AS e\nINNER JOIN veranstaltungen AS v ON e.MitarbeiterID = v.EventID\nINNER JOIN mitarbeitende AS m ON e.EventID = m.MitarbeiterID;",
       "prompt": "Die Abfrage verbindet die richtigen Tabellen, aber die Schlüssel wurden in den ON-Bedingungen vertauscht. Korrigieren Sie den Befehl vollständig.",
-      "expectedSql": "SELECT v.Titel, m.Vorname, m.Nachname, e.Rolle FROM einsaetze e INNER JOIN veranstaltungen v ON e.EventID=v.EventID INNER JOIN mitarbeitende m ON e.MitarbeiterID=m.MitarbeiterID;",
-      "solution": "SELECT v.Titel, m.Vorname, m.Nachname, e.Rolle FROM einsaetze e INNER JOIN veranstaltungen v ON e.EventID=v.EventID INNER JOIN mitarbeitende m ON e.MitarbeiterID=m.MitarbeiterID;"
+      "expectedSql": "SELECT v.Titel, m.Vorname, m.Nachname, e.Rolle FROM einsaetze AS e INNER JOIN veranstaltungen AS v ON e.EventID=v.EventID INNER JOIN mitarbeitende AS m ON e.MitarbeiterID=m.MitarbeiterID;",
+      "solution": "SELECT v.Titel, m.Vorname, m.Nachname, e.Rolle FROM einsaetze AS e INNER JOIN veranstaltungen AS v ON e.EventID=v.EventID INNER JOIN mitarbeitende AS m ON e.MitarbeiterID=m.MitarbeiterID;"
     },
     {
       "id": "bj8",
@@ -2050,8 +2079,8 @@ window.SQL_COURSE = {
       "rowHint": "Bonus · 5 Ergebniszeilen",
       "starter": "",
       "prompt": "Geben Sie Kundenname, Veranstaltungstitel und AnzahlTickets für <strong>bezahlte Buchungen mit mindestens 8 Tickets</strong> aus. Sortieren Sie absteigend nach AnzahlTickets.",
-      "expectedSql": "SELECT k.Name, v.Titel, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
-      "solution": "SELECT k.Name, v.Titel, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
+      "expectedSql": "SELECT k.Name, v.Titel, b.AnzahlTickets FROM buchungen AS b INNER JOIN kunden AS k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen AS v ON b.EventID=v.EventID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
+      "solution": "SELECT k.Name, v.Titel, b.AnzahlTickets FROM buchungen AS b INNER JOIN kunden AS k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen AS v ON b.EventID=v.EventID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
       "orderSensitive": true
     },
     {
@@ -2064,8 +2093,8 @@ window.SQL_COURSE = {
       "rowHint": "Bonus · 3 Ergebniszeilen",
       "starter": "",
       "prompt": "Erzeugen Sie die folgende Tabelle durch einen INNER JOIN zwischen Veranstaltungen und Orten. Mehrere fachlich gleichwertige Lösungen sind möglich.<div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>Titel</th><th>Bezeichnung</th><th>Preis</th></tr></thead><tbody><tr><td>Tech Repair Café</td><td>Westbad</td><td>4</td></tr><tr><td>Code &amp; Coffee</td><td>Westbad</td><td>6.5</td></tr><tr><td>AI Basics Workshop</td><td>Kongresshalle</td><td>11</td></tr></tbody></table></div></div>",
-      "expectedSql": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
-      "solution": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen v INNER JOIN orte o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
+      "expectedSql": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen AS v INNER JOIN orte AS o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
+      "solution": "SELECT v.Titel, o.Bezeichnung, v.Preis FROM veranstaltungen AS v INNER JOIN orte AS o ON v.OrtID=o.OrtID WHERE v.Kategorie='Tech' ORDER BY v.Preis;",
       "orderSensitive": true
     },
     {
@@ -2078,8 +2107,8 @@ window.SQL_COURSE = {
       "rowHint": "Bonus · 10 Ergebniszeilen",
       "starter": "",
       "prompt": "Geben Sie Veranstaltungstitel, Vorname, Nachname, Stunden und Rolle aller Einsätze mit <strong>mindestens 5 Stunden</strong> aus. Verbinden Sie <code>einsaetze</code>, <code>veranstaltungen</code> und <code>mitarbeitende</code>. Sortieren Sie absteigend nach Stunden und anschließend nach Titel.",
-      "expectedSql": "SELECT v.Titel, m.Vorname, m.Nachname, e.Stunden, e.Rolle FROM einsaetze e INNER JOIN veranstaltungen v ON e.EventID=v.EventID INNER JOIN mitarbeitende m ON e.MitarbeiterID=m.MitarbeiterID WHERE e.Stunden>=5 ORDER BY e.Stunden DESC, v.Titel;",
-      "solution": "SELECT v.Titel, m.Vorname, m.Nachname, e.Stunden, e.Rolle FROM einsaetze e INNER JOIN veranstaltungen v ON e.EventID=v.EventID INNER JOIN mitarbeitende m ON e.MitarbeiterID=m.MitarbeiterID WHERE e.Stunden>=5 ORDER BY e.Stunden DESC, v.Titel;",
+      "expectedSql": "SELECT v.Titel, m.Vorname, m.Nachname, e.Stunden, e.Rolle FROM einsaetze AS e INNER JOIN veranstaltungen AS v ON e.EventID=v.EventID INNER JOIN mitarbeitende AS m ON e.MitarbeiterID=m.MitarbeiterID WHERE e.Stunden>=5 ORDER BY e.Stunden DESC, v.Titel;",
+      "solution": "SELECT v.Titel, m.Vorname, m.Nachname, e.Stunden, e.Rolle FROM einsaetze AS e INNER JOIN veranstaltungen AS v ON e.EventID=v.EventID INNER JOIN mitarbeitende AS m ON e.MitarbeiterID=m.MitarbeiterID WHERE e.Stunden>=5 ORDER BY e.Stunden DESC, v.Titel;",
       "orderSensitive": true
     },
     {
@@ -2092,8 +2121,8 @@ window.SQL_COURSE = {
       "rowHint": "Bonus · 7 Ergebniszeilen",
       "starter": "",
       "prompt": "Geben Sie Kundenname, Veranstaltungstitel und Buchungsstatus für Buchungen aus, bei denen der Kunde in <strong>Leipzig</strong> wohnt und die Veranstaltung zur Kategorie <strong>Tech ODER Gaming</strong> gehört. Sortieren Sie nach Kundenname und Titel.",
-      "expectedSql": "SELECT k.Name, v.Titel, b.Status FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID WHERE k.Stadt='Leipzig' AND (v.Kategorie='Tech' OR v.Kategorie='Gaming') ORDER BY k.Name, v.Titel;",
-      "solution": "SELECT k.Name, v.Titel, b.Status FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID WHERE k.Stadt='Leipzig' AND (v.Kategorie='Tech' OR v.Kategorie='Gaming') ORDER BY k.Name, v.Titel;",
+      "expectedSql": "SELECT k.Name, v.Titel, b.Status FROM buchungen AS b INNER JOIN kunden AS k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen AS v ON b.EventID=v.EventID WHERE k.Stadt='Leipzig' AND (v.Kategorie='Tech' OR v.Kategorie='Gaming') ORDER BY k.Name, v.Titel;",
+      "solution": "SELECT k.Name, v.Titel, b.Status FROM buchungen AS b INNER JOIN kunden AS k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen AS v ON b.EventID=v.EventID WHERE k.Stadt='Leipzig' AND (v.Kategorie='Tech' OR v.Kategorie='Gaming') ORDER BY k.Name, v.Titel;",
       "orderSensitive": true
     },
     {
@@ -2106,415 +2135,620 @@ window.SQL_COURSE = {
       "rowHint": "Bonus · 5 Ergebniszeilen",
       "starter": "",
       "prompt": "Erstellen Sie eine vollständige Abfrage mit vier Tabellen. Gesucht sind <strong>bezahlte Buchungen mit mindestens 8 Tickets</strong>. Geben Sie Kundenname, Veranstaltungstitel, Veranstaltungsort und AnzahlTickets aus und sortieren Sie absteigend nach AnzahlTickets.",
-      "expectedSql": "SELECT k.Name, v.Titel, o.Bezeichnung, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID INNER JOIN orte o ON v.OrtID=o.OrtID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
-      "solution": "SELECT k.Name, v.Titel, o.Bezeichnung, b.AnzahlTickets FROM buchungen b INNER JOIN kunden k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen v ON b.EventID=v.EventID INNER JOIN orte o ON v.OrtID=o.OrtID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
+      "expectedSql": "SELECT k.Name, v.Titel, o.Bezeichnung, b.AnzahlTickets FROM buchungen AS b INNER JOIN kunden AS k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen AS v ON b.EventID=v.EventID INNER JOIN orte AS o ON v.OrtID=o.OrtID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
+      "solution": "SELECT k.Name, v.Titel, o.Bezeichnung, b.AnzahlTickets FROM buchungen AS b INNER JOIN kunden AS k ON b.KundenID=k.KundenID INNER JOIN veranstaltungen AS v ON b.EventID=v.EventID INNER JOIN orte AS o ON v.OrtID=o.OrtID WHERE b.Status='bezahlt' AND b.AnzahlTickets>=8 ORDER BY b.AnzahlTickets DESC;",
       "orderSensitive": true
     },
     {
-      "id": "t1",
-      "chapter": "test",
-      "title": "Test · SELECT und FROM",
-      "afb": "I",
-      "type": "single",
-      "isTest": true,
-      "rowHint": "0 – Theorieaufgabe",
-      "prompt": "Welche Klausel legt die Quelltabelle fest?",
-      "options": [
-        [
-          "A",
-          "FROM"
-        ],
-        [
-          "B",
-          "WHERE"
-        ],
-        [
-          "C",
-          "ORDER BY"
-        ],
-        [
-          "D",
-          "SET"
-        ]
-      ],
-      "correct": [
-        "A"
-      ],
-      "solution": "FROM legt die Tabelle fest."
-    },
-    {
-      "id": "t2",
-      "chapter": "test",
-      "title": "Test · LIKE-Wildcard",
-      "afb": "I",
-      "type": "single",
-      "isTest": true,
-      "rowHint": "0 – Theorieaufgabe",
-      "prompt": "Welches Muster findet Titel, die mit „Tech“ beginnen?",
-      "options": [
-        [
-          "A",
-          "'Tech%'"
-        ],
-        [
-          "B",
-          "'%Tech'"
-        ],
-        [
-          "C",
-          "'%Tech%'"
-        ],
-        [
-          "D",
-          "'Tech'"
-        ]
-      ],
-      "correct": [
-        "A"
-      ],
-      "solution": "<code>LIKE 'Tech%'</code> findet Texte, die mit Tech beginnen."
-    },
-    {
-      "id": "t3",
-      "chapter": "test",
-      "title": "Test · UPDATE-Sicherheit",
-      "afb": "I",
-      "type": "tf",
-      "isTest": true,
-      "rowHint": "0 – Theorieaufgabe",
-      "prompt": "Vor einem gezielten UPDATE ist eine SELECT-Abfrage mit derselben WHERE-Bedingung eine sinnvolle Kontrolle.",
-      "correct": [
-        "true"
-      ],
-      "solution": "Richtig. So lässt sich vor der Änderung prüfen, welche Datensätze betroffen wären."
-    },
-    {
-      "id": "t4",
-      "chapter": "test",
-      "title": "Test · Spalten auswählen",
-      "afb": "II",
-      "type": "sql",
-      "prompt": "Geben Sie Titel und Datum aller Veranstaltungen aus.",
-      "starter": "",
-      "expectedSql": "SELECT Titel, Datum FROM veranstaltungen;",
-      "solution": "SELECT Titel, Datum FROM veranstaltungen;",
-      "rowHint": "20 Ergebniszeilen",
-      "isTest": true
-    },
-    {
-      "id": "t5",
-      "chapter": "test",
-      "title": "Test · WHERE",
-      "afb": "II",
-      "type": "sql",
-      "prompt": "Geben Sie alle Veranstaltungen mit Preis ≤ 8 € aus.",
-      "starter": "",
-      "expectedSql": "SELECT * FROM veranstaltungen WHERE Preis <= 8;",
-      "solution": "SELECT * FROM veranstaltungen WHERE Preis <= 8;",
-      "rowHint": "9 Ergebniszeilen",
-      "isTest": true
-    },
-    {
-      "id": "t6",
-      "chapter": "test",
-      "title": "Test · Sortieren",
-      "afb": "II",
-      "type": "sql",
-      "prompt": "Geben Sie EventID, Titel und Preis aller Veranstaltungen absteigend nach Preis sortiert aus.",
-      "starter": "",
-      "expectedSql": "SELECT EventID, Titel, Preis FROM veranstaltungen ORDER BY Preis DESC;",
-      "solution": "SELECT EventID, Titel, Preis FROM veranstaltungen ORDER BY Preis DESC;",
-      "rowHint": "20 Ergebniszeilen",
-      "orderSensitive": true,
-      "isTest": true
-    },
-    {
-      "id": "t7",
-      "chapter": "test",
-      "title": "Test · LIKE",
-      "afb": "II",
-      "type": "sql",
-      "prompt": "Geben Sie alle Veranstaltungen aus, deren Titel das Wort <strong>Food</strong> enthält.",
-      "starter": "",
-      "expectedSql": "SELECT * FROM veranstaltungen WHERE Titel LIKE '%Food%';",
-      "solution": "SELECT * FROM veranstaltungen WHERE Titel LIKE '%Food%';",
-      "rowHint": "2 Ergebniszeilen",
-      "isTest": true
-    },
-    {
-      "id": "t8",
-      "chapter": "test",
-      "title": "Test · AND/OR",
-      "afb": "II",
-      "type": "sql",
-      "prompt": "Geben Sie alle Veranstaltungen aus, die Tech oder Gaming sind und höchstens 12,5 € kosten.",
-      "starter": "",
-      "expectedSql": "SELECT * FROM veranstaltungen WHERE (Kategorie='Tech' OR Kategorie='Gaming') AND Preis <= 12.5;",
-      "solution": "SELECT * FROM veranstaltungen WHERE (Kategorie='Tech' OR Kategorie='Gaming') AND Preis <= 12.5;",
-      "rowHint": "4 Ergebniszeilen",
-      "isTest": true
-    },
-    {
-      "id": "t9",
-      "chapter": "test",
-      "title": "Test · Fehler korrigieren",
-      "afb": "II",
-      "type": "sql",
-      "prompt": "Korrigieren Sie den Befehl, sodass Leipziger Kunden nach Name sortiert ausgegeben werden.",
-      "starter": "SELECT * FROM kunden\nORDER BY Name\nWHERE Stadt = Leipzig;",
-      "expectedSql": "SELECT * FROM kunden WHERE Stadt='Leipzig' ORDER BY Name;",
-      "solution": "SELECT * FROM kunden WHERE Stadt='Leipzig' ORDER BY Name;",
-      "rowHint": "10 Ergebniszeilen",
-      "orderSensitive": true,
-      "isTest": true
-    },
-    {
-      "id": "t10",
-      "chapter": "test",
-      "title": "Test · Vollständiges Statement",
-      "afb": "III",
-      "type": "sql",
-      "prompt": "Erzeugen Sie ohne Gerüst eine Liste mit Name, Stadt und Kundentyp für Firmen oder Vereine, die nicht in Leipzig sitzen. Sortieren Sie nach Stadt und Name.",
-      "starter": "",
-      "expectedSql": "SELECT Name, Stadt, Kundentyp FROM kunden WHERE (Kundentyp='Firma' OR Kundentyp='Verein') AND NOT Stadt='Leipzig' ORDER BY Stadt, Name;",
-      "solution": "SELECT Name, Stadt, Kundentyp FROM kunden WHERE (Kundentyp='Firma' OR Kundentyp='Verein') AND NOT Stadt='Leipzig' ORDER BY Stadt, Name;",
-      "rowHint": "3 Ergebniszeilen",
-      "orderSensitive": true,
-      "isTest": true
-    },
-    {
-      "id": "t11",
-      "chapter": "test",
-      "title": "Test · SQL aus Ausgabetabelle",
-      "afb": "III",
-      "type": "sql",
-      "prompt": "Schreiben Sie einen SQL-Befehl, der genau diese Ausgabetabelle erzeugt. Es können mehrere Lösungen korrekt sein.<div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>EventID</th><th>Titel</th><th>Preis</th></tr></thead><tbody><tr><td>12</td><td>Tech Repair Café</td><td>4.0</td></tr><tr><td>5</td><td>Code &amp; Coffee</td><td>6.5</td></tr><tr><td>16</td><td>AI Basics Workshop</td><td>11.0</td></tr></tbody></table></div></div>",
-      "starter": "",
-      "expectedSql": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Kategorie='Tech' ORDER BY Preis;",
-      "solution": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Kategorie='Tech' ORDER BY Preis;",
-      "rowHint": "3 Ergebniszeilen",
-      "orderSensitive": true,
-      "isTest": true
-    },
-    {
-      "id": "t12",
-      "chapter": "test",
-      "title": "Test · Daten ändern",
-      "afb": "III",
-      "type": "sql",
-      "prompt": "Erhöhen Sie die Preise aller Food-Veranstaltungen um 5 %. Schreiben Sie den vollständigen Befehl.",
-      "starter": "",
-      "expectedSql": "UPDATE veranstaltungen SET Preis = Preis * 1.05 WHERE Kategorie='Food';",
-      "solution": "UPDATE veranstaltungen SET Preis = Preis * 1.05 WHERE Kategorie='Food';",
-      "mode": "mutation",
-      "verifySql": "SELECT EventID,Kategorie,Preis FROM veranstaltungen ORDER BY EventID;",
-      "rowHint": "2 Datensatz/Datensätze werden geändert",
-      "isTest": true
-    },
-    {
-      "id": "t13",
+      "id": "ft01",
       "chapter": "test",
       "isTest": true,
-      "title": "Test · Klauselreihenfolge",
+      "database": "test",
+      "testGroup": "A",
+      "title": "MoveNow · Primärschlüssel erkennen",
       "afb": "I",
       "type": "single",
       "rowHint": "Theorieaufgabe",
-      "prompt": "Welche Reihenfolge ist bei einer gefilterten und sortierten SELECT-Abfrage korrekt?",
+      "prompt": "Welches Attribut identifiziert einen Datensatz der Tabelle <code>fahrraeder</code> eindeutig?",
       "options": [
         [
           "A",
-          "SELECT → FROM → WHERE → ORDER BY"
+          "RadID"
         ],
         [
           "B",
-          "FROM → ORDER BY → SELECT → WHERE"
+          "Modell"
         ],
         [
           "C",
-          "WHERE → SELECT → FROM → ORDER BY"
+          "Typ"
         ],
         [
           "D",
-          "SELECT → ORDER BY → FROM → WHERE"
+          "StationsID"
         ]
       ],
       "correct": [
         "A"
       ],
-      "solution": "SELECT → FROM → WHERE → ORDER BY."
+      "solution": "<code>RadID</code> ist der Primärschlüssel der Tabelle <code>fahrraeder</code>."
     },
     {
-      "id": "t14",
+      "id": "ft02",
       "chapter": "test",
       "isTest": true,
-      "title": "Test · NOT",
+      "database": "test",
+      "testGroup": "A",
+      "title": "MoveNow · Fremdschlüssel zuordnen",
       "afb": "I",
       "type": "single",
       "rowHint": "Theorieaufgabe",
-      "prompt": "Welche Wirkung hat <code>NOT</code> in einer WHERE-Bedingung?",
+      "prompt": "Über welches Attribut wird ein Fahrrad im Relationenmodell seiner Station zugeordnet?",
       "options": [
         [
           "A",
-          "Es kehrt die Wahrheitsbedingung um."
+          "StationsID"
         ],
         [
           "B",
-          "Es sortiert absteigend."
+          "RadID"
         ],
         [
           "C",
-          "Es verbindet zwei Tabellen."
+          "Kapazitaet"
         ],
         [
           "D",
-          "Es benennt eine Spalte um."
+          "KundenID"
         ]
       ],
       "correct": [
         "A"
       ],
-      "solution": "NOT verneint bzw. kehrt die Bedingung um."
+      "solution": "<code>StationsID</code> ist in <code>fahrraeder</code> der Fremdschlüssel zur Tabelle <code>stationen</code>."
     },
     {
-      "id": "t15",
+      "id": "ft03",
       "chapter": "test",
       "isTest": true,
-      "title": "Test · LIKE-Wildcard am Ende",
+      "database": "test",
+      "testGroup": "A",
+      "title": "MoveNow · SELECT * verstehen",
       "afb": "I",
       "type": "tf",
       "rowHint": "Theorieaufgabe",
-      "prompt": "Das Muster <code>'Code%'</code> findet Textwerte, die mit „Code“ beginnen.",
+      "prompt": "Die Abfrage <code>SELECT * FROM stationen;</code> gibt alle Spalten und alle Datensätze der Tabelle <code>stationen</code> aus.",
       "correct": [
         "true"
       ],
-      "solution": "Richtig. % steht hier für beliebig viele nachfolgende Zeichen."
+      "solution": "Richtig. <code>*</code> steht hier für alle Spalten; ohne WHERE werden alle Datensätze ausgegeben."
     },
     {
-      "id": "t16",
+      "id": "ft04",
       "chapter": "test",
       "isTest": true,
-      "title": "Test · Datumsfilter vollständig schreiben",
-      "afb": "II",
+      "database": "test",
+      "testGroup": "A",
+      "title": "MoveNow · Alle Stationen",
+      "afb": "I",
+      "type": "sql",
+      "rowHint": "6 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>alle Informationen</strong> zu allen Stationen aus.",
+      "expectedSql": "SELECT * FROM stationen;",
+      "solution": "SELECT * FROM stationen;"
+    },
+    {
+      "id": "ft05",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "A",
+      "title": "MoveNow · Spalten gezielt auswählen",
+      "afb": "I",
+      "type": "sql",
+      "rowHint": "24 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie von allen Fahrrädern nur <strong>RadID, Modell und Typ</strong> aus.",
+      "expectedSql": "SELECT RadID, Modell, Typ FROM fahrraeder;",
+      "solution": "SELECT RadID, Modell, Typ FROM fahrraeder;"
+    },
+    {
+      "id": "ft06",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "A",
+      "title": "MoveNow · E-Bikes filtern",
+      "afb": "I",
+      "type": "sql",
+      "rowHint": "7 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie alle Informationen zu Fahrrädern aus, deren Typ <strong>E-Bike</strong> ist.",
+      "expectedSql": "SELECT * FROM fahrraeder WHERE Typ='E-Bike';",
+      "solution": "SELECT * FROM fahrraeder WHERE Typ='E-Bike';"
+    },
+    {
+      "id": "ft07",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "A",
+      "title": "MoveNow · Nach Preis sortieren",
+      "afb": "I",
+      "type": "sql",
+      "rowHint": "24 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>RadID, Modell und PreisProTag</strong> aller Fahrräder aus und sortieren Sie aufsteigend nach dem Tagespreis.",
+      "expectedSql": "SELECT RadID, Modell, PreisProTag FROM fahrraeder ORDER BY PreisProTag;",
+      "solution": "SELECT RadID, Modell, PreisProTag FROM fahrraeder ORDER BY PreisProTag;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft08",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "A",
+      "title": "MoveNow · LIKE anwenden",
+      "afb": "I",
       "type": "sql",
       "rowHint": "8 Ergebniszeilen",
       "starter": "",
-      "prompt": "Geben Sie EventID, Titel und Datum aller Veranstaltungen ab dem 01.03.2027 aus.",
-      "expectedSql": "SELECT EventID, Titel, Datum FROM veranstaltungen WHERE Datum>='2027-03-01';",
-      "solution": "SELECT EventID, Titel, Datum FROM veranstaltungen WHERE Datum>='2027-03-01';"
+      "prompt": "Geben Sie <strong>RadID und Modell</strong> aller Fahrräder aus, deren Modellname mit <strong>City</strong> beginnt.",
+      "expectedSql": "SELECT RadID, Modell FROM fahrraeder WHERE Modell LIKE 'City%';",
+      "solution": "SELECT RadID, Modell FROM fahrraeder WHERE Modell LIKE 'City%';"
     },
     {
-      "id": "t17",
+      "id": "ft09",
       "chapter": "test",
       "isTest": true,
-      "title": "Test · WHERE, NOT und Sortierung",
+      "database": "test",
+      "testGroup": "A",
+      "title": "MoveNow · NOT anwenden",
+      "afb": "I",
+      "type": "sql",
+      "rowHint": "8 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>RadID, Modell und Status</strong> aller Fahrräder aus, die <strong>nicht verfügbar</strong> sind.",
+      "expectedSql": "SELECT RadID, Modell, Status FROM fahrraeder WHERE NOT Status='verfügbar';",
+      "solution": "SELECT RadID, Modell, Status FROM fahrraeder WHERE NOT Status='verfügbar';"
+    },
+    {
+      "id": "ft10",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Leipziger Kundschaft",
       "afb": "II",
       "type": "sql",
-      "rowHint": "14 Ergebniszeilen",
+      "rowHint": "10 Ergebniszeilen",
       "starter": "",
-      "prompt": "Geben Sie KundenID, Name und Stadt aller Kunden aus, die nicht in Leipzig wohnen. Sortieren Sie nach Stadt und Name.",
+      "prompt": "Geben Sie <strong>KundenID, Name und Kundentyp</strong> aller Kundinnen und Kunden aus Leipzig aus.",
+      "expectedSql": "SELECT KundenID, Name, Kundentyp FROM kunden WHERE Stadt='Leipzig';",
+      "solution": "SELECT KundenID, Name, Kundentyp FROM kunden WHERE Stadt='Leipzig';"
+    },
+    {
+      "id": "ft11",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Preisgrenze und Sortierung",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "10 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>RadID, Modell und PreisProTag</strong> aller Fahrräder aus, die höchstens 12 € pro Tag kosten. Sortieren Sie <strong>absteigend</strong> nach Preis.",
+      "expectedSql": "SELECT RadID, Modell, PreisProTag FROM fahrraeder WHERE PreisProTag<=12 ORDER BY PreisProTag DESC;",
+      "solution": "SELECT RadID, Modell, PreisProTag FROM fahrraeder WHERE PreisProTag<=12 ORDER BY PreisProTag DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft12",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Zwei Bedingungen mit AND",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "4 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>RadID, Modell, Typ und Status</strong> aller <strong>verfügbaren E-Bikes</strong> aus.",
+      "expectedSql": "SELECT RadID, Modell, Typ, Status FROM fahrraeder WHERE Typ='E-Bike' AND Status='verfügbar';",
+      "solution": "SELECT RadID, Modell, Typ, Status FROM fahrraeder WHERE Typ='E-Bike' AND Status='verfügbar';"
+    },
+    {
+      "id": "ft13",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Alternativen mit OR",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "13 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>RadID, Modell und Typ</strong> aller Citybikes oder Tourenräder aus. Sortieren Sie nach Typ und anschließend Modell.",
+      "expectedSql": "SELECT RadID, Modell, Typ FROM fahrraeder WHERE Typ='Citybike' OR Typ='Tourenrad' ORDER BY Typ, Modell;",
+      "solution": "SELECT RadID, Modell, Typ FROM fahrraeder WHERE Typ='Citybike' OR Typ='Tourenrad' ORDER BY Typ, Modell;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft14",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Textmuster im Modell",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>RadID, Modell und Typ</strong> aller Fahrräder aus, deren Modellname <strong>Pro</strong> enthält. Sortieren Sie alphabetisch nach Modell.",
+      "expectedSql": "SELECT RadID, Modell, Typ FROM fahrraeder WHERE Modell LIKE '%Pro%' ORDER BY Modell;",
+      "solution": "SELECT RadID, Modell, Typ FROM fahrraeder WHERE Modell LIKE '%Pro%' ORDER BY Modell;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft15",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Ausschließen und zweistufig sortieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "10 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>KundenID, Name und Stadt</strong> aller Personen bzw. Organisationen aus, die <strong>nicht in Leipzig</strong> wohnen. Sortieren Sie zuerst nach Stadt und dann nach Name.",
       "expectedSql": "SELECT KundenID, Name, Stadt FROM kunden WHERE NOT Stadt='Leipzig' ORDER BY Stadt, Name;",
       "solution": "SELECT KundenID, Name, Stadt FROM kunden WHERE NOT Stadt='Leipzig' ORDER BY Stadt, Name;",
       "orderSensitive": true
     },
     {
-      "id": "t18",
+      "id": "ft16",
       "chapter": "test",
       "isTest": true,
-      "title": "Test · Preisfilter und ORDER BY",
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Datumsfilter",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "9 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>AusleihID, KundenID, RadID und Startdatum</strong> aller Ausleihen ab dem 15.11.2026 aus. Sortieren Sie nach Startdatum und danach AusleihID.",
+      "expectedSql": "SELECT AusleihID, KundenID, RadID, Startdatum FROM ausleihen WHERE Startdatum>='2026-11-15' ORDER BY Startdatum, AusleihID;",
+      "solution": "SELECT AusleihID, KundenID, RadID, Startdatum FROM ausleihen WHERE Startdatum>='2026-11-15' ORDER BY Startdatum, AusleihID;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft17",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Status und Datum kombinieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>AusleihID, RadID, Startdatum und Status</strong> aller aktiven Ausleihen ab dem 18.11.2026 aus. Sortieren Sie nach Startdatum.",
+      "expectedSql": "SELECT AusleihID, RadID, Startdatum, Status FROM ausleihen WHERE Status='aktiv' AND Startdatum>='2026-11-18' ORDER BY Startdatum;",
+      "solution": "SELECT AusleihID, RadID, Startdatum, Status FROM ausleihen WHERE Status='aktiv' AND Startdatum>='2026-11-18' ORDER BY Startdatum;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft18",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Ausgabetabelle rekonstruieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "4 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Schreiben Sie einen SQL-Befehl, der genau die folgende Ausgabetabelle erzeugt. <strong>Mehrere fachlich gleichwertige SQL-Befehle können korrekt sein.</strong><div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>RadID</th><th>Modell</th><th>PreisProTag</th></tr></thead><tbody><tr><td>4</td><td>Cargo Mini</td><td>24</td></tr><tr><td>13</td><td>Cargo Mini</td><td>24</td></tr><tr><td>8</td><td>Cargo Pro</td><td>28</td></tr><tr><td>20</td><td>Cargo Pro</td><td>28</td></tr></tbody></table></div></div>",
+      "expectedSql": "SELECT RadID, Modell, PreisProTag FROM fahrraeder WHERE Typ='Lastenrad' ORDER BY PreisProTag, RadID;",
+      "solution": "SELECT RadID, Modell, PreisProTag FROM fahrraeder WHERE Typ='Lastenrad' ORDER BY PreisProTag, RadID;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft19",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Fehlerhafte Klauselreihenfolge",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "3 Ergebniszeilen",
+      "starter": "SELECT KundenID, Name\nWHERE Kundentyp='Verein'\nFROM kunden\nORDER BY Name;",
+      "prompt": "Der vorgegebene SQL-Befehl ist syntaktisch falsch. Korrigieren Sie ihn so, dass <strong>KundenID und Name aller Vereine</strong> alphabetisch nach Name ausgegeben werden.",
+      "expectedSql": "SELECT KundenID, Name FROM kunden WHERE Kundentyp='Verein' ORDER BY Name;",
+      "solution": "SELECT KundenID, Name FROM kunden WHERE Kundentyp='Verein' ORDER BY Name;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft20",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Logikfehler durch fehlende Klammern",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "7 Ergebniszeilen",
+      "starter": "SELECT RadID, Modell, Typ, Status\nFROM fahrraeder\nWHERE Typ='Lastenrad' OR Typ='E-Bike' AND Status='verfügbar'\nORDER BY RadID;",
+      "prompt": "Der Befehl läuft, liefert aber einen falschen Datensatz zu viel. Korrigieren Sie die logische Bedingung so, dass <strong>nur verfügbare E-Bikes oder Lastenräder</strong> ausgegeben werden.",
+      "expectedSql": "SELECT RadID, Modell, Typ, Status FROM fahrraeder WHERE (Typ='Lastenrad' OR Typ='E-Bike') AND Status='verfügbar' ORDER BY RadID;",
+      "solution": "SELECT RadID, Modell, Typ, Status FROM fahrraeder WHERE (Typ='Lastenrad' OR Typ='E-Bike') AND Status='verfügbar' ORDER BY RadID;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft21",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Verfügbare Räder strukturieren",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "16 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>RadID, Typ, Modell und PreisProTag</strong> aller verfügbaren Fahrräder aus. Sortieren Sie nach Typ und innerhalb eines Typs <strong>absteigend nach Preis</strong>.",
+      "expectedSql": "SELECT RadID, Typ, Modell, PreisProTag FROM fahrraeder WHERE Status='verfügbar' ORDER BY Typ, PreisProTag DESC;",
+      "solution": "SELECT RadID, Typ, Modell, PreisProTag FROM fahrraeder WHERE Status='verfügbar' ORDER BY Typ, PreisProTag DESC;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft22",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Nicht abgeschlossene Ausleihen",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "12 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Geben Sie <strong>AusleihID, KundenID, RadID und Status</strong> aller Ausleihen aus, die <strong>nicht abgeschlossen</strong> sind. Sortieren Sie nach Status und danach AusleihID.",
+      "expectedSql": "SELECT AusleihID, KundenID, RadID, Status FROM ausleihen WHERE NOT Status='abgeschlossen' ORDER BY Status, AusleihID;",
+      "solution": "SELECT AusleihID, KundenID, RadID, Status FROM ausleihen WHERE NOT Status='abgeschlossen' ORDER BY Status, AusleihID;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft23",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Teure Wartungen",
       "afb": "II",
       "type": "sql",
       "rowHint": "10 Ergebniszeilen",
       "starter": "",
-      "prompt": "Geben Sie EventID, Titel und Preis aller Veranstaltungen unter 10 € aus. Sortieren Sie absteigend nach Preis.",
-      "expectedSql": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis<10 ORDER BY Preis DESC;",
-      "solution": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Preis<10 ORDER BY Preis DESC;",
+      "prompt": "Geben Sie <strong>WartungID, RadID, Art und Kosten</strong> aller Wartungen über 50 € aus. Sortieren Sie absteigend nach Kosten.",
+      "expectedSql": "SELECT WartungID, RadID, Art, Kosten FROM wartungen WHERE Kosten>50 ORDER BY Kosten DESC;",
+      "solution": "SELECT WartungID, RadID, Art, Kosten FROM wartungen WHERE Kosten>50 ORDER BY Kosten DESC;",
       "orderSensitive": true
     },
     {
-      "id": "t19",
+      "id": "ft24",
       "chapter": "test",
       "isTest": true,
-      "title": "Test · LIKE und Sortierung",
-      "afb": "II",
-      "type": "sql",
-      "rowHint": "1 Ergebniszeile",
-      "starter": "",
-      "prompt": "Geben Sie EventID und Titel aller Veranstaltungen aus, deren Titel <strong>Open</strong> enthält. Sortieren Sie nach Titel.",
-      "expectedSql": "SELECT EventID, Titel FROM veranstaltungen WHERE Titel LIKE '%Open%' ORDER BY Titel;",
-      "solution": "SELECT EventID, Titel FROM veranstaltungen WHERE Titel LIKE '%Open%' ORDER BY Titel;",
-      "orderSensitive": true
-    },
-    {
-      "id": "t20",
-      "chapter": "test",
-      "isTest": true,
-      "title": "Test · AND, OR und frühere Befehle",
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Wartungsart mit LIKE",
       "afb": "II",
       "type": "sql",
       "rowHint": "4 Ergebniszeilen",
       "starter": "",
-      "prompt": "Geben Sie EventID, Titel, Kategorie und Preis für Tech- oder Gaming-Veranstaltungen unter 15 € aus. Sortieren Sie nach Kategorie und Preis.",
-      "expectedSql": "SELECT EventID, Titel, Kategorie, Preis FROM veranstaltungen WHERE (Kategorie='Tech' OR Kategorie='Gaming') AND Preis<15 ORDER BY Kategorie, Preis;",
-      "solution": "SELECT EventID, Titel, Kategorie, Preis FROM veranstaltungen WHERE (Kategorie='Tech' OR Kategorie='Gaming') AND Preis<15 ORDER BY Kategorie, Preis;",
+      "prompt": "Geben Sie <strong>WartungID, RadID, Art und Kosten</strong> aller Wartungen aus, deren Art mit <strong>Brems</strong> beginnt. Sortieren Sie chronologisch nach Datum.",
+      "expectedSql": "SELECT WartungID, RadID, Art, Kosten FROM wartungen WHERE Art LIKE 'Brems%' ORDER BY Datum;",
+      "solution": "SELECT WartungID, RadID, Art, Kosten FROM wartungen WHERE Art LIKE 'Brems%' ORDER BY Datum;",
       "orderSensitive": true
     },
     {
-      "id": "t21",
+      "id": "ft25",
       "chapter": "test",
       "isTest": true,
-      "title": "Test · Organisationskunden",
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Einzelnen Preis aktualisieren",
       "afb": "II",
+      "type": "sql",
+      "rowHint": "1 Datensatz wird geändert",
+      "starter": "",
+      "prompt": "Setzen Sie den Tagespreis des Fahrrads mit <strong>RadID 3</strong> auf <strong>19 €</strong>.",
+      "expectedSql": "UPDATE fahrraeder SET PreisProTag=19 WHERE RadID=3;",
+      "solution": "UPDATE fahrraeder SET PreisProTag=19 WHERE RadID=3;",
+      "mode": "mutation",
+      "verifySql": "SELECT RadID,PreisProTag FROM fahrraeder ORDER BY RadID;"
+    },
+    {
+      "id": "ft26",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Preise einer Gruppe ändern",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "8 Datensätze werden geändert",
+      "starter": "",
+      "prompt": "Erhöhen Sie den Tagespreis <strong>aller Citybikes um 1 €</strong>.",
+      "expectedSql": "UPDATE fahrraeder SET PreisProTag=PreisProTag+1 WHERE Typ='Citybike';",
+      "solution": "UPDATE fahrraeder SET PreisProTag=PreisProTag+1 WHERE Typ='Citybike';",
+      "mode": "mutation",
+      "verifySql": "SELECT RadID,Typ,PreisProTag FROM fahrraeder ORDER BY RadID;"
+    },
+    {
+      "id": "ft27",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "B",
+      "title": "MoveNow · Stornierte Ausleihen löschen",
+      "afb": "II",
+      "type": "sql",
+      "rowHint": "3 Datensätze werden gelöscht",
+      "starter": "",
+      "prompt": "Löschen Sie alle Ausleihen mit dem Status <strong>storniert</strong>.",
+      "expectedSql": "DELETE FROM ausleihen WHERE Status='storniert';",
+      "solution": "DELETE FROM ausleihen WHERE Status='storniert';",
+      "mode": "mutation",
+      "verifySql": "SELECT * FROM ausleihen ORDER BY AusleihID;"
+    },
+    {
+      "id": "ft28",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "C",
+      "title": "MoveNow · Organisationskunden in zwei Städten",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Die Vertriebsabteilung sucht <strong>Firmen oder Vereine</strong> aus <strong>Leipzig oder Halle</strong>. Geben Sie KundenID, Name, Stadt und Kundentyp aus. Sortieren Sie nach Stadt und Name. Schreiben Sie den vollständigen Befehl selbstständig.",
+      "expectedSql": "SELECT KundenID, Name, Stadt, Kundentyp FROM kunden WHERE (Kundentyp='Firma' OR Kundentyp='Verein') AND (Stadt='Leipzig' OR Stadt='Halle') ORDER BY Stadt, Name;",
+      "solution": "SELECT KundenID, Name, Stadt, Kundentyp FROM kunden WHERE (Kundentyp='Firma' OR Kundentyp='Verein') AND (Stadt='Leipzig' OR Stadt='Halle') ORDER BY Stadt, Name;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft29",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "C",
+      "title": "MoveNow · Verfügbare Spezialräder auswählen",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Für eine Firmenaktion werden <strong>verfügbare E-Bikes oder Lastenräder</strong> benötigt, die höchstens 24 € pro Tag kosten. Geben Sie RadID, Modell, Typ und PreisProTag aus. Sortieren Sie nach Typ, dann absteigend nach Preis und anschließend RadID.",
+      "expectedSql": "SELECT RadID, Modell, Typ, PreisProTag FROM fahrraeder WHERE Status='verfügbar' AND (Typ='E-Bike' OR Typ='Lastenrad') AND PreisProTag<=24 ORDER BY Typ, PreisProTag DESC, RadID;",
+      "solution": "SELECT RadID, Modell, Typ, PreisProTag FROM fahrraeder WHERE Status='verfügbar' AND (Typ='E-Bike' OR Typ='Lastenrad') AND PreisProTag<=24 ORDER BY Typ, PreisProTag DESC, RadID;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft30",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "C",
+      "title": "MoveNow · Offene Vorgänge priorisieren",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "9 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Erstellen Sie eine Arbeitsliste aller <strong>aktiven oder stornierten</strong> Ausleihen ab dem 01.11.2026. Geben Sie AusleihID, KundenID, RadID, Startdatum und Status aus. Sortieren Sie nach Status, dann <strong>absteigend nach Startdatum</strong> und anschließend AusleihID.",
+      "expectedSql": "SELECT AusleihID, KundenID, RadID, Startdatum, Status FROM ausleihen WHERE (Status='aktiv' OR Status='storniert') AND Startdatum>='2026-11-01' ORDER BY Status, Startdatum DESC, AusleihID;",
+      "solution": "SELECT AusleihID, KundenID, RadID, Startdatum, Status FROM ausleihen WHERE (Status='aktiv' OR Status='storniert') AND Startdatum>='2026-11-01' ORDER BY Status, Startdatum DESC, AusleihID;",
+      "orderSensitive": true
+    },
+    {
+      "id": "ft31",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "C",
+      "title": "MoveNow · Komplexe Ausgabetabelle rekonstruieren",
+      "afb": "III",
       "type": "sql",
       "rowHint": "4 Ergebniszeilen",
       "starter": "",
-      "prompt": "Geben Sie KundenID, Name und Stadt aller Leipziger Kunden aus, die nicht privat sind. Sortieren Sie nach Name.",
-      "expectedSql": "SELECT KundenID, Name, Stadt FROM kunden WHERE Stadt='Leipzig' AND NOT Kundentyp='Privat' ORDER BY Name;",
-      "solution": "SELECT KundenID, Name, Stadt FROM kunden WHERE Stadt='Leipzig' AND NOT Kundentyp='Privat' ORDER BY Name;",
+      "prompt": "Entwickeln Sie selbstständig einen SQL-Befehl, der genau diese Ausgabetabelle erzeugt. <strong>Entscheidend ist das Ergebnis; mehrere unterschiedliche SQL-Befehle können fachlich korrekt sein.</strong><div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>RadID</th><th>Modell</th><th>Typ</th><th>PreisProTag</th></tr></thead><tbody><tr><td>14</td><td>Urban E3</td><td>E-Bike</td><td>22</td></tr><tr><td>13</td><td>Cargo Mini</td><td>Lastenrad</td><td>24</td></tr><tr><td>8</td><td>Cargo Pro</td><td>Lastenrad</td><td>28</td></tr><tr><td>20</td><td>Cargo Pro</td><td>Lastenrad</td><td>28</td></tr></tbody></table></div></div>",
+      "expectedSql": "SELECT RadID, Modell, Typ, PreisProTag FROM fahrraeder WHERE (Typ='E-Bike' OR Typ='Lastenrad') AND Status='verfügbar' AND PreisProTag>=22 ORDER BY PreisProTag, RadID;",
+      "solution": "SELECT RadID, Modell, Typ, PreisProTag FROM fahrraeder WHERE (Typ='E-Bike' OR Typ='Lastenrad') AND Status='verfügbar' AND PreisProTag>=22 ORDER BY PreisProTag, RadID;",
       "orderSensitive": true
     },
     {
-      "id": "t22",
+      "id": "ft32",
       "chapter": "test",
       "isTest": true,
-      "title": "Test · Komplexe Ausgabetabelle rekonstruieren",
+      "database": "test",
+      "testGroup": "C",
+      "title": "MoveNow · Gefährliches UPDATE reparieren",
       "afb": "III",
       "type": "sql",
-      "rowHint": "3 Ergebniszeilen",
+      "rowHint": "3 Datensätze werden geändert",
+      "starter": "UPDATE fahrraeder\nSET PreisProTag = PreisProTag * 1.10;",
+      "prompt": "Der vorgegebene Befehl würde <strong>alle</strong> Fahrradpreise erhöhen. Korrigieren Sie ihn so, dass nur <strong>verfügbare Lastenräder</strong> um 10 % teurer werden.",
+      "expectedSql": "UPDATE fahrraeder SET PreisProTag=PreisProTag*1.10 WHERE Typ='Lastenrad' AND Status='verfügbar';",
+      "solution": "UPDATE fahrraeder SET PreisProTag=PreisProTag*1.10 WHERE Typ='Lastenrad' AND Status='verfügbar';",
+      "mode": "mutation",
+      "verifySql": "SELECT RadID,Typ,Status,PreisProTag FROM fahrraeder ORDER BY RadID;"
+    },
+    {
+      "id": "ft33",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "C",
+      "title": "MoveNow · Stationsbestand gezielt sperren",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "3 Datensätze werden geändert",
       "starter": "",
-      "prompt": "Erzeugen Sie ohne Gerüst die folgende Ergebnistabelle. Mehrere fachlich gleichwertige SQL-Befehle sind möglich.<div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>EventID</th><th>Titel</th><th>Datum</th></tr></thead><tbody><tr><td>9</td><td>Leipzig Startup Pitch</td><td>2027-02-06</td></tr><tr><td>13</td><td>Job Dating Wirtschaft</td><td>2027-03-05</td></tr><tr><td>18</td><td>Local Brands Pop-up</td><td>2027-05-08</td></tr></tbody></table></div></div>",
-      "expectedSql": "SELECT EventID, Titel, Datum FROM veranstaltungen WHERE (Kategorie='Business' OR Kategorie='Karriere') AND Datum>='2027-01-01' ORDER BY Datum;",
-      "solution": "SELECT EventID, Titel, Datum FROM veranstaltungen WHERE (Kategorie='Business' OR Kategorie='Karriere') AND Datum>='2027-01-01' ORDER BY Datum;",
+      "prompt": "An Station 6 findet eine technische Kontrolle statt. Setzen Sie den Status aller dort aktuell <strong>verfügbaren</strong> Fahrräder auf <strong>Wartung</strong>. Schreiben Sie den vollständigen UPDATE-Befehl.",
+      "expectedSql": "UPDATE fahrraeder SET Status='Wartung' WHERE StationsID=6 AND Status='verfügbar';",
+      "solution": "UPDATE fahrraeder SET Status='Wartung' WHERE StationsID=6 AND Status='verfügbar';",
+      "mode": "mutation",
+      "verifySql": "SELECT RadID,StationsID,Status FROM fahrraeder ORDER BY RadID;"
+    },
+    {
+      "id": "ft34",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "C",
+      "title": "MoveNow · Alte Kleinwartungen bereinigen",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "4 Datensätze werden gelöscht",
+      "starter": "",
+      "prompt": "Löschen Sie Wartungsdatensätze, die <strong>vor dem 01.05.2026</strong> liegen und <strong>weniger als 50 €</strong> gekostet haben.",
+      "expectedSql": "DELETE FROM wartungen WHERE Datum<'2026-05-01' AND Kosten<50;",
+      "solution": "DELETE FROM wartungen WHERE Datum<'2026-05-01' AND Kosten<50;",
+      "mode": "mutation",
+      "verifySql": "SELECT * FROM wartungen ORDER BY WartungID;"
+    },
+    {
+      "id": "ft35",
+      "chapter": "test",
+      "isTest": true,
+      "database": "test",
+      "testGroup": "C",
+      "title": "MoveNow · Kostentreiber in der Werkstatt",
+      "afb": "III",
+      "type": "sql",
+      "rowHint": "5 Ergebniszeilen",
+      "starter": "",
+      "prompt": "Die Werkstatt analysiert teure Reparaturen. Geben Sie WartungID, RadID, Datum, Art und Kosten aller Wartungen aus, deren Art <strong>Bremsen oder Antrieb</strong> ist und die mindestens 70 € gekostet haben. Sortieren Sie absteigend nach Kosten.",
+      "expectedSql": "SELECT WartungID, RadID, Datum, Art, Kosten FROM wartungen WHERE (Art='Bremsen' OR Art='Antrieb') AND Kosten>=70 ORDER BY Kosten DESC;",
+      "solution": "SELECT WartungID, RadID, Datum, Art, Kosten FROM wartungen WHERE (Art='Bremsen' OR Art='Antrieb') AND Kosten>=70 ORDER BY Kosten DESC;",
       "orderSensitive": true
     },
     {
-      "id": "t23",
+      "id": "ft36",
       "chapter": "test",
       "isTest": true,
-      "title": "Test · Daten gezielt aktualisieren",
+      "database": "test",
+      "testGroup": "C",
+      "title": "MoveNow · Ergebnis aus Anforderungen ableiten",
       "afb": "III",
       "type": "sql",
-      "rowHint": "2 Datensatz/Datensätze werden geändert",
+      "rowHint": "6 Ergebniszeilen",
       "starter": "",
-      "prompt": "Erhöhen Sie die Preise aller Veranstaltungen der Kategorie <strong>Food</strong> um 1 €. Schreiben Sie den vollständigen UPDATE-Befehl.",
-      "expectedSql": "UPDATE veranstaltungen SET Preis=Preis+1 WHERE Kategorie='Food';",
-      "solution": "UPDATE veranstaltungen SET Preis=Preis+1 WHERE Kategorie='Food';",
-      "mode": "mutation",
-      "verifySql": "SELECT EventID,Kategorie,Preis FROM veranstaltungen ORDER BY EventID;"
-    },
-    {
-      "id": "t24",
-      "chapter": "test",
-      "isTest": true,
-      "title": "Test · Datensatz gezielt löschen",
-      "afb": "III",
-      "type": "sql",
-      "rowHint": "1 Datensatz/Datensätze werden gelöscht",
-      "starter": "",
-      "prompt": "Löschen Sie alle Buchungen mit dem Status <strong>storniert</strong>.",
-      "expectedSql": "DELETE FROM buchungen WHERE Status='storniert';",
-      "solution": "DELETE FROM buchungen WHERE Status='storniert';",
-      "mode": "mutation",
-      "verifySql": "SELECT * FROM buchungen ORDER BY BuchungID;"
+      "prompt": "Erzeugen Sie die folgende Ergebnistabelle. Es sind <strong>verschiedene fachlich gleichwertige SQL-Befehle möglich</strong>; geprüft wird die erzeugte Tabelle.<div class=\"target-output\"><p><strong>Vorgegebene Ausgabetabelle:</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>KundenID</th><th>Name</th><th>Stadt</th><th>Kundentyp</th></tr></thead><tbody><tr><td>11</td><td>GreenCargo UG</td><td>Dresden</td><td>Firma</td></tr><tr><td>12</td><td>KulturRad e.V.</td><td>Halle</td><td>Verein</td></tr><tr><td>10</td><td>CampusWerk e.V.</td><td>Leipzig</td><td>Verein</td></tr><tr><td>9</td><td>Nova Office GmbH</td><td>Leipzig</td><td>Firma</td></tr><tr><td>19</td><td>SportCampus e.V.</td><td>Leipzig</td><td>Verein</td></tr><tr><td>16</td><td>UrbanDesk AG</td><td>Leipzig</td><td>Firma</td></tr></tbody></table></div></div>",
+      "expectedSql": "SELECT KundenID, Name, Stadt, Kundentyp FROM kunden WHERE NOT Kundentyp='Privat' AND Name LIKE '%e%' ORDER BY Stadt, Name;",
+      "solution": "SELECT KundenID, Name, Stadt, Kundentyp FROM kunden WHERE NOT Kundentyp='Privat' AND Name LIKE '%e%' ORDER BY Stadt, Name;",
+      "orderSensitive": true
     }
   ],
   "bonusTasks": [
@@ -2725,7 +2959,7 @@ window.SQL_COURSE = {
     ],
     [
       "Tabellenalias",
-      "Kurzer Ersatzname für eine Tabelle, z. B. b für buchungen. Aliase machen JOIN-Abfragen kompakter und eindeutiger."
+      "Ein selbst gewählter kurzer Ersatzname für eine Tabelle. Beispiel: FROM buchungen AS b legt b als Alias für buchungen fest. Danach bedeutet b.BuchungID: die Spalte BuchungID aus der Tabelle buchungen. Aliase sind besonders bei JOINs hilfreich, weil Spalten eindeutig einer Tabelle zugeordnet werden können."
     ]
   ],
   "shop": [
@@ -2829,5 +3063,42 @@ window.SQL_COURSE = {
     "Ich kann fehlerhafte SQL-Befehle analysieren und korrigieren.",
     "Ich kann aus einer vorgegebenen Ausgabetabelle einen passenden SQL-Befehl entwickeln.",
     "Ich kann UPDATE und DELETE gezielt und sicher mit WHERE einsetzen."
-  ]
+  ],
+  "finalCase": {
+    "title": "MoveNow Leipzig",
+    "subtitle": "Transferdatenbank · Fahrradverleih",
+    "intro": "Im Abschlusstest arbeiten Sie nicht mehr mit EventHub. Sie übertragen Ihre SQL-Kompetenzen auf die neue Datenbank MoveNow Leipzig. Lesen Sie zuerst ER-Modell und Relationenmodell, erkunden Sie anschließend die Tabellen im eigenen Test-SQL-Labor und lösen Sie danach die Aufgaben.",
+    "tables": [
+      {
+        "name": "kunden",
+        "key": "PK KundenID",
+        "fields": "Name · Stadt · Kundentyp · RegistriertAm",
+        "count": 20
+      },
+      {
+        "name": "stationen",
+        "key": "PK StationsID",
+        "fields": "Bezeichnung · Stadtteil · Kapazitaet",
+        "count": 6
+      },
+      {
+        "name": "fahrraeder",
+        "key": "PK RadID · FK StationsID",
+        "fields": "Modell · Typ · PreisProTag · Status",
+        "count": 24
+      },
+      {
+        "name": "ausleihen",
+        "key": "PK AusleihID · FK KundenID · RadID",
+        "fields": "Startdatum · Enddatum · Status",
+        "count": 32
+      },
+      {
+        "name": "wartungen",
+        "key": "PK WartungID · FK RadID",
+        "fields": "Datum · Art · Kosten",
+        "count": 18
+      }
+    ]
+  }
 };
