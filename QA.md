@@ -32,3 +32,12 @@ Stand: 27.11.2026
 - Vergleich mit Version 2.4.1: tasks, bonusTasks, finalCases, shop, checklist vollständig unverändert; Seed-Dateien und Netlify-Backend unverändert. Keine Änderung an Aufgaben-IDs oder Fortschrittsschema.
 - JavaScript-Syntaxprüfung für app.js, content.js und erweitertes QA-Skript erfolgreich. Alle acht Kapitel sowie beide Tests (je 36 Karten) in Chromium bei 1440 und 390 px mit eingebetteten Repository-Assets aufgerufen; keine JavaScript-Seitenfehler, kein horizontaler Überlauf der gesamten Seite, Reset der Beispiel-Editoren und Meldung bei fehlender SQL-Engine geprüft. WHERE- und UPDATE-Beispiele visuell kontrolliert. Für die isolierte Darstellung wurde nur der Browser-Speicher im Test ersetzt.
 - Grenzen: Lokale URL-Navigation ist in dieser Umgebung gesperrt; npm install scheiterte mit EAI_AGAIN. Die echte sql.js/WASM-Ausführung im Browser, Netlify-Live-Deployment und Online-Anmeldefunktionen konnten hier nicht erneut getestet werden. Die beigefügte erweiterte `npm run qa`-Prüfung kann nach erfolgreicher Installation der Abhängigkeiten ausgeführt werden.
+
+## 2.5.1 – Login-Hotfix
+
+- Blobs-Clients werden pro HTTP-Anfrage erstellt, nicht auf Modulebene.
+- Keine Änderungen an Store-Namen, Region-Standard, Passwortverfahren, Schlüsseln oder Nutzer-IDs.
+- `node --check netlify/functions/api.mjs`: erfolgreich.
+- `node scripts/check-auth.mjs`: erfolgreich mit simuliertem Blobs-Speicher und wechselnden Plattform-Tokens; bestehendes Konto, Anmeldung, Fortschritt, erneute Anmeldung, abgelaufene Schülersitzung und temporärer Blobs-Fehler geprüft.
+- Die produktiven Accounts wurden nicht aufgerufen oder verändert. Netlify-Live-Test nicht durchgeführt.
+- SQL-Daten, Aufgaben und Frontend unverändert zur Version 2.5.0.

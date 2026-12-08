@@ -135,3 +135,9 @@ Alle acht Lernkapitel beginnen mit einer eigenständigen, schülergerechten Einf
 Besondere Ergänzungen: SELECT-Spaltenauswahl, WHERE-Vergleichsoperatoren und Datentypen einschließlich TRUE/FALSE (in SQLite 1/0), ISO-Datumswerte, ASC/DESC und mehrstufige Sortierungen, NOT, LIKE mit % und _, AND-/OR-Wahrheitstabelle sowie Klammerpriorität, UPDATE/SET mit mehreren Zuweisungen und prozentualen Änderungen, DELETE und Sicherheitskontrolle, INNER JOIN mit und ohne Tabellenalias sowie passenden und fehlenden Join-Partnern. JOIN bleibt Bonusstoff. Die vorhandenen 193 Aufgaben, beide Abschlusstests, Aufgaben-IDs und Datenbanken bleiben unverändert. Es werden keine neuen Netlify-Umgebungsvariablen benötigt.
 
 `npm run qa` prüft zusätzlich die neuen Lernbeispiele einschließlich Ergebniswerten, Spaltennamen und Vorher-/Nachher-Daten.
+
+## Hotfix 2.5.1 – Anmeldung / Token expired
+
+Netlify-Blobs-Clients werden innerhalb jeder Function-Anfrage neu erstellt. Dadurch wird kein bei einem früheren Aufruf erhaltenes Plattform-Zugriffstoken wiederverwendet. Die vier Store-Namen, Region, Nutzer-IDs, Passwort-Hashes und Fortschrittsschlüssel sind unverändert. Für ein Update dasselbe Netlify-Projekt und dieselbe bisherige `BLOBS_REGION` beibehalten; keine Stores löschen und keine neuen Schülerkonten anlegen. Es ist kein neuer AUTH-Schlüssel nötig. Nach dem Deployment mit den bestehenden Zugangsdaten anmelden. Falls eine alte Browsersitzung abgelaufen ist, erneut anmelden.
+
+Offline-Regressionstest: `npm run qa:auth`. Er simuliert wechselnde Plattform-Tokens bei wiederverwendeter Function-Instanz sowie einen bestehenden Schüleraccount. Er benötigt keine npm-Abhängigkeiten. Ein Live-Test mit der produktiven Netlify-Instanz wurde nicht durchgeführt.
