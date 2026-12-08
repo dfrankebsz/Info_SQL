@@ -25,3 +25,10 @@ Stand: 27.11.2026
 - Aufgabe c10: zusätzliche Preisbedingung `Preis >= 10` für beide Kategorien; genau die EventIDs 2, 8, 10 und 20 werden um 10 % reduziert. EventID 17 (5 €) bleibt unverändert.
 - Alle 148 SQL-Musterlösungen erneut mit nativem SQLite ausgeführt und die Ergebnis-/Änderungszahlen sowie Fremdschlüsselintegrität geprüft; keine Abweichung.
 - Keine Änderung am Seed-Datenbestand oder an Aufgaben-IDs. Kein erneuter Netlify-Live-Test durchgeführt.
+
+## Nachprüfung Version 2.5.0 · 08.12.2026
+- Alle acht Kapiteleinleitungen erweitert; 35 ausführbare Lernbeispiele (SELECT: 4, WHERE: 7, ORDER BY/NOT: 5, LIKE/AND/OR: 9, UPDATE/DELETE: 5, INNER JOIN: 5). Zusätzliche Tabellen und Filtergrafik in den Grundlagenkapiteln.
+- Alle 35 Beispielstatements mit nativem SQLite gegen EventHub ausgeführt; vollständige Spaltennamen und Ergebniszeilen, bei Mutationen zusätzlich Anzahl sowie Vorher-/Nachher-Zustand geprüft. Fremdschlüsselintegrität geprüft. Die 148 ursprünglichen SQL-Aufgaben nochmals mit nativem SQLite auf Treffer-/Änderungszahlen und Fremdschlüssel geprüft.
+- Vergleich mit Version 2.4.1: tasks, bonusTasks, finalCases, shop, checklist vollständig unverändert; Seed-Dateien und Netlify-Backend unverändert. Keine Änderung an Aufgaben-IDs oder Fortschrittsschema.
+- JavaScript-Syntaxprüfung für app.js, content.js und erweitertes QA-Skript erfolgreich. Alle acht Kapitel sowie beide Tests (je 36 Karten) in Chromium bei 1440 und 390 px mit eingebetteten Repository-Assets aufgerufen; keine JavaScript-Seitenfehler, kein horizontaler Überlauf der gesamten Seite, Reset der Beispiel-Editoren und Meldung bei fehlender SQL-Engine geprüft. WHERE- und UPDATE-Beispiele visuell kontrolliert. Für die isolierte Darstellung wurde nur der Browser-Speicher im Test ersetzt.
+- Grenzen: Lokale URL-Navigation ist in dieser Umgebung gesperrt; npm install scheiterte mit EAI_AGAIN. Die echte sql.js/WASM-Ausführung im Browser, Netlify-Live-Deployment und Online-Anmeldefunktionen konnten hier nicht erneut getestet werden. Die beigefügte erweiterte `npm run qa`-Prüfung kann nach erfolgreicher Installation der Abhängigkeiten ausgeführt werden.

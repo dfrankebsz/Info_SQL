@@ -127,3 +127,11 @@ Jeder Test umfasst 36 reguläre Aufgaben mit ansteigender Schwierigkeit und übe
 ## Version 2.4.1 – Korrektur der letzten UPDATE-Aufgabe
 
 Aufgabe c10: Gaming- oder Sport-Veranstaltungen ab 10 € erhalten 10 % Preisnachlass. Aufgabenstellung, Musterlösung und Hinweis sind auf genau vier betroffene Datensätze abgestimmt. Seed-Daten, Aufgaben-IDs und Speicherstruktur bleiben unverändert.
+
+## Version 2.5.0 – Ausführliche Erklärungen vor allen Aufgaben
+
+Alle acht Lernkapitel beginnen mit einer eigenständigen, schülergerechten Einführung: Lernziele, Definitionen, Syntax, konkrete Arbeitsaufträge, erläuterte Beispiele, Ergebnistabellen, typische Fehler und Merksätze. 35 zusätzliche ausführbare Lernbeispiele arbeiten mit dem unveränderten EventHub-Datenbestand. Über „Beispiel selbst ausprobieren“ lässt sich jeder Beispielbefehl bearbeiten, ausführen und zurücksetzen. Jeder Versuch nutzt eine frische, isolierte Datenbank; weder das freie Labor noch der Lernfortschritt werden dadurch verändert. Die statisch vorbereiteten Ergebnis- und Vorher-/Nachher-Tabellen sind auch lesbar, wenn die SQL-Engine nicht verfügbar ist.
+
+Besondere Ergänzungen: SELECT-Spaltenauswahl, WHERE-Vergleichsoperatoren und Datentypen einschließlich TRUE/FALSE (in SQLite 1/0), ISO-Datumswerte, ASC/DESC und mehrstufige Sortierungen, NOT, LIKE mit % und _, AND-/OR-Wahrheitstabelle sowie Klammerpriorität, UPDATE/SET mit mehreren Zuweisungen und prozentualen Änderungen, DELETE und Sicherheitskontrolle, INNER JOIN mit und ohne Tabellenalias sowie passenden und fehlenden Join-Partnern. JOIN bleibt Bonusstoff. Die vorhandenen 193 Aufgaben, beide Abschlusstests, Aufgaben-IDs und Datenbanken bleiben unverändert. Es werden keine neuen Netlify-Umgebungsvariablen benötigt.
+
+`npm run qa` prüft zusätzlich die neuen Lernbeispiele einschließlich Ergebniswerten, Spaltennamen und Vorher-/Nachher-Daten.

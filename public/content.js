@@ -2,8 +2,8 @@ window.SQL_COURSE = {
   "meta": {
     "title": "SQL Quest Leipzig",
     "subtitle": "EventHub · MoveNow · RepairPoint",
-    "version": "2.4.1",
-    "created": "27.11.2026"
+    "version": "2.5.0",
+    "created": "08.12.2026"
   },
   "chapters": [
     {
@@ -11,7 +11,7 @@ window.SQL_COURSE = {
       "icon": "🕵️",
       "title": "1 · Der EventHub-Detektivfall",
       "subtitle": "Filtern, bevor SQL überhaupt auftaucht",
-      "intro": "<p>Sie arbeiten zunächst wie ein Daten-Detektiv. EventHub Leipzig erhält konkrete Anfragen aus dem Betrieb. Die Daten stehen bereits in Tabellen – Ihre Aufgabe ist es, sie mit mehreren Filtern so einzugrenzen, dass nur die passenden Datensätze übrig bleiben.</p><p>Genau diese Denkweise brauchen Sie später für SQL: <strong>Welche Tabelle?</strong> · <strong>Welche Spalten?</strong> · <strong>Welche Bedingungen?</strong> · <strong>Wie sollen die Treffer sortiert werden?</strong></p><div class=\"warning\"><strong>Wichtig:</strong> In diesem Kapitel schreiben Sie noch keine SQL-Befehle. Sie lösen die Fälle mit Tabellenfiltern und formulieren die Logik in Alltagssprache.</div>",
+      "intro": "<div class=\"lesson-intro\"><span class=\"lesson-eyebrow\">LERNEN · VERSTEHEN · AUSPROBIEREN</span><h2>Das sollten Sie vor den Aufgaben wissen</h2><p><strong>In diesem Kapitel lernen Sie:</strong> Tabellen lesen, mehrere Filter kombinieren und eine betriebliche Anfrage in einzelne Bedingungen zerlegen.</p><section class=\"lesson-part\"><h3>1. Daten wie ein Detektiv untersuchen</h3><p>Bei EventHub Leipzig kommen täglich Anfragen an. Die Geschäftsleitung möchte beispielsweise wissen, welche bereits bezahlten Buchungen aus einer Stichprobe mindestens fünf Tickets umfassen. Die Informationen stehen in einer Tabelle, aber nicht unbedingt direkt nebeneinander oder in der gewünschten Reihenfolge.</p><p>Ein <strong>Datensatz</strong> ist eine Zeile der Tabelle; ein <strong>Attribut</strong> ist eine Spalte mit einer bestimmten Eigenschaft. Ein <strong>Filter</strong> blendet alle Zeilen aus, die eine festgelegte Bedingung nicht erfüllen. Die ursprüngliche Tabelle bleibt erhalten.</p></section><section class=\"lesson-part\"><h3>2. Beispiel: zwei Filter hintereinander</h3><p>Hier sehen Sie die ersten zwölf Buchungen als Übungsstichprobe. Die Anfrage lautet: „Welche dieser Buchungen sind bezahlt und umfassen mindestens fünf Tickets?“</p><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">AnzahlTickets</th><th scope=\"col\">Status</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>bezahlt</td></tr><tr><td>2</td><td>1</td><td>bezahlt</td></tr><tr><td>3</td><td>2</td><td>reserviert</td></tr><tr><td>4</td><td>1</td><td>bezahlt</td></tr><tr><td>5</td><td>8</td><td>bezahlt</td></tr><tr><td>6</td><td>12</td><td>bezahlt</td></tr><tr><td>7</td><td>5</td><td>bezahlt</td></tr><tr><td>8</td><td>6</td><td>reserviert</td></tr><tr><td>9</td><td>2</td><td>bezahlt</td></tr><tr><td>10</td><td>2</td><td>bezahlt</td></tr><tr><td>11</td><td>1</td><td>bezahlt</td></tr><tr><td>12</td><td>3</td><td>bezahlt</td></tr></tbody></table></div><div class=\"lesson-flow\"><div><strong>12</strong><span>Ausgangszeilen</span></div><span aria-hidden=\"true\">→</span><div><strong>10</strong><span>Status = bezahlt</span></div><span aria-hidden=\"true\">→</span><div><strong>3</strong><span>mindestens 5 Tickets</span></div></div><p>Nach dem ersten Filter bleiben nur bezahlte Buchungen. Nach dem zweiten Filter bleiben davon nur Buchungen mit fünf oder mehr Tickets. Beide Bedingungen müssen zutreffen.</p><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">AnzahlTickets</th><th scope=\"col\">Status</th></tr></thead><tbody><tr><td>5</td><td>8</td><td>bezahlt</td></tr><tr><td>6</td><td>12</td><td>bezahlt</td></tr><tr><td>7</td><td>5</td><td>bezahlt</td></tr></tbody></table></div><div class=\"lesson-note\"><strong>Merken:</strong> „Mindestens 5“ schließt 5 ein. „Mehr als 5“ schließt 5 aus.</div></section><section class=\"lesson-part\"><h3>3. Von der Anfrage zum Filterplan</h3><ol class=\"lesson-steps\"><li>Bestimmen Sie die Tabelle, die die benötigten Informationen enthält.</li><li>Lesen Sie die Spaltenüberschriften. Entscheiden Sie, welche Spalten für die Anfrage wichtig sind.</li><li>Formulieren Sie jede Bedingung einzeln. Prüfen Sie, ob beide Bedingungen gleichzeitig oder alternativ gelten sollen.</li><li>Prüfen Sie die verbleibenden Treffer und vergleichen Sie die Anzahl mit der Vorgabe.</li></ol><p>Später können Sie denselben Filterplan als SQL-Statement schreiben: Tabelle auswählen, Ausgabespalten festlegen, Bedingungen formulieren und gegebenenfalls sortieren.</p><div class=\"lesson-note\"><strong>Merken:</strong> In diesem Einstieg verwenden Sie noch keine SQL-Befehle. Die folgenden Fälle arbeiten bereits mit den Tabellen des späteren Kurses.</div></section><div class=\"lesson-ready\"><strong>Jetzt sind Sie dran.</strong> Bearbeiten Sie die anschließenden Aufgaben. Nutzen Sie die Beispiele zum Nachschlagen und die tatsächliche Ergebnisanzahl zur Kontrolle.</div></div>",
       "videos": []
     },
     {
@@ -19,7 +19,7 @@ window.SQL_COURSE = {
       "icon": "🧭",
       "title": "2 · Die EventHub-Datenbank",
       "subtitle": "ER-Modell, Tabellen, Schlüssel und feste Kursdatenbank",
-      "intro": "<p>Jetzt sehen Sie die Datenbank, mit der Sie im gesamten Kurs arbeiten. Das <strong>ER-Modell</strong> zeigt Entitätstypen als <strong>Rechtecke</strong>, Beziehungen als <strong>Rauten</strong> und Attribute als <strong>Ovale</strong>. Primärschlüsselattribute sind unterstrichen.</p><p>Beim Übergang in das Relationenmodell werden aus Entitätstypen <strong>Tabellen</strong>, aus Attributen <strong>Spalten</strong> und aus n:m-Beziehungen eigene Beziehungstabellen. Aus <em>bucht</em> entsteht <strong>buchungen</strong>; aus <em>wird betreut von</em> entsteht <strong>einsaetze</strong>.</p><p>Die beiden Vorgänge <strong>BUCHUNG</strong> und <strong>EINSATZ</strong> sind im folgenden Modell als eigene Entitätstypen mit einer eigenen ID dargestellt. So ist erkennbar, welche Attribute zu einem einzelnen Vorgang gehören. Die ursprünglichen n:m-Beziehungen werden dadurch jeweils in zwei 1:n-Beziehungen aufgelöst.</p>",
+      "intro": "<div class=\"lesson-intro\"><span class=\"lesson-eyebrow\">LERNEN · VERSTEHEN · AUSPROBIEREN</span><h2>Das sollten Sie vor den Aufgaben wissen</h2><p><strong>In diesem Kapitel lernen Sie:</strong> Datenbank, DBMS und SQL unterscheiden, das Chen-Modell lesen und Primär- sowie Fremdschlüssel in den EventHub-Tabellen erkennen.</p><section class=\"lesson-part\"><h3>1. Was ist eine relationale Datenbank?</h3><p>Eine <strong>Datenbank</strong> ist eine organisierte Sammlung von Daten. Ein <strong>Datenbankmanagementsystem (DBMS)</strong> ist die Software, die Daten speichert, verwaltet und Abfragen ausführt. Zusammen bilden sie ein <strong>Datenbanksystem (DBS)</strong>. In einer relationalen Datenbank werden Informationen in miteinander verknüpften Tabellen organisiert. EventHub nutzt im Kurs SQLite als DBMS.</p><p>Die <strong>Structured Query Language (SQL)</strong> ist die Sprache, mit der Sie dem Datenbanksystem mitteilen, welche Informationen Sie benötigen oder welche Daten verändert werden sollen. SQL ist nicht die Datenbank selbst.</p></section><section class=\"lesson-part\"><h3>2. Vom ER-Modell zur konkreten Tabelle</h3><p>Das <strong>Entity-Relationship-Modell (ERM)</strong> beschreibt die fachlichen Zusammenhänge. In Chen-Notation stehen Rechtecke für Entitätstypen, Rauten für Beziehungen und Ovale für Attribute. Ein unterstrichenes Attribut kennzeichnet einen Schlüssel.</p><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Im ER-Modell</th><th scope=\"col\">Im Relationenmodell</th><th scope=\"col\">Beispiel</th></tr></thead><tbody><tr><td>Entitätstyp</td><td>Tabelle</td><td>kunden</td></tr><tr><td>Entität / Entitätsobjekt</td><td>Datensatz (Zeile)</td><td>Kunde 1: Maya Richter</td></tr><tr><td>Attribut</td><td>Spalte</td><td>Stadt</td></tr><tr><td>Primärschlüssel</td><td>eindeutige ID</td><td>KundenID</td></tr></tbody></table></div><p>Eine <strong>Kardinalität</strong> beschreibt, wie viele Entitäten miteinander in Beziehung stehen. Ein Kunde kann mehrere Buchungen haben, jede Buchung verweist auf genau einen Kunden: 1:n. Kunden und Veranstaltungen stehen fachlich in einer n:m-Beziehung; die Zuordnung wird über <code>buchungen</code> mit eigener BuchungID aufgelöst. Analog verbindet <code>einsaetze</code> Mitarbeitende und Veranstaltungen.</p></section><section class=\"lesson-part\"><h3>3. Primärschlüssel und Fremdschlüssel am Beispiel</h3><p>Ein <strong>Primärschlüssel (PK)</strong> identifiziert jeden Datensatz eindeutig. Ein <strong>Fremdschlüssel (FK)</strong> verweist auf einen passenden Schlüssel in einer anderen Tabelle. Betrachten Sie die beiden Ausschnitte:</p><p><strong>kunden:</strong></p><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">KundenID</th><th scope=\"col\">Name</th><th scope=\"col\">Stadt</th></tr></thead><tbody><tr><td>1</td><td>Maya Richter</td><td>Leipzig</td></tr><tr><td>3</td><td>Lina Hoffmann</td><td>Leipzig</td></tr><tr><td>6</td><td>Jonas Lehmann</td><td>Leipzig</td></tr></tbody></table></div><p class=\"lesson-count\">3 Ergebniszeile(n).</p><p><strong>buchungen:</strong></p><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">KundenID</th><th scope=\"col\">EventID</th><th scope=\"col\">AnzahlTickets</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>2</td><td>2</td></tr><tr><td>2</td><td>3</td><td>2</td><td>1</td></tr><tr><td>3</td><td>6</td><td>3</td><td>2</td></tr></tbody></table></div><p class=\"lesson-count\">3 Ergebniszeile(n).</p><p>Buchung 1 enthält KundenID 1. Diese verweist auf den Datensatz Maya Richter in <code>kunden</code>. Der Name muss nicht in jeder Buchung erneut gespeichert werden. EventID verweist in gleicher Weise auf <code>veranstaltungen</code>. Die Referenz muss zu einem vorhandenen Datensatz passen.</p><div class=\"lesson-note\"><strong>Merken:</strong> Eine ID hat innerhalb ihrer Tabelle eine eindeutige Bedeutung. KundenID 1 ist nicht dasselbe wie EventID 1.</div></section><section class=\"lesson-part\"><h3>4. Datentypen und Spalten lesen</h3><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Wertart</th><th scope=\"col\">Beispiel in EventHub</th><th scope=\"col\">Bedeutung</th></tr></thead><tbody><tr><td>INTEGER</td><td>KundenID, AnzahlTickets</td><td>Ganze Zahlen</td></tr><tr><td>REAL</td><td>Preis, Stunden</td><td>Zahlen mit möglichen Nachkommastellen</td></tr><tr><td>TEXT</td><td>Titel, Kategorie, Datum</td><td>Text; Datum hier als YYYY-MM-DD</td></tr><tr><td>Wahrheitswert</td><td>Aktiv (0 oder 1)</td><td>Falsch oder wahr; in SQLite als INTEGER gespeichert</td></tr></tbody></table></div><p>Die Tabellen und Spaltennamen des folgenden Modells sind genau die Namen, die Sie in SQL verwenden. Öffnen Sie eine Tabelle, um die tatsächlichen Datensätze zu sehen.</p></section><div class=\"lesson-ready\"><strong>Jetzt sind Sie dran.</strong> Bearbeiten Sie die anschließenden Aufgaben. Nutzen Sie die Beispiele zum Nachschlagen und die tatsächliche Ergebnisanzahl zur Kontrolle.</div></div>",
       "videos": [
         [
           "W3Schools · SQL Introduction",
@@ -36,7 +36,7 @@ window.SQL_COURSE = {
       "icon": "🔎",
       "title": "3 · SELECT und FROM",
       "subtitle": "Aus Tabellen gezielt Ausgabespalten erzeugen",
-      "intro": "<p><strong>SELECT</strong> legt fest, welche Spalten im Ergebnis erscheinen. <strong>FROM</strong> legt fest, aus welcher Tabelle gelesen wird. Mit <code>*</code> werden alle Spalten ausgegeben.</p><div class=\"syntax\"><code>SELECT Titel, Preis<br>FROM veranstaltungen;</code></div><p>Ein SQL-Befehl wird auch <strong>Statement</strong> genannt. Ab jetzt werden die Hilfen schrittweise reduziert, bis Sie komplette Statements selbstständig formulieren.</p>",
+      "intro": "<div class=\"lesson-intro\"><span class=\"lesson-eyebrow\">LERNEN · VERSTEHEN · AUSPROBIEREN</span><h2>Das sollten Sie vor den Aufgaben wissen</h2><p><strong>In diesem Kapitel lernen Sie:</strong> vollständige SELECT-Statements schreiben, gezielt Spalten auswählen und die Ausgabetabelle vorhersagen.</p><section class=\"lesson-part\"><h3>1. SELECT und FROM: Spalten und Tabelle bestimmen</h3><p><strong>SELECT</strong> bestimmt, welche Spalten in der Ergebnistabelle angezeigt werden. <strong>FROM</strong> gibt an, aus welcher Tabelle die Daten stammen. Ein vollständiger SQL-Befehl heißt <strong>Statement</strong>. Die allgemeine Schreibweise lautet:</p><pre class=\"lesson-code\"><code>SELECT Spalte1, Spalte2\nFROM Tabellenname;</code></pre><p>Die Platzhalter Spalte1, Spalte2 und Tabellenname ersetzen Sie durch die echten Bezeichnungen der Datenbank. SQL-Schlüsselwörter werden hier groß geschrieben, damit Sie sie sofort erkennen; in SQLite ist die Groß-/Kleinschreibung dieser Schlüsselwörter unerheblich. Ein Semikolon markiert das Ende des Statements.</p></section><section class=\"lesson-part\"><h3>2. Alle Spalten oder nur bestimmte Spalten?</h3><article class=\"lesson-example\"><h4>Beispiel 1 · Ganze Tabelle anzeigen</h4><p><strong>Anfrage:</strong> Zeigen Sie alle Informationen über die Veranstaltungsorte.</p><pre class=\"lesson-code\"><code>SELECT *\nFROM orte;</code></pre><p>Das Sternchen <code>*</code> steht für alle Spalten. Weil kein Filter angegeben ist, werden alle Datensätze der Tabelle ausgegeben.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">OrtID</th><th scope=\"col\">Bezeichnung</th><th scope=\"col\">Stadt</th><th scope=\"col\">Kapazitaet</th></tr></thead><tbody><tr><td>1</td><td>Werk 2</td><td>Leipzig</td><td>700</td></tr><tr><td>2</td><td>Westbad</td><td>Leipzig</td><td>450</td></tr><tr><td>3</td><td>Kongresshalle</td><td>Leipzig</td><td>1200</td></tr><tr><td>4</td><td>Täubchenthal</td><td>Leipzig</td><td>1000</td></tr><tr><td>5</td><td>Messehalle 5</td><td>Leipzig</td><td>5000</td></tr><tr><td>6</td><td>Kulturpalast</td><td>Dresden</td><td>1800</td></tr><tr><td>7</td><td>Volkspark Halle</td><td>Halle</td><td>2500</td></tr></tbody></table></div><p class=\"lesson-count\">7 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"select-ex1\" aria-label=\"SQL-Beispiel Beispiel 1 · Ganze Tabelle anzeigen\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT *\nFROM orte;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"select-ex1\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"select-ex1\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"select-ex1\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 2 · Nur benötigte Informationen</h4><p><strong>Anfrage:</strong> Erstellen Sie eine Übersicht über die Bezeichnungen und Kapazitäten der Veranstaltungsorte.</p><pre class=\"lesson-code\"><code>SELECT Bezeichnung, Kapazitaet\nFROM orte;</code></pre><p>Zwischen Spaltennamen steht ein Komma. Die Reihenfolge nach SELECT bestimmt auch die Reihenfolge der Ausgabespalten. Die Anzahl der Zeilen bleibt gleich: Wir wählen Spalten aus, noch keine Zeilen.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Bezeichnung</th><th scope=\"col\">Kapazitaet</th></tr></thead><tbody><tr><td>Werk 2</td><td>700</td></tr><tr><td>Westbad</td><td>450</td></tr><tr><td>Kongresshalle</td><td>1200</td></tr><tr><td>Täubchenthal</td><td>1000</td></tr><tr><td>Messehalle 5</td><td>5000</td></tr><tr><td>Kulturpalast</td><td>1800</td></tr><tr><td>Volkspark Halle</td><td>2500</td></tr></tbody></table></div><p class=\"lesson-count\">7 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"select-ex2\" aria-label=\"SQL-Beispiel Beispiel 2 · Nur benötigte Informationen\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Bezeichnung, Kapazitaet\nFROM orte;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"select-ex2\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"select-ex2\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"select-ex2\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 3 · Spaltenreihenfolge verändern</h4><p><strong>Anfrage:</strong> Geben Sie zuerst die Ticketanzahl und danach die Buchungs-ID aus.</p><pre class=\"lesson-code\"><code>SELECT AnzahlTickets, BuchungID\nFROM buchungen;</code></pre><p>Die Spalten müssen nicht in derselben Reihenfolge wie in der Ursprungstabelle erscheinen. Die Tabelle selbst wird nicht verändert.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">AnzahlTickets</th><th scope=\"col\">BuchungID</th></tr></thead><tbody><tr><td>2</td><td>1</td></tr><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>3</td></tr><tr><td>1</td><td>4</td></tr><tr><td>8</td><td>5</td></tr><tr><td>12</td><td>6</td></tr><tr><td>5</td><td>7</td></tr><tr><td>6</td><td>8</td></tr></tbody></table></div><p class=\"lesson-count\">32 Ergebniszeile(n) · die ersten 8 sind hier dargestellt.</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"select-ex3\" aria-label=\"SQL-Beispiel Beispiel 3 · Spaltenreihenfolge verändern\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT AnzahlTickets, BuchungID\nFROM buchungen;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"select-ex3\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"select-ex3\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"select-ex3\" aria-live=\"polite\"></div></details></article></section><section class=\"lesson-part\"><h3>3. Wiederholte Werte und typische Fehler</h3><article class=\"lesson-example\"><h4>Beispiel 4 · Eine Spalte auswählen</h4><p><strong>Anfrage:</strong> Zeigen Sie den Arbeitsbereich aller Mitarbeitenden.</p><pre class=\"lesson-code\"><code>SELECT Bereich\nFROM mitarbeitende;</code></pre><p>Ein Bereich kann mehrfach auftauchen, weil mehrere Personen dort arbeiten. SELECT entfernt solche Wiederholungen nicht automatisch.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Bereich</th></tr></thead><tbody><tr><td>Technik</td></tr><tr><td>Technik</td></tr><tr><td>Marketing</td></tr><tr><td>Logistik</td></tr><tr><td>Service</td></tr><tr><td>Service</td></tr><tr><td>Marketing</td></tr><tr><td>Logistik</td></tr></tbody></table></div><p class=\"lesson-count\">12 Ergebniszeile(n) · die ersten 8 sind hier dargestellt.</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"select-ex4\" aria-label=\"SQL-Beispiel Beispiel 4 · Eine Spalte auswählen\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Bereich\nFROM mitarbeitende;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"select-ex4\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"select-ex4\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"select-ex4\" aria-live=\"polite\"></div></details></article><div class=\"lesson-caution\"><strong>Typischer Fehler:</strong> <code>SELECT Name Stadt FROM kunden;</code> trennt die beiden Spalten nicht durch ein Komma. Je nach SQL-Dialekt kann das sogar als Umbenennung einer einzigen Spalte interpretiert werden. Richtig: <code>SELECT Name, Stadt FROM kunden;</code>.</div><div class=\"lesson-caution\"><strong>Typischer Fehler:</strong> <code>SELECT kunden;</code> nennt keine Quelltabelle. Für alle Kundendaten schreiben Sie <code>SELECT * FROM kunden;</code>.</div><div class=\"lesson-note\"><strong>Merken:</strong> SELECT liest Daten. Es löscht und verändert keine Zeilen. Ohne ORDER BY (späteres Kapitel) ist keine bestimmte Zeilenreihenfolge garantiert.</div></section><div class=\"lesson-ready\"><strong>Jetzt sind Sie dran.</strong> Bearbeiten Sie die anschließenden Aufgaben. Nutzen Sie die Beispiele zum Nachschlagen und die tatsächliche Ergebnisanzahl zur Kontrolle.</div></div>",
       "videos": [
         [
           "W3Schools · SELECT",
@@ -53,11 +53,15 @@ window.SQL_COURSE = {
       "icon": "🎯",
       "title": "4 · WHERE und Vergleiche",
       "subtitle": "Die Filterlogik des Einstiegs als SQL formulieren",
-      "intro": "<p><strong>WHERE</strong> übernimmt in SQL die Rolle des Tabellenfilters. Nur Datensätze, deren Bedingung erfüllt ist, gelangen in die Ergebnismenge.</p><div class=\"syntax\"><code>SELECT *<br>FROM veranstaltungen<br>WHERE Kategorie = 'Tech';</code></div><p>Textwerte stehen in <strong>einfachen Anführungszeichen</strong>. Für Zahlen verwenden Sie unter anderem <code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> und <code>&lt;=</code>.</p>",
+      "intro": "<div class=\"lesson-intro\"><span class=\"lesson-eyebrow\">LERNEN · VERSTEHEN · AUSPROBIEREN</span><h2>Das sollten Sie vor den Aufgaben wissen</h2><p><strong>In diesem Kapitel lernen Sie:</strong> Vergleichsoperatoren, Zahlen-, Text-, Datums- und boolesche Filter sicher anwenden und die Anzahl der Ergebniszeilen erklären.</p><section class=\"lesson-part\"><h3>1. WHERE: Zeilen statt Spalten auswählen</h3><p><strong>WHERE</strong> filtert die Datensätze einer Tabelle. Die Bedingung wird für jede Zeile geprüft. Ist sie wahr, erscheint die Zeile in der Ausgabe; ist sie falsch, erscheint sie nicht. SELECT bestimmt weiterhin die Spalten.</p><pre class=\"lesson-code\"><code>SELECT Spalte1, Spalte2\nFROM Tabellenname\nWHERE Bedingung;</code></pre><p>Lesen Sie den Befehl so: „Gib mir diese Spalten aus dieser Tabelle, aber nur für Datensätze, bei denen die Bedingung zutrifft.“</p></section><section class=\"lesson-part\"><h3>2. Vergleichsoperatoren richtig lesen</h3><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Operator</th><th scope=\"col\">Bedeutung</th><th scope=\"col\">Beispiel</th></tr></thead><tbody><tr><td>=</td><td>gleich</td><td>Preis = 12</td></tr><tr><td>&lt;&gt; oder !=</td><td>ungleich</td><td>Preis &lt;&gt; 12</td></tr><tr><td>&gt;</td><td>größer als</td><td>Preis &gt; 12</td></tr><tr><td>&lt;</td><td>kleiner als</td><td>Preis &lt; 12</td></tr><tr><td>&gt;=</td><td>größer oder gleich / mindestens</td><td>Preis &gt;= 12</td></tr><tr><td>&lt;=</td><td>kleiner oder gleich / höchstens</td><td>Preis &lt;= 12</td></tr></tbody></table></div><p>Achten Sie insbesondere auf Grenzwerte. Bei „mindestens 12“ gehört 12 dazu, bei „mehr als 12“ nicht.</p><article class=\"lesson-example\"><h4>Beispiel 1 · Zahlengrenze</h4><p><strong>Anfrage:</strong> Welche Veranstaltungsorte haben mindestens 1.000 Plätze?</p><pre class=\"lesson-code\"><code>SELECT Bezeichnung, Kapazitaet\nFROM orte\nWHERE Kapazitaet &gt;= 1000;</code></pre><p>Die 1.000 Plätze des Täubchenthals zählen mit. Bei <code>&gt; 1000</code> würde dieser Datensatz nicht erscheinen. Zahlen werden ohne Anführungszeichen und ohne Tausendertrennzeichen geschrieben.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Bezeichnung</th><th scope=\"col\">Kapazitaet</th></tr></thead><tbody><tr><td>Kongresshalle</td><td>1200</td></tr><tr><td>Täubchenthal</td><td>1000</td></tr><tr><td>Messehalle 5</td><td>5000</td></tr><tr><td>Kulturpalast</td><td>1800</td></tr><tr><td>Volkspark Halle</td><td>2500</td></tr></tbody></table></div><p class=\"lesson-count\">5 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"where-ex1\" aria-label=\"SQL-Beispiel Beispiel 1 · Zahlengrenze\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Bezeichnung, Kapazitaet\nFROM orte\nWHERE Kapazitaet &gt;= 1000;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"where-ex1\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"where-ex1\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"where-ex1\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 2 · Dezimalzahlen</h4><p><strong>Anfrage:</strong> Welche Veranstaltungen kosten mehr als 18,50 €?</p><pre class=\"lesson-code\"><code>SELECT Titel, Preis\nFROM veranstaltungen\nWHERE Preis &gt; 18.5;</code></pre><p>In SQL verwenden Sie für Dezimalzahlen einen Punkt statt eines Dezimalkommas. Das Eurozeichen gehört nicht in den Zahlenwert.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Titel</th><th scope=\"col\">Preis</th></tr></thead><tbody><tr><td>Winter Beats</td><td>29.9</td></tr><tr><td>E-Sports Cup</td><td>24.0</td></tr><tr><td>Manga &amp; Cosplay Day</td><td>21.0</td></tr></tbody></table></div><p class=\"lesson-count\">3 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"where-ex2\" aria-label=\"SQL-Beispiel Beispiel 2 · Dezimalzahlen\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Titel, Preis\nFROM veranstaltungen\nWHERE Preis &gt; 18.5;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"where-ex2\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"where-ex2\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"where-ex2\" aria-live=\"polite\"></div></details></article></section><section class=\"lesson-part\"><h3>3. Textwerte und Datumswerte</h3><p>Textwerte schreiben Sie in <strong>einfache Anführungszeichen</strong>, Spaltennamen dagegen normalerweise ohne Anführungszeichen. Ein Datum ist in EventHub als Text im einheitlichen ISO-Format <code>JJJJ-MM-TT</code> gespeichert. Dadurch können Sie Datumswerte chronologisch vergleichen.</p><article class=\"lesson-example\"><h4>Beispiel 3 · Text filtern</h4><p><strong>Anfrage:</strong> Welche Buchungen sind reserviert?</p><pre class=\"lesson-code\"><code>SELECT BuchungID, AnzahlTickets, Status\nFROM buchungen\nWHERE Status = &#x27;reserviert&#x27;;</code></pre><p><code>Status</code> ist der Spaltenname; <code>'reserviert'</code> ist der gesuchte Textwert.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">AnzahlTickets</th><th scope=\"col\">Status</th></tr></thead><tbody><tr><td>3</td><td>2</td><td>reserviert</td></tr><tr><td>8</td><td>6</td><td>reserviert</td></tr><tr><td>17</td><td>7</td><td>reserviert</td></tr><tr><td>21</td><td>1</td><td>reserviert</td></tr><tr><td>25</td><td>3</td><td>reserviert</td></tr><tr><td>29</td><td>20</td><td>reserviert</td></tr></tbody></table></div><p class=\"lesson-count\">6 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"where-ex3\" aria-label=\"SQL-Beispiel Beispiel 3 · Text filtern\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT BuchungID, AnzahlTickets, Status\nFROM buchungen\nWHERE Status = &#x27;reserviert&#x27;;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"where-ex3\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"where-ex3\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"where-ex3\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 4 · Datum filtern</h4><p><strong>Anfrage:</strong> Welche Veranstaltungen finden am oder nach dem 1. Mai 2027 statt?</p><pre class=\"lesson-code\"><code>SELECT Titel, Datum\nFROM veranstaltungen\nWHERE Datum &gt;= &#x27;2027-05-01&#x27;;</code></pre><p>Das Datum wird im Format Jahr-Monat-Tag angegeben, einschließlich führender Nullen. Die Grenze ist eingeschlossen.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Titel</th><th scope=\"col\">Datum</th></tr></thead><tbody><tr><td>Local Brands Pop-up</td><td>2027-05-08</td></tr><tr><td>Climate Hackday</td><td>2027-05-15</td></tr><tr><td>Summer Gaming Open</td><td>2027-06-05</td></tr></tbody></table></div><p class=\"lesson-count\">3 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"where-ex4\" aria-label=\"SQL-Beispiel Beispiel 4 · Datum filtern\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Titel, Datum\nFROM veranstaltungen\nWHERE Datum &gt;= &#x27;2027-05-01&#x27;;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"where-ex4\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"where-ex4\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"where-ex4\" aria-live=\"polite\"></div></details></article><div class=\"lesson-caution\"><strong>Typischer Fehler:</strong> Nicht <code>WHERE Status = reserviert</code> schreiben: SQLite würde reserviert als Spaltennamen interpretieren. Nicht <code>WHERE Preis = 18,5</code> schreiben: Dezimalpunkt verwenden.</div></section><section class=\"lesson-part\"><h3>4. Boolesche Werte: TRUE und FALSE</h3><p>Ein <strong>boolescher Wert</strong> (Wahrheitswert) hat zwei mögliche Ausprägungen: <code>TRUE</code> (wahr) und <code>FALSE</code> (falsch). In der Tabelle <code>mitarbeitende</code> beschreibt die Spalte <code>Aktiv</code>, ob eine Person aktiv beschäftigt ist.</p><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Wert in SQLite</th><th scope=\"col\">SQL-Wahrheitswert</th><th scope=\"col\">Bedeutung</th></tr></thead><tbody><tr><td>1</td><td>TRUE</td><td>aktiv</td></tr><tr><td>0</td><td>FALSE</td><td>nicht aktiv</td></tr></tbody></table></div><p>SQLite besitzt hier keinen eigenen gespeicherten Boolean-Datentyp. EventHub speichert daher <code>1</code> für wahr und <code>0</code> für falsch. Die Schlüsselwörter TRUE und FALSE sind in SQLite gleichbedeutend mit 1 bzw. 0. Schreiben Sie diese Werte <strong>ohne Anführungszeichen</strong>.</p><article class=\"lesson-example\"><h4>Beispiel 5 · TRUE</h4><p><strong>Anfrage:</strong> Zeigen Sie die Vornamen und Nachnamen der aktiven Mitarbeitenden.</p><pre class=\"lesson-code\"><code>SELECT Vorname, Nachname, Aktiv\nFROM mitarbeitende\nWHERE Aktiv = TRUE;</code></pre><p>Dies ergibt dieselben Zeilen wie <code>WHERE Aktiv = 1</code>. Im Ergebnis erscheint in SQLite der gespeicherte Wert 1.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Vorname</th><th scope=\"col\">Nachname</th><th scope=\"col\">Aktiv</th></tr></thead><tbody><tr><td>Lea</td><td>Berger</td><td>1</td></tr><tr><td>Omar</td><td>Klein</td><td>1</td></tr><tr><td>Nina</td><td>Vogel</td><td>1</td></tr><tr><td>Paul</td><td>Schmidt</td><td>1</td></tr><tr><td>Aylin</td><td>Yilmaz</td><td>1</td></tr><tr><td>Jonas</td><td>Koch</td><td>1</td></tr><tr><td>Mara</td><td>Neumann</td><td>1</td></tr><tr><td>Timo</td><td>Braun</td><td>1</td></tr></tbody></table></div><p class=\"lesson-count\">11 Ergebniszeile(n) · die ersten 8 sind hier dargestellt.</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"where-ex5\" aria-label=\"SQL-Beispiel Beispiel 5 · TRUE\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Vorname, Nachname, Aktiv\nFROM mitarbeitende\nWHERE Aktiv = TRUE;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"where-ex5\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"where-ex5\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"where-ex5\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 6 · FALSE</h4><p><strong>Anfrage:</strong> Zeigen Sie den Arbeitsbereich inaktiver Mitarbeitender.</p><pre class=\"lesson-code\"><code>SELECT Vorname, Bereich, Aktiv\nFROM mitarbeitende\nWHERE Aktiv = FALSE;</code></pre><p>Dies entspricht <code>WHERE Aktiv = 0</code>. Die Ausgabe enthält den gespeicherten Wert 0.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Vorname</th><th scope=\"col\">Bereich</th><th scope=\"col\">Aktiv</th></tr></thead><tbody><tr><td>Lena</td><td>Service</td><td>0</td></tr></tbody></table></div><p class=\"lesson-count\">1 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"where-ex6\" aria-label=\"SQL-Beispiel Beispiel 6 · FALSE\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Vorname, Bereich, Aktiv\nFROM mitarbeitende\nWHERE Aktiv = FALSE;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"where-ex6\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"where-ex6\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"where-ex6\" aria-live=\"polite\"></div></details></article><div class=\"lesson-caution\"><strong>Typischer Fehler:</strong> <code>WHERE Aktiv = 'TRUE'</code> vergleicht mit dem Text TRUE und ist nicht dasselbe wie ein Vergleich mit dem booleschen Wert TRUE.</div><div class=\"lesson-note\"><strong>Merken:</strong> Wenn ein Datensatz statt TRUE/FALSE den Text „aktiv“ oder „inaktiv“ enthielte, müssten Sie Textwerte vergleichen. Entscheidend ist der tatsächliche Datentyp und Inhalt der Spalte.</div></section><section class=\"lesson-part\"><h3>5. Eine WHERE-Abfrage planen</h3><ol class=\"lesson-steps\"><li>Welche Tabelle enthält die gesuchten Datensätze? → FROM</li><li>Welche Spalten sollen erscheinen? → SELECT</li><li>Welche Eigenschaft muss welchen Wert haben? → WHERE</li><li>Ist es Text, Zahl, Datum oder Wahrheitswert? Prüfen Sie die Schreibweise.</li></ol><article class=\"lesson-example\"><h4>Beispiel 7 · Kein passender Datensatz</h4><p><strong>Anfrage:</strong> Gibt es Veranstaltungen, die mehr als 100 € kosten?</p><pre class=\"lesson-code\"><code>SELECT Titel, Preis\nFROM veranstaltungen\nWHERE Preis &gt; 100;</code></pre><p>Eine leere Ergebnistabelle mit null Zeilen ist ein gültiges SQL-Ergebnis, kein Syntaxfehler.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Titel</th><th scope=\"col\">Preis</th></tr></thead><tbody></tbody></table></div><p class=\"lesson-count\">0 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"where-ex7\" aria-label=\"SQL-Beispiel Beispiel 7 · Kein passender Datensatz\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Titel, Preis\nFROM veranstaltungen\nWHERE Preis &gt; 100;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"where-ex7\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"where-ex7\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"where-ex7\" aria-live=\"polite\"></div></details></article><div class=\"lesson-note\"><strong>Merken:</strong> Die WHERE-Bedingung darf sich auch auf eine Spalte beziehen, die nicht nach SELECT angezeigt wird.</div></section><div class=\"lesson-ready\"><strong>Jetzt sind Sie dran.</strong> Bearbeiten Sie die anschließenden Aufgaben. Nutzen Sie die Beispiele zum Nachschlagen und die tatsächliche Ergebnisanzahl zur Kontrolle.</div></div>",
       "videos": [
         [
           "W3Schools · SELECT / WHERE",
           "https://www.w3schools.com/sql/sql_select.asp"
+        ],
+        [
+          "W3Schools · WHERE",
+          "https://www.w3schools.com/sql/sql_where.asp"
         ],
         [
           "W3Schools · TrySQL",
@@ -70,7 +74,7 @@ window.SQL_COURSE = {
       "icon": "↕️",
       "title": "5 · ORDER BY und NOT",
       "subtitle": "Ergebnisse sortieren und Bedingungen umkehren",
-      "intro": "<p><strong>ORDER BY</strong> sortiert eine Ergebnismenge. Ohne Zusatz wird aufsteigend sortiert; <strong>DESC</strong> kehrt die Sortierung um. <strong>NOT</strong> verneint eine Bedingung.</p><div class=\"syntax\"><code>SELECT Titel, Preis<br>FROM veranstaltungen<br>WHERE NOT Kategorie = 'Tech'<br>ORDER BY Preis DESC;</code></div>",
+      "intro": "<div class=\"lesson-intro\"><span class=\"lesson-eyebrow\">LERNEN · VERSTEHEN · AUSPROBIEREN</span><h2>Das sollten Sie vor den Aufgaben wissen</h2><p><strong>In diesem Kapitel lernen Sie:</strong> Ergebnisse auf- und absteigend sowie mehrstufig sortieren, Bedingungen verneinen und Filterung mit Sortierung kombinieren.</p><section class=\"lesson-part\"><h3>1. ORDER BY: die Reihenfolge der Ausgabe festlegen</h3><p><strong>ORDER BY</strong> ordnet die Ergebniszeilen nach einem oder mehreren Spaltenwerten. <strong>ASC</strong> bedeutet aufsteigend (klein nach groß, A–Z, früher nach später); <strong>DESC</strong> bedeutet absteigend (groß nach klein, Z–A, später nach früher). Ohne Richtungsangabe ist ASC der Standard.</p><pre class=\"lesson-code\"><code>SELECT Spalten\nFROM Tabelle\nWHERE Bedingung\nORDER BY Spalte ASC;</code></pre><p>WHERE ist optional. Wenn Sie beide Klauseln verwenden, steht WHERE immer vor ORDER BY.</p></section><section class=\"lesson-part\"><h3>2. Sortieren in beide Richtungen</h3><article class=\"lesson-example\"><h4>Beispiel 1 · Aufsteigend</h4><p><strong>Anfrage:</strong> Sortieren Sie die Veranstaltungsorte nach Kapazität, kleinste zuerst.</p><pre class=\"lesson-code\"><code>SELECT Bezeichnung, Kapazitaet\nFROM orte\nORDER BY Kapazitaet ASC;</code></pre><p>ASC ordnet die Werte aufsteigend. Sie könnten ASC auch weglassen.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Bezeichnung</th><th scope=\"col\">Kapazitaet</th></tr></thead><tbody><tr><td>Westbad</td><td>450</td></tr><tr><td>Werk 2</td><td>700</td></tr><tr><td>Täubchenthal</td><td>1000</td></tr><tr><td>Kongresshalle</td><td>1200</td></tr><tr><td>Kulturpalast</td><td>1800</td></tr><tr><td>Volkspark Halle</td><td>2500</td></tr><tr><td>Messehalle 5</td><td>5000</td></tr></tbody></table></div><p class=\"lesson-count\">7 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"order-ex1\" aria-label=\"SQL-Beispiel Beispiel 1 · Aufsteigend\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Bezeichnung, Kapazitaet\nFROM orte\nORDER BY Kapazitaet ASC;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"order-ex1\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"order-ex1\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"order-ex1\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 2 · Absteigend</h4><p><strong>Anfrage:</strong> Zeigen Sie Veranstaltungstitel und Datum vom spätesten zum frühesten Termin.</p><pre class=\"lesson-code\"><code>SELECT Titel, Datum\nFROM veranstaltungen\nORDER BY Datum DESC;</code></pre><p>Bei den einheitlich gespeicherten ISO-Datumswerten entspricht absteigend dem neuesten bzw. spätesten Datum zuerst.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Titel</th><th scope=\"col\">Datum</th></tr></thead><tbody><tr><td>Summer Gaming Open</td><td>2027-06-05</td></tr><tr><td>Climate Hackday</td><td>2027-05-15</td></tr><tr><td>Local Brands Pop-up</td><td>2027-05-08</td></tr><tr><td>Skate &amp; Street Art</td><td>2027-04-17</td></tr><tr><td>AI Basics Workshop</td><td>2027-04-09</td></tr><tr><td>Food Startup Market</td><td>2027-03-20</td></tr><tr><td>Indie Sound Showcase</td><td>2027-03-13</td></tr><tr><td>Job Dating Wirtschaft</td><td>2027-03-05</td></tr></tbody></table></div><p class=\"lesson-count\">20 Ergebniszeile(n) · die ersten 8 sind hier dargestellt.</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"order-ex2\" aria-label=\"SQL-Beispiel Beispiel 2 · Absteigend\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Titel, Datum\nFROM veranstaltungen\nORDER BY Datum DESC;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"order-ex2\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"order-ex2\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"order-ex2\" aria-live=\"polite\"></div></details></article></section><section class=\"lesson-part\"><h3>3. Mehrstufige Sortierung</h3><p>Bei mehreren Spalten wird zuerst nach der ersten Spalte sortiert. Nur wenn deren Werte gleich sind, entscheidet die zweite Spalte. Die Richtung lässt sich für jede Spalte einzeln festlegen.</p><article class=\"lesson-example\"><h4>Beispiel 3 · Gleiche Kategorie, unterschiedliche Preise</h4><p><strong>Anfrage:</strong> Sortieren Sie Veranstaltungen zuerst nach Kategorie A–Z und innerhalb jeder Kategorie vom teuersten zum günstigsten Event.</p><pre class=\"lesson-code\"><code>SELECT Titel, Kategorie, Preis\nFROM veranstaltungen\nORDER BY Kategorie ASC, Preis DESC;</code></pre><p>Zuerst werden die Kategorien alphabetisch geordnet. Innerhalb einer Kategorie stehen die höheren Preise oben. Das Komma trennt die beiden Sortierkriterien.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Titel</th><th scope=\"col\">Kategorie</th><th scope=\"col\">Preis</th></tr></thead><tbody><tr><td>Leipzig Startup Pitch</td><td>Business</td><td>9.5</td></tr><tr><td>Local Brands Pop-up</td><td>Business</td><td>3.5</td></tr><tr><td>Street Food Lab</td><td>Food</td><td>12.0</td></tr><tr><td>Food Startup Market</td><td>Food</td><td>7.5</td></tr><tr><td>E-Sports Cup</td><td>Gaming</td><td>24.0</td></tr><tr><td>Gaming Night Leipzig</td><td>Gaming</td><td>18.5</td></tr><tr><td>Summer Gaming Open</td><td>Gaming</td><td>12.5</td></tr><tr><td>Azubi Connect</td><td>Karriere</td><td>0.0</td></tr></tbody></table></div><p class=\"lesson-count\">20 Ergebniszeile(n) · die ersten 8 sind hier dargestellt.</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"order-ex3\" aria-label=\"SQL-Beispiel Beispiel 3 · Gleiche Kategorie, unterschiedliche Preise\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Titel, Kategorie, Preis\nFROM veranstaltungen\nORDER BY Kategorie ASC, Preis DESC;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"order-ex3\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"order-ex3\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"order-ex3\" aria-live=\"polite\"></div></details></article><div class=\"lesson-note\"><strong>Merken:</strong> Bei identischen Werten in allen Sortierspalten ist die Reihenfolge dieser Zeilen nicht festgelegt. Eine weitere Sortierspalte (z. B. eine ID) kann solche Gleichstände eindeutig auflösen.</div></section><section class=\"lesson-part\"><h3>4. NOT: eine Bedingung umkehren</h3><p><strong>NOT</strong> verneint die nachfolgende Bedingung: Was vorher wahr war, wird falsch, und umgekehrt. Bei den vollständig ausgefüllten EventHub-Spalten können Sie damit beispielsweise eine Stadt oder einen Preisbereich ausschließen.</p><article class=\"lesson-example\"><h4>Beispiel 4 · Text ausschließen</h4><p><strong>Anfrage:</strong> Zeigen Sie die Veranstaltungsorte, die nicht in Leipzig liegen.</p><pre class=\"lesson-code\"><code>SELECT Bezeichnung, Stadt\nFROM orte\nWHERE NOT Stadt = &#x27;Leipzig&#x27;;</code></pre><p>Die Zeilen mit Stadt = Leipzig werden ausgeschlossen. Alternativ ist hier <code>WHERE Stadt &lt;&gt; 'Leipzig'</code> möglich.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Bezeichnung</th><th scope=\"col\">Stadt</th></tr></thead><tbody><tr><td>Kulturpalast</td><td>Dresden</td></tr><tr><td>Volkspark Halle</td><td>Halle</td></tr></tbody></table></div><p class=\"lesson-count\">2 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"order-ex4\" aria-label=\"SQL-Beispiel Beispiel 4 · Text ausschließen\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Bezeichnung, Stadt\nFROM orte\nWHERE NOT Stadt = &#x27;Leipzig&#x27;;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"order-ex4\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"order-ex4\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"order-ex4\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 5 · Zahlengrenze verneinen</h4><p><strong>Anfrage:</strong> Zeigen Sie Veranstaltungen, die nicht mehr als 8 € kosten, sortiert nach Preis absteigend.</p><pre class=\"lesson-code\"><code>SELECT Titel, Preis\nFROM veranstaltungen\nWHERE NOT Preis &gt; 8\nORDER BY Preis DESC;</code></pre><p>Nicht größer als 8 entspricht kleiner oder gleich 8. Die Bedingung wird zuerst angewendet, anschließend werden die verbleibenden Zeilen sortiert.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Titel</th><th scope=\"col\">Preis</th></tr></thead><tbody><tr><td>Green Future Meetup</td><td>8.0</td></tr><tr><td>Food Startup Market</td><td>7.5</td></tr><tr><td>Code &amp; Coffee</td><td>6.5</td></tr><tr><td>Skate &amp; Street Art</td><td>5.0</td></tr><tr><td>Tech Repair Café</td><td>4.0</td></tr><tr><td>Local Brands Pop-up</td><td>3.5</td></tr><tr><td>Azubi Connect</td><td>0.0</td></tr><tr><td>Job Dating Wirtschaft</td><td>0.0</td></tr></tbody></table></div><p class=\"lesson-count\">9 Ergebniszeile(n) · die ersten 8 sind hier dargestellt.</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"order-ex5\" aria-label=\"SQL-Beispiel Beispiel 5 · Zahlengrenze verneinen\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Titel, Preis\nFROM veranstaltungen\nWHERE NOT Preis &gt; 8\nORDER BY Preis DESC;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"order-ex5\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"order-ex5\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"order-ex5\" aria-live=\"polite\"></div></details></article><div class=\"lesson-caution\"><strong>Typischer Fehler:</strong> <code>ORDER BY Preis WHERE ...</code> ist eine falsche Klauselreihenfolge. Richtig ist zuerst WHERE, danach ORDER BY.</div><div class=\"lesson-caution\"><strong>Typischer Fehler:</strong> <code>ORDER BY Preis DESC, Titel ASC</code> sortiert zuerst nach Preis. Die zweite Angabe ändert die Richtung der ersten nicht.</div><div class=\"lesson-note\"><strong>Merken:</strong> ORDER BY verändert weder die Anzahl der Treffer noch die gespeicherten Daten. WHERE und NOT bestimmen, welche Datensätze angezeigt werden.</div></section><div class=\"lesson-ready\"><strong>Jetzt sind Sie dran.</strong> Bearbeiten Sie die anschließenden Aufgaben. Nutzen Sie die Beispiele zum Nachschlagen und die tatsächliche Ergebnisanzahl zur Kontrolle.</div></div>",
       "videos": [
         [
           "W3Schools · ORDER BY Video",
@@ -79,6 +83,10 @@ window.SQL_COURSE = {
         [
           "W3Schools · ORDER BY",
           "https://www.w3schools.com/sql/sql_orderby.asp"
+        ],
+        [
+          "W3Schools · NOT",
+          "https://www.w3schools.com/sql/sql_not.asp"
         ]
       ]
     },
@@ -87,7 +95,7 @@ window.SQL_COURSE = {
       "icon": "🧩",
       "title": "6 · LIKE, AND und OR",
       "subtitle": "Muster und mehrere Filterbedingungen kombinieren",
-      "intro": "<p><strong>LIKE</strong> sucht nach Textmustern; das Prozentzeichen <strong>%</strong> steht für beliebig viele Zeichen. Mit <strong>AND</strong> müssen beide Bedingungen stimmen, mit <strong>OR</strong> mindestens eine.</p><div class=\"syntax\"><code>SELECT *<br>FROM veranstaltungen<br>WHERE (Kategorie = 'Gaming' OR Kategorie = 'Sport')<br>&nbsp;&nbsp;AND Preis &lt; 15;</code></div><p>Bei gemischten AND-/OR-Ausdrücken sind <strong>Klammern</strong> wichtig, damit die gewünschte Logik eindeutig ist.</p>",
+      "intro": "<div class=\"lesson-intro\"><span class=\"lesson-eyebrow\">LERNEN · VERSTEHEN · AUSPROBIEREN</span><h2>Das sollten Sie vor den Aufgaben wissen</h2><p><strong>In diesem Kapitel lernen Sie:</strong> Textmuster verstehen, mehrere Bedingungen korrekt verbinden, Klammerfehler erkennen und komplexe SQL-Anfragen selbst formulieren.</p><section class=\"lesson-part\"><h3>1. LIKE: Text nach einem Muster suchen</h3><p><strong>LIKE</strong> vergleicht einen Textwert mit einem Suchmuster. Anders als <code>=</code> können Sie damit auch Teile eines Wortes oder Namens finden. Das Prozentzeichen <code>%</code> steht für null, ein oder beliebig viele Zeichen. Der Unterstrich <code>_</code> steht für genau ein beliebiges Zeichen. Muster stehen wie andere Textwerte in einfachen Anführungszeichen.</p><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Muster</th><th scope=\"col\">Bedeutung</th><th scope=\"col\">Anschauliches Beispiel</th></tr></thead><tbody><tr><td>&#x27;S%&#x27;</td><td>beginnt mit S</td><td>Sport, Service</td></tr><tr><td>&#x27;%Lab&#x27;</td><td>endet auf Lab</td><td>FutureLab</td></tr><tr><td>&#x27;%Tech%&#x27;</td><td>enthält Tech</td><td>Tech Repair Café</td></tr><tr><td>&#x27;L_a&#x27;</td><td>L, ein beliebiges Zeichen, a</td><td>Lea</td></tr><tr><td>&#x27;Leipzig&#x27;</td><td>exakter Text ohne Platzhalter</td><td>Leipzig</td></tr></tbody></table></div><article class=\"lesson-example\"><h4>Beispiel 1 · Wortanfang</h4><p><strong>Anfrage:</strong> Welche Kundennamen beginnen mit M?</p><pre class=\"lesson-code\"><code>SELECT KundenID, Name\nFROM kunden\nWHERE Name LIKE &#x27;M%&#x27;;</code></pre><p>Das Prozentzeichen steht rechts. Nach dem M dürfen beliebig viele Zeichen folgen.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">KundenID</th><th scope=\"col\">Name</th></tr></thead><tbody><tr><td>1</td><td>Maya Richter</td></tr><tr><td>9</td><td>Mila Schneider</td></tr><tr><td>18</td><td>Mateo Rossi</td></tr><tr><td>23</td><td>Mira Stein</td></tr></tbody></table></div><p class=\"lesson-count\">4 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"logic-ex1\" aria-label=\"SQL-Beispiel Beispiel 1 · Wortanfang\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT KundenID, Name\nFROM kunden\nWHERE Name LIKE &#x27;M%&#x27;;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"logic-ex1\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"logic-ex1\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"logic-ex1\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 2 · Wortende</h4><p><strong>Anfrage:</strong> Welche Veranstaltungsorte enden mit „halle“?</p><pre class=\"lesson-code\"><code>SELECT Bezeichnung\nFROM orte\nWHERE Bezeichnung LIKE &#x27;%halle&#x27;;</code></pre><p>Die beliebige Zeichenfolge steht vor halle. Ein Muster muss den gesamten Text abdecken.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Bezeichnung</th></tr></thead><tbody><tr><td>Kongresshalle</td></tr><tr><td>Volkspark Halle</td></tr></tbody></table></div><p class=\"lesson-count\">2 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"logic-ex2\" aria-label=\"SQL-Beispiel Beispiel 2 · Wortende\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Bezeichnung\nFROM orte\nWHERE Bezeichnung LIKE &#x27;%halle&#x27;;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"logic-ex2\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"logic-ex2\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"logic-ex2\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 3 · Wortbestandteil</h4><p><strong>Anfrage:</strong> Welche Titel enthalten „Startup“?</p><pre class=\"lesson-code\"><code>SELECT Titel, Preis\nFROM veranstaltungen\nWHERE Titel LIKE &#x27;%Startup%&#x27;;</code></pre><p>Weil auf beiden Seiten % steht, darf der gesuchte Text am Anfang, in der Mitte oder am Ende stehen.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Titel</th><th scope=\"col\">Preis</th></tr></thead><tbody><tr><td>Leipzig Startup Pitch</td><td>9.5</td></tr><tr><td>Food Startup Market</td><td>7.5</td></tr></tbody></table></div><p class=\"lesson-count\">2 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"logic-ex3\" aria-label=\"SQL-Beispiel Beispiel 3 · Wortbestandteil\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Titel, Preis\nFROM veranstaltungen\nWHERE Titel LIKE &#x27;%Startup%&#x27;;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"logic-ex3\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"logic-ex3\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"logic-ex3\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 4 · Genau ein Zeichen</h4><p><strong>Anfrage:</strong> Welche Vornamen bestehen aus L, einem beliebigen Zeichen und a?</p><pre class=\"lesson-code\"><code>SELECT Vorname, Nachname\nFROM mitarbeitende\nWHERE Vorname LIKE &#x27;L_a&#x27;;</code></pre><p>Der Unterstrich ersetzt genau ein Zeichen. <code>L%a</code> würde dagegen auch längere Vornamen akzeptieren.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Vorname</th><th scope=\"col\">Nachname</th></tr></thead><tbody><tr><td>Lea</td><td>Berger</td></tr></tbody></table></div><p class=\"lesson-count\">1 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"logic-ex4\" aria-label=\"SQL-Beispiel Beispiel 4 · Genau ein Zeichen\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Vorname, Nachname\nFROM mitarbeitende\nWHERE Vorname LIKE &#x27;L_a&#x27;;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"logic-ex4\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"logic-ex4\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"logic-ex4\" aria-live=\"polite\"></div></details></article><div class=\"lesson-caution\"><strong>Typischer Fehler:</strong> Bei <code>WHERE Name = 'M%'</code> wird der Text M% gesucht, kein Suchmuster. Verwenden Sie LIKE.</div><p>Hinweis: SQLite ignoriert bei LIKE standardmäßig die Groß-/Kleinschreibung der einfachen lateinischen Buchstaben A–Z. Bei Umlauten kann das Verhalten abweichen. Verwenden Sie die Schreibweise aus der Tabelle.</p></section><section class=\"lesson-part\"><h3>2. AND und OR: mehrere Bedingungen kombinieren</h3><p><strong>AND</strong> bedeutet: Beide Bedingungen müssen erfüllt sein. <strong>OR</strong> bedeutet: Mindestens eine muss erfüllt sein; auch wenn beide zutreffen, bleibt der Datensatz enthalten. Die Wahrheitstabelle zeigt alle vier Möglichkeiten.</p><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Bedingung A</th><th scope=\"col\">Bedingung B</th><th scope=\"col\">A AND B</th><th scope=\"col\">A OR B</th></tr></thead><tbody><tr><td>wahr</td><td>wahr</td><td>wahr</td><td>wahr</td></tr><tr><td>wahr</td><td>falsch</td><td>falsch</td><td>wahr</td></tr><tr><td>falsch</td><td>wahr</td><td>falsch</td><td>wahr</td></tr><tr><td>falsch</td><td>falsch</td><td>falsch</td><td>falsch</td></tr></tbody></table></div><article class=\"lesson-example\"><h4>Beispiel 5 · AND</h4><p><strong>Anfrage:</strong> Zeigen Sie bezahlte Buchungen mit mindestens acht Tickets.</p><pre class=\"lesson-code\"><code>SELECT BuchungID, AnzahlTickets, Status\nFROM buchungen\nWHERE Status = &#x27;bezahlt&#x27; AND AnzahlTickets &gt;= 8;</code></pre><p>Beide Bedingungen müssen gleichzeitig wahr sein.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">AnzahlTickets</th><th scope=\"col\">Status</th></tr></thead><tbody><tr><td>5</td><td>8</td><td>bezahlt</td></tr><tr><td>6</td><td>12</td><td>bezahlt</td></tr><tr><td>15</td><td>10</td><td>bezahlt</td></tr><tr><td>28</td><td>15</td><td>bezahlt</td></tr><tr><td>30</td><td>18</td><td>bezahlt</td></tr></tbody></table></div><p class=\"lesson-count\">5 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"logic-ex5\" aria-label=\"SQL-Beispiel Beispiel 5 · AND\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT BuchungID, AnzahlTickets, Status\nFROM buchungen\nWHERE Status = &#x27;bezahlt&#x27; AND AnzahlTickets &gt;= 8;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"logic-ex5\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"logic-ex5\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"logic-ex5\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 6 · OR</h4><p><strong>Anfrage:</strong> Welche Veranstaltungen gehören zu Musik oder Kultur?</p><pre class=\"lesson-code\"><code>SELECT Titel, Kategorie\nFROM veranstaltungen\nWHERE Kategorie = &#x27;Musik&#x27; OR Kategorie = &#x27;Kultur&#x27;;</code></pre><p>Eine passende Kategorie genügt. Jede Zeile wird höchstens einmal ausgegeben.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Titel</th><th scope=\"col\">Kategorie</th></tr></thead><tbody><tr><td>Winter Beats</td><td>Musik</td></tr><tr><td>Manga &amp; Cosplay Day</td><td>Kultur</td></tr><tr><td>Indie Sound Showcase</td><td>Musik</td></tr></tbody></table></div><p class=\"lesson-count\">3 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"logic-ex6\" aria-label=\"SQL-Beispiel Beispiel 6 · OR\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Titel, Kategorie\nFROM veranstaltungen\nWHERE Kategorie = &#x27;Musik&#x27; OR Kategorie = &#x27;Kultur&#x27;;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"logic-ex6\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"logic-ex6\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"logic-ex6\" aria-live=\"polite\"></div></details></article><div class=\"lesson-caution\"><strong>Typischer Fehler:</strong> Schreiben Sie nicht <code>Kategorie = 'Musik' OR 'Kultur'</code>. Jede Teilbedingung muss vollständig formuliert sein: <code>Kategorie = 'Musik' OR Kategorie = 'Kultur'</code>.</div></section><section class=\"lesson-part\"><h3>3. Klammern: AND und OR gezielt kombinieren</h3><p>SQL wertet NOT vor AND und AND vor OR aus, sofern Klammern nichts anderes festlegen. Klammern machen die gewünschte Gruppierung eindeutig. Ein Beispiel: Die Marketingabteilung sucht Veranstaltungen aus Food oder Nachhaltigkeit, die weniger als 10 € kosten.</p><article class=\"lesson-example\"><h4>Beispiel 7 · Korrekte Gruppierung</h4><p><strong>Anfrage:</strong> Food oder Nachhaltigkeit, jeweils günstiger als 10 €.</p><pre class=\"lesson-code\"><code>SELECT Titel, Kategorie, Preis\nFROM veranstaltungen\nWHERE (Kategorie = &#x27;Food&#x27; OR Kategorie = &#x27;Nachhaltigkeit&#x27;)\n  AND Preis &lt; 10\nORDER BY Preis ASC;</code></pre><p>Die Kategorie darf Food oder Nachhaltigkeit sein. Die Preisgrenze gilt für beide Kategorien.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Titel</th><th scope=\"col\">Kategorie</th><th scope=\"col\">Preis</th></tr></thead><tbody><tr><td>Climate Hackday</td><td>Nachhaltigkeit</td><td>0.0</td></tr><tr><td>Food Startup Market</td><td>Food</td><td>7.5</td></tr><tr><td>Green Future Meetup</td><td>Nachhaltigkeit</td><td>8.0</td></tr></tbody></table></div><p class=\"lesson-count\">3 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"logic-ex7\" aria-label=\"SQL-Beispiel Beispiel 7 · Korrekte Gruppierung\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Titel, Kategorie, Preis\nFROM veranstaltungen\nWHERE (Kategorie = &#x27;Food&#x27; OR Kategorie = &#x27;Nachhaltigkeit&#x27;)\n  AND Preis &lt; 10\nORDER BY Preis ASC;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"logic-ex7\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"logic-ex7\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"logic-ex7\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 8 · Vergleich: fehlende Klammern</h4><p><strong>Anfrage:</strong> Was passiert, wenn dieselbe Abfrage ohne Klammern ausgeführt wird?</p><pre class=\"lesson-code\"><code>SELECT Titel, Kategorie, Preis\nFROM veranstaltungen\nWHERE Kategorie = &#x27;Food&#x27; OR Kategorie = &#x27;Nachhaltigkeit&#x27;\n  AND Preis &lt; 10\nORDER BY Preis ASC;</code></pre><p>SQL liest dies als <code>Food OR (Nachhaltigkeit AND Preis &lt; 10)</code>. Dadurch wird auch Street Food Lab für 12 € angezeigt. Die Abfrage ist syntaktisch gültig, beantwortet aber eine andere Frage.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Titel</th><th scope=\"col\">Kategorie</th><th scope=\"col\">Preis</th></tr></thead><tbody><tr><td>Climate Hackday</td><td>Nachhaltigkeit</td><td>0.0</td></tr><tr><td>Food Startup Market</td><td>Food</td><td>7.5</td></tr><tr><td>Green Future Meetup</td><td>Nachhaltigkeit</td><td>8.0</td></tr><tr><td>Street Food Lab</td><td>Food</td><td>12.0</td></tr></tbody></table></div><p class=\"lesson-count\">4 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"logic-ex8\" aria-label=\"SQL-Beispiel Beispiel 8 · Vergleich: fehlende Klammern\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT Titel, Kategorie, Preis\nFROM veranstaltungen\nWHERE Kategorie = &#x27;Food&#x27; OR Kategorie = &#x27;Nachhaltigkeit&#x27;\n  AND Preis &lt; 10\nORDER BY Preis ASC;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"logic-ex8\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"logic-ex8\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"logic-ex8\" aria-live=\"polite\"></div></details></article><div class=\"lesson-note\"><strong>Merken:</strong> Lesen Sie eine gemischte AND-/OR-Abfrage zunächst in Alltagssprache. Zeichnen Sie Klammern um die Teile, für die anschließend gemeinsam eine weitere Bedingung gelten soll.</div></section><section class=\"lesson-part\"><h3>4. Bisherige Befehle kombinieren</h3><article class=\"lesson-example\"><h4>Beispiel 9 · LIKE, NOT, AND und ORDER BY</h4><p><strong>Anfrage:</strong> Welche Veranstaltungen enthalten „Day“ im Titel, gehören nicht zu Gaming und kosten höchstens 25 €? Sortieren Sie alphabetisch.</p><pre class=\"lesson-code\"><code>SELECT EventID, Titel, Kategorie, Preis\nFROM veranstaltungen\nWHERE Titel LIKE &#x27;%Day%&#x27;\n  AND NOT Kategorie = &#x27;Gaming&#x27;\n  AND Preis &lt;= 25\nORDER BY Titel;</code></pre><p>SELECT legt die Spalten fest, FROM die Tabelle, WHERE die drei Bedingungen und ORDER BY die Reihenfolge. Die Abfrage nutzt alle bisher eingeführten Bausteine.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">EventID</th><th scope=\"col\">Titel</th><th scope=\"col\">Kategorie</th><th scope=\"col\">Preis</th></tr></thead><tbody><tr><td>19</td><td>Climate Hackday</td><td>Nachhaltigkeit</td><td>0.0</td></tr><tr><td>11</td><td>Manga &amp; Cosplay Day</td><td>Kultur</td><td>21.0</td></tr></tbody></table></div><p class=\"lesson-count\">2 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"logic-ex9\" aria-label=\"SQL-Beispiel Beispiel 9 · LIKE, NOT, AND und ORDER BY\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT EventID, Titel, Kategorie, Preis\nFROM veranstaltungen\nWHERE Titel LIKE &#x27;%Day%&#x27;\n  AND NOT Kategorie = &#x27;Gaming&#x27;\n  AND Preis &lt;= 25\nORDER BY Titel;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"logic-ex9\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"logic-ex9\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"logic-ex9\" aria-live=\"polite\"></div></details></article><p>Sie können auch <code>NOT LIKE</code> verwenden, um ein Muster auszuschließen, zum Beispiel <code>Name NOT LIKE '%GmbH'</code>.</p></section><div class=\"lesson-ready\"><strong>Jetzt sind Sie dran.</strong> Bearbeiten Sie die anschließenden Aufgaben. Nutzen Sie die Beispiele zum Nachschlagen und die tatsächliche Ergebnisanzahl zur Kontrolle.</div></div>",
       "videos": [
         [
           "W3Schools · LIKE / AND / OR Video",
@@ -108,7 +116,7 @@ window.SQL_COURSE = {
       "icon": "🛠️",
       "title": "7 · UPDATE und DELETE",
       "subtitle": "Daten gezielt verändern und sicher löschen",
-      "intro": "<p><strong>UPDATE</strong> verändert bestehende Datensätze. Mit <strong>SET</strong> legen Sie neue Werte fest. <strong>DELETE</strong> entfernt Datensätze.</p><div class=\"syntax\"><code>UPDATE veranstaltungen<br>SET Preis = Preis + 2<br>WHERE EventID = 12;</code></div><div class=\"warning\"><strong>Sicherheitsregel:</strong> Prüfen Sie vor UPDATE oder DELETE mit einer SELECT-Abfrage, welche Datensätze Ihre WHERE-Bedingung tatsächlich trifft.</div>",
+      "intro": "<div class=\"lesson-intro\"><span class=\"lesson-eyebrow\">LERNEN · VERSTEHEN · AUSPROBIEREN</span><h2>Das sollten Sie vor den Aufgaben wissen</h2><p><strong>In diesem Kapitel lernen Sie:</strong> UPDATE, SET und DELETE korrekt einsetzen, einzelne und mehrere Datensätze verändern und Änderungen sicher kontrollieren.</p><section class=\"lesson-part\"><h3>1. Lesen oder verändern? Der entscheidende Unterschied</h3><p>SELECT zeigt Daten an, ohne sie zu verändern. <strong>UPDATE</strong> verändert bereits vorhandene Datensätze. <strong>DELETE</strong> entfernt ganze Datensätze. Beide Befehle wirken auf die gespeicherten Daten, nicht nur auf eine Ausgabetabelle.</p><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Befehl</th><th scope=\"col\">Wirkung</th></tr></thead><tbody><tr><td>SELECT</td><td>Daten lesen</td></tr><tr><td>UPDATE</td><td>Spaltenwerte in vorhandenen Zeilen ändern</td></tr><tr><td>DELETE</td><td>Ganze Zeilen entfernen</td></tr></tbody></table></div><div class=\"lesson-note\"><strong>Merken:</strong> Die Beispiele und Aufgaben starten bei jedem Versuch mit einer neuen Kopie der Ausgangsdatenbank. Im freien SQL-Labor bleiben Änderungen dagegen bestehen, bis Sie die Datenbank zurücksetzen.</div></section><section class=\"lesson-part\"><h3>2. UPDATE und SET</h3><p>Bei UPDATE nennen Sie zuerst die zu ändernde Tabelle. <strong>SET</strong> legt fest, welche Spalte welchen neuen Wert erhält. WHERE bestimmt, welche Datensätze betroffen sind.</p><pre class=\"lesson-code\"><code>UPDATE Tabellenname\nSET Spalte = neuer_Wert\nWHERE Bedingung;</code></pre><article class=\"lesson-example\"><h4>Beispiel 1 · Einen Textwert ändern</h4><p><strong>Anfrage:</strong> Der Kunde mit KundenID 2 ist nach Leipzig umgezogen.</p><pre class=\"lesson-code\"><code>UPDATE kunden\nSET Stadt = &#x27;Leipzig&#x27;\nWHERE KundenID = 2;</code></pre><p>Die ID begrenzt die Änderung eindeutig auf diesen Kunden. Die Spalte Stadt erhält den neuen Text.</p><div class=\"lesson-output\"><h5>Vorher und nachher</h5><div class=\"lesson-before-after\"><div><h5>Vor der Änderung</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">KundenID</th><th scope=\"col\">Name</th><th scope=\"col\">Stadt</th></tr></thead><tbody><tr><td>2</td><td>Noah Becker</td><td>Dresden</td></tr></tbody></table></div></div><div><h5>Nach der Änderung</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">KundenID</th><th scope=\"col\">Name</th><th scope=\"col\">Stadt</th></tr></thead><tbody><tr><td>2</td><td>Noah Becker</td><td>Leipzig</td></tr></tbody></table></div></div></div><p class=\"lesson-count\">1 Datensatz/Datensätze betroffen.</p><p>Kontrollabfrage (zur Anzeige, nicht Teil des Änderungsbefehls):</p><pre class=\"lesson-code\"><code>SELECT KundenID, Name, Stadt FROM kunden WHERE KundenID = 2;</code></pre></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"change-ex1\" aria-label=\"SQL-Beispiel Beispiel 1 · Einen Textwert ändern\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">UPDATE kunden\nSET Stadt = &#x27;Leipzig&#x27;\nWHERE KundenID = 2;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"change-ex1\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"change-ex1\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"change-ex1\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 2 · Mehrere Spalten ändern</h4><p><strong>Anfrage:</strong> Bei Buchung 3 wurde bezahlt und die Ticketanzahl auf drei erhöht.</p><pre class=\"lesson-code\"><code>UPDATE buchungen\nSET Status = &#x27;bezahlt&#x27;, AnzahlTickets = 3\nWHERE BuchungID = 3;</code></pre><p>Nach SET können mehrere Zuweisungen durch Kommas getrennt werden. Es wird trotzdem nur ein Datensatz geändert.</p><div class=\"lesson-output\"><h5>Vorher und nachher</h5><div class=\"lesson-before-after\"><div><h5>Vor der Änderung</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">Status</th><th scope=\"col\">AnzahlTickets</th></tr></thead><tbody><tr><td>3</td><td>reserviert</td><td>2</td></tr></tbody></table></div></div><div><h5>Nach der Änderung</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">Status</th><th scope=\"col\">AnzahlTickets</th></tr></thead><tbody><tr><td>3</td><td>bezahlt</td><td>3</td></tr></tbody></table></div></div></div><p class=\"lesson-count\">1 Datensatz/Datensätze betroffen.</p><p>Kontrollabfrage (zur Anzeige, nicht Teil des Änderungsbefehls):</p><pre class=\"lesson-code\"><code>SELECT BuchungID, Status, AnzahlTickets FROM buchungen WHERE BuchungID = 3;</code></pre></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"change-ex2\" aria-label=\"SQL-Beispiel Beispiel 2 · Mehrere Spalten ändern\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">UPDATE buchungen\nSET Status = &#x27;bezahlt&#x27;, AnzahlTickets = 3\nWHERE BuchungID = 3;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"change-ex2\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"change-ex2\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"change-ex2\" aria-live=\"polite\"></div></details></article></section><section class=\"lesson-part\"><h3>3. Mit vorhandenen Zahlen rechnen</h3><p>Rechts vom Gleichheitszeichen können Sie auch mit dem bisherigen Spaltenwert rechnen. Zum Erhöhen um einen festen Betrag verwenden Sie zum Beispiel <code>Preis = Preis + 3</code>. Bei einer Erhöhung um 20 % multiplizieren Sie mit 1.20, bei einer Senkung um 20 % mit 0.80. SQL nutzt dafür das Sternchen <code>*</code> als Multiplikationsoperator.</p><article class=\"lesson-example\"><h4>Beispiel 3 · Prozentualer Preisnachlass</h4><p><strong>Anfrage:</strong> Senken Sie die Preise der Kategorie Musik um 20 %.</p><pre class=\"lesson-code\"><code>UPDATE veranstaltungen\nSET Preis = Preis * 0.80\nWHERE Kategorie = &#x27;Musik&#x27;;</code></pre><p>Jeder passende Preis wird mit 0,80 multipliziert. 29,90 € × 0,80 = 23,92 €. 16,00 € × 0,80 = 12,80 €. Die Zahlen im Statement verwenden den Dezimalpunkt.</p><div class=\"lesson-output\"><h5>Vorher und nachher</h5><div class=\"lesson-before-after\"><div><h5>Vor der Änderung</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">EventID</th><th scope=\"col\">Titel</th><th scope=\"col\">Preis</th></tr></thead><tbody><tr><td>3</td><td>Winter Beats</td><td>29.9</td></tr><tr><td>14</td><td>Indie Sound Showcase</td><td>16.0</td></tr></tbody></table></div></div><div><h5>Nach der Änderung</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">EventID</th><th scope=\"col\">Titel</th><th scope=\"col\">Preis</th></tr></thead><tbody><tr><td>3</td><td>Winter Beats</td><td>23.92</td></tr><tr><td>14</td><td>Indie Sound Showcase</td><td>12.8</td></tr></tbody></table></div></div></div><p class=\"lesson-count\">2 Datensatz/Datensätze betroffen.</p><p>Kontrollabfrage (zur Anzeige, nicht Teil des Änderungsbefehls):</p><pre class=\"lesson-code\"><code>SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Kategorie = &#x27;Musik&#x27;;</code></pre></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"change-ex3\" aria-label=\"SQL-Beispiel Beispiel 3 · Prozentualer Preisnachlass\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">UPDATE veranstaltungen\nSET Preis = Preis * 0.80\nWHERE Kategorie = &#x27;Musik&#x27;;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"change-ex3\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"change-ex3\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"change-ex3\" aria-live=\"polite\"></div></details></article><p>Eine Datenbank kann bei REAL-Werten mehr Nachkommastellen speichern als in einer üblichen Euro-Anzeige sichtbar sind. Im Beispiel wird keine zusätzliche Rundungsfunktion verlangt.</p></section><section class=\"lesson-part\"><h3>4. DELETE FROM: Datensätze löschen</h3><p>Mit <strong>DELETE FROM</strong> löschen Sie die durch WHERE ausgewählten Zeilen. Anders als SELECT benötigt DELETE kein Sternchen und keine Ausgabespalten. Die Tabelle mit ihrer Struktur bleibt bestehen.</p><pre class=\"lesson-code\"><code>DELETE FROM Tabellenname\nWHERE Bedingung;</code></pre><article class=\"lesson-example\"><h4>Beispiel 4 · Stornierte Buchung löschen</h4><p><strong>Anfrage:</strong> Löschen Sie die stornierte Buchung mit BuchungID 13.</p><pre class=\"lesson-code\"><code>DELETE FROM buchungen\nWHERE BuchungID = 13;</code></pre><p>Der ganze Buchungsdatensatz wird gelöscht, nicht nur der Status. Die Kontrollabfrage ergibt anschließend keine Zeilen.</p><div class=\"lesson-output\"><h5>Vorher und nachher</h5><div class=\"lesson-before-after\"><div><h5>Vor der Änderung</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">KundenID</th><th scope=\"col\">Status</th></tr></thead><tbody><tr><td>13</td><td>9</td><td>storniert</td></tr></tbody></table></div></div><div><h5>Nach der Änderung</h5><p>Keine passenden Datensätze mehr vorhanden.</p></div></div><p class=\"lesson-count\">1 Datensatz/Datensätze betroffen.</p><p>Kontrollabfrage (zur Anzeige, nicht Teil des Änderungsbefehls):</p><pre class=\"lesson-code\"><code>SELECT BuchungID, KundenID, Status FROM buchungen WHERE BuchungID = 13;</code></pre></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"change-ex4\" aria-label=\"SQL-Beispiel Beispiel 4 · Stornierte Buchung löschen\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">DELETE FROM buchungen\nWHERE BuchungID = 13;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"change-ex4\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"change-ex4\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"change-ex4\" aria-live=\"polite\"></div></details></article><div class=\"lesson-caution\"><strong>Typischer Fehler:</strong> Nicht <code>DELETE * FROM buchungen ...</code> schreiben. Richtig ist <code>DELETE FROM buchungen ...</code>.</div><p>Bei verknüpften Tabellen können Fremdschlüssel das Löschen verhindern: Ein Kunde, auf den noch Buchungen verweisen, darf in EventHub nicht einfach gelöscht werden. SQLite prüft diese Referenzen im Kurs.</p></section><section class=\"lesson-part\"><h3>5. Sicherheitsroutine vor jeder Änderung</h3><ol class=\"lesson-steps\"><li>Formulieren Sie zunächst SELECT mit exakt der geplanten WHERE-Bedingung.</li><li>Kontrollieren Sie die IDs und Anzahl der Treffer.</li><li>Erst dann führen Sie UPDATE oder DELETE mit derselben Bedingung aus.</li><li>Zeigen Sie danach die betroffenen Daten erneut mit SELECT an und prüfen Sie die Änderung.</li></ol><article class=\"lesson-example\"><h4>Beispiel 5 · Treffer vor einer Änderung kontrollieren</h4><p><strong>Anfrage:</strong> Welche Buchungen sind reserviert und enthalten mindestens fünf Tickets?</p><pre class=\"lesson-code\"><code>SELECT BuchungID, AnzahlTickets, Status\nFROM buchungen\nWHERE Status = &#x27;reserviert&#x27; AND AnzahlTickets &gt;= 5;</code></pre><p>Wenn Sie beispielsweise diese Reservierungen bearbeiten wollen, sehen Sie zuerst, welche Zeilen betroffen wären.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">AnzahlTickets</th><th scope=\"col\">Status</th></tr></thead><tbody><tr><td>8</td><td>6</td><td>reserviert</td></tr><tr><td>17</td><td>7</td><td>reserviert</td></tr><tr><td>29</td><td>20</td><td>reserviert</td></tr></tbody></table></div><p class=\"lesson-count\">3 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"change-ex5\" aria-label=\"SQL-Beispiel Beispiel 5 · Treffer vor einer Änderung kontrollieren\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT BuchungID, AnzahlTickets, Status\nFROM buchungen\nWHERE Status = &#x27;reserviert&#x27; AND AnzahlTickets &gt;= 5;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"change-ex5\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"change-ex5\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"change-ex5\" aria-live=\"polite\"></div></details></article><div class=\"lesson-caution\"><strong>Typischer Fehler:</strong> Ohne WHERE würde <code>UPDATE veranstaltungen SET Preis = 0;</code> alle Veranstaltungspreise ändern. <code>DELETE FROM buchungen;</code> würde alle Buchungen entfernen. Führen Sie solche Befehle nicht unbedacht aus.</div><div class=\"lesson-note\"><strong>Merken:</strong> Eine passende Anzahl allein genügt nicht: Es müssen auch genau die richtigen Datensätze und Spalten verändert werden.</div></section><div class=\"lesson-ready\"><strong>Jetzt sind Sie dran.</strong> Bearbeiten Sie die anschließenden Aufgaben. Nutzen Sie die Beispiele zum Nachschlagen und die tatsächliche Ergebnisanzahl zur Kontrolle.</div></div>",
       "videos": [
         [
           "W3Schools · UPDATE / DELETE Video",
@@ -129,7 +137,7 @@ window.SQL_COURSE = {
       "icon": "🔗",
       "title": "8 · Bonus · INNER JOIN",
       "subtitle": "Tabellen Schritt für Schritt über Schlüssel verbinden",
-      "intro": "<p><strong>Was ist ein INNER JOIN?</strong> Stellen Sie sich zwei Tabellen wie zwei Listen vor, die über eine gemeinsame ID zusammengehören. Ein <strong>INNER JOIN</strong> verbindet passende Datensätze aus diesen Tabellen zu einer gemeinsamen Ausgabetabelle. Dabei erscheinen nur Datensätze, für die die Join-Bedingung auf beiden Seiten passt.</p><div class=\"warning\"><strong>Bezug zum bereits Gelernten:</strong> Im ER-Modell sehen Sie Beziehungen zwischen Entitätstypen. Im Relationenmodell werden diese Beziehungen über Primär- und Fremdschlüssel umgesetzt. Ein INNER JOIN nutzt genau diese Schlüssel, um zusammengehörige Informationen wieder nebeneinander anzuzeigen.</div><p><strong>Schritt 1: erst einmal ohne Abkürzungen.</strong> Angenommen, Sie möchten zu jeder Buchung den Namen der Kundin bzw. des Kunden sehen. Die Tabelle <code>buchungen</code> enthält die <code>KundenID</code> als Fremdschlüssel. Die Tabelle <code>kunden</code> enthält dieselbe <code>KundenID</code> als Primärschlüssel.</p><div class=\"syntax\"><code>SELECT buchungen.BuchungID, kunden.Name, buchungen.AnzahlTickets<br>FROM buchungen<br>INNER JOIN kunden<br>&nbsp;&nbsp;ON buchungen.KundenID = kunden.KundenID;</code></div><p>Lesen Sie die letzte Zeile wie einen Satz: <strong>Verbinde eine Buchung mit genau dem Kundendatensatz, dessen KundenID gleich ist.</strong></p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>Teil</th><th>Bedeutung</th></tr></thead><tbody><tr><td><code>FROM buchungen</code></td><td>Mit dieser Tabelle beginnen wir.</td></tr><tr><td><code>INNER JOIN kunden</code></td><td>Diese zweite Tabelle soll verbunden werden.</td></tr><tr><td><code>ON buchungen.KundenID = kunden.KundenID</code></td><td>Hier legen wir fest, welche Datensätze zusammengehören.</td></tr><tr><td><code>buchungen.BuchungID</code></td><td>Der Punkt bedeutet: Spalte <code>BuchungID</code> aus der Tabelle <code>buchungen</code>.</td></tr><tr><td><code>kunden.Name</code></td><td>Spalte <code>Name</code> aus der Tabelle <code>kunden</code>.</td></tr></tbody></table></div><p><strong>Schritt 2: Warum stehen später nur noch <code>b.</code> und <code>k.</code> davor?</strong> Das sind selbst gewählte <strong>Tabellenaliasnamen</strong> – also kurze Ersatznamen. Nach dem Tabellennamen wird der Alias festgelegt. Zur besseren Lesbarkeit verwenden wir hier ausdrücklich <code>AS</code>:</p><div class=\"syntax\"><code>FROM buchungen AS b<br>INNER JOIN kunden AS k</code></div><p>Damit gilt ab dieser Stelle:</p><div class=\"table-scroll\"><table class=\"data-table\"><thead><tr><th>Alias</th><th>steht für</th><th>Beispiel</th></tr></thead><tbody><tr><td><code>b</code></td><td><code>buchungen</code></td><td><code>b.BuchungID</code> = Spalte BuchungID aus buchungen</td></tr><tr><td><code>k</code></td><td><code>kunden</code></td><td><code>k.Name</code> = Spalte Name aus kunden</td></tr></tbody></table></div><p>Die Buchstaben sind <strong>nicht vorgegeben</strong>. Man könnte auch <code>bu</code> und <code>ku</code> verwenden. Üblich sind kurze, gut erkennbare Kürzel – häufig der Anfangsbuchstabe des Tabellennamens. Wichtig ist nur, dass Sie denselben Alias danach konsequent weiterverwenden.</p><p>Die gleiche Abfrage mit Aliasnamen lautet deshalb:</p><div class=\"syntax\"><code>SELECT b.BuchungID, k.Name, b.AnzahlTickets<br>FROM buchungen AS b<br>INNER JOIN kunden AS k<br>&nbsp;&nbsp;ON b.KundenID = k.KundenID;</code></div><p><strong>So können Sie die Abfrage lesen:</strong> Starte bei <code>buchungen</code> und nenne diese Tabelle kurz <code>b</code>. Verbinde sie mit <code>kunden</code>, kurz <code>k</code>. Verbinde immer dann, wenn <code>b.KundenID</code> und <code>k.KundenID</code> gleich sind. Gib anschließend BuchungID, Kundenname und AnzahlTickets aus.</p><div class=\"warning\"><strong>Merksatz:</strong> <code>Alias.Spalte</code> bedeutet immer: „Nimm diese Spalte aus dieser Tabelle.“ Der Punkt ist also kein Rechenzeichen. Er trennt Tabellenalias und Spaltenname.</div><p><strong>Schritt 3: mehrere Tabellen verbinden.</strong> Wenn zusätzlich der Veranstaltungstitel benötigt wird, kommt ein zweiter INNER JOIN hinzu. Die Tabelle <code>buchungen</code> kennt über <code>EventID</code> auch die zugehörige Veranstaltung:</p><div class=\"syntax\"><code>SELECT k.Name, v.Titel, b.AnzahlTickets<br>FROM buchungen AS b<br>INNER JOIN kunden AS k<br>&nbsp;&nbsp;ON b.KundenID = k.KundenID<br>INNER JOIN veranstaltungen AS v<br>&nbsp;&nbsp;ON b.EventID = v.EventID;</code></div><p>Gehen Sie bei JOINs immer in dieser Reihenfolge vor: <strong>1. benötigte Tabellen bestimmen → 2. gemeinsame Schlüssel finden → 3. ON-Bedingung formulieren → 4. gewünschte Spalten auswählen → 5. bei Bedarf WHERE und ORDER BY ergänzen.</strong></p>",
+      "intro": "<div class=\"lesson-intro\"><span class=\"lesson-eyebrow\">LERNEN · VERSTEHEN · AUSPROBIEREN</span><h2>Das sollten Sie vor den Aufgaben wissen</h2><p><strong>In diesem Kapitel lernen Sie:</strong> Primär-/Fremdschlüssel als Join-Bedingung verwenden, Aliasnamen verstehen und mehrere Tabellen verbinden.</p><section class=\"lesson-part\"><h3>1. Warum müssen Tabellen verbunden werden?</h3><p>Die Datenbank speichert Kundeninformationen und Buchungsinformationen getrennt, um Redundanz zu vermeiden. In <code>buchungen</code> steht die KundenID, aber kein Kundenname. Den Namen finden Sie in <code>kunden</code>. Ein <strong>INNER JOIN</strong> verbindet passende Datensätze aus mehreren Tabellen in einer gemeinsamen Ergebnistabelle.</p><p><strong>Auszug aus buchungen:</strong></p><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">KundenID</th><th scope=\"col\">AnzahlTickets</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>2</td></tr><tr><td>2</td><td>3</td><td>1</td></tr><tr><td>3</td><td>6</td><td>2</td></tr></tbody></table></div><p class=\"lesson-count\">3 Ergebniszeile(n).</p><p><strong>Auszug aus kunden:</strong></p><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">KundenID</th><th scope=\"col\">Name</th></tr></thead><tbody><tr><td>1</td><td>Maya Richter</td></tr><tr><td>3</td><td>Lina Hoffmann</td></tr><tr><td>6</td><td>Jonas Lehmann</td></tr></tbody></table></div><p class=\"lesson-count\">3 Ergebniszeile(n).</p><p>Buchung 1 verweist auf KundenID 1. Diese ID passt zu Maya Richter. Die anderen Buchungen werden genauso zugeordnet. Im ER-Modell ist diese Verbindung als Beziehung sichtbar; im Relationenmodell als Fremdschlüssel.</p></section><section class=\"lesson-part\"><h3>2. Erste Abfrage ohne Abkürzungen</h3><pre class=\"lesson-code\"><code>SELECT Tabelle1.Spalte, Tabelle2.Spalte\nFROM Tabelle1\nINNER JOIN Tabelle2\n  ON Tabelle1.Schluessel = Tabelle2.Schluessel;</code></pre><p><strong>INNER JOIN</strong> nennt die zweite Tabelle. <strong>ON</strong> gibt die Verknüpfungsbedingung an. Der Punkt in <code>buchungen.KundenID</code> bedeutet: die Spalte KundenID aus der Tabelle buchungen. Er unterscheidet gleichnamige Spalten verschiedener Tabellen.</p><article class=\"lesson-example\"><h4>Beispiel 1 · Buchung und Kundenname ohne Alias</h4><p><strong>Anfrage:</strong> Zeigen Sie für die ersten drei Buchungs-IDs den Kundennamen und die Ticketanzahl.</p><pre class=\"lesson-code\"><code>SELECT buchungen.BuchungID, kunden.Name, buchungen.AnzahlTickets\nFROM buchungen\nINNER JOIN kunden\n  ON buchungen.KundenID = kunden.KundenID\nWHERE buchungen.BuchungID &lt;= 3\nORDER BY buchungen.BuchungID;</code></pre><p>Die ON-Bedingung sucht zu jeder Buchung einen Kunden mit derselben KundenID. WHERE begrenzt die Ausgabe auf die IDs 1 bis 3. SELECT bestimmt, welche Spalten aus beiden Tabellen erscheinen.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">Name</th><th scope=\"col\">AnzahlTickets</th></tr></thead><tbody><tr><td>1</td><td>Maya Richter</td><td>2</td></tr><tr><td>2</td><td>Lina Hoffmann</td><td>1</td></tr><tr><td>3</td><td>Jonas Lehmann</td><td>2</td></tr></tbody></table></div><p class=\"lesson-count\">3 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"join-ex1\" aria-label=\"SQL-Beispiel Beispiel 1 · Buchung und Kundenname ohne Alias\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT buchungen.BuchungID, kunden.Name, buchungen.AnzahlTickets\nFROM buchungen\nINNER JOIN kunden\n  ON buchungen.KundenID = kunden.KundenID\nWHERE buchungen.BuchungID &lt;= 3\nORDER BY buchungen.BuchungID;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"join-ex1\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"join-ex1\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"join-ex1\" aria-live=\"polite\"></div></details></article><div class=\"lesson-note\"><strong>Merken:</strong> Verknüpfen Sie fachlich zusammengehörige Schlüssel, nicht einfach zwei beliebige gleich aussehende Zahlen. BuchungID und KundenID sind unterschiedliche Eigenschaften.</div></section><section class=\"lesson-part\"><h3>3. Was bedeuten b. und k.? Aliasnamen</h3><p>Lange Tabellennamen müssen bei JOINs oft wiederholt werden. Ein <strong>Tabellenalias</strong> ist ein selbst gewählter Kurzname, der nur innerhalb des SQL-Statements gilt. Mit <code>AS</code> vergeben Sie den Namen. Die Abkürzungen sind nicht vorgeschrieben.</p><pre class=\"lesson-code\"><code>FROM buchungen AS b\nINNER JOIN kunden AS k</code></pre><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Kurzname</th><th scope=\"col\">Vollständiger Name</th><th scope=\"col\">Beispiel</th></tr></thead><tbody><tr><td>b</td><td>buchungen</td><td>b.BuchungID = buchungen.BuchungID</td></tr><tr><td>k</td><td>kunden</td><td>k.Name = kunden.Name</td></tr><tr><td>v</td><td>veranstaltungen</td><td>v.Titel = veranstaltungen.Titel</td></tr></tbody></table></div><p>Der Punkt trennt den Alias vom Spaltennamen. <code>b.KundenID</code> bedeutet „KundenID aus buchungen“. Sie könnten b auch <code>bu</code> nennen, müssten dann aber überall bu verwenden. SQL kennt die Aliasnamen im gesamten Statement, auch in SELECT, obwohl SELECT davor geschrieben wird.</p><article class=\"lesson-example\"><h4>Beispiel 2 · Dieselbe Abfrage mit Alias</h4><p><strong>Anfrage:</strong> Erzeugen Sie exakt dieselbe Ausgabe wie im vorherigen Beispiel, nur mit Kurzformen.</p><pre class=\"lesson-code\"><code>SELECT b.BuchungID, k.Name, b.AnzahlTickets\nFROM buchungen AS b\nINNER JOIN kunden AS k\n  ON b.KundenID = k.KundenID\nWHERE b.BuchungID &lt;= 3\nORDER BY b.BuchungID;</code></pre><p>Beide Abfragen erzeugen dasselbe Ergebnis. Die Aliasnamen ändern die Tabellen in der Datenbank nicht.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">Name</th><th scope=\"col\">AnzahlTickets</th></tr></thead><tbody><tr><td>1</td><td>Maya Richter</td><td>2</td></tr><tr><td>2</td><td>Lina Hoffmann</td><td>1</td></tr><tr><td>3</td><td>Jonas Lehmann</td><td>2</td></tr></tbody></table></div><p class=\"lesson-count\">3 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"join-ex2\" aria-label=\"SQL-Beispiel Beispiel 2 · Dieselbe Abfrage mit Alias\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT b.BuchungID, k.Name, b.AnzahlTickets\nFROM buchungen AS b\nINNER JOIN kunden AS k\n  ON b.KundenID = k.KundenID\nWHERE b.BuchungID &lt;= 3\nORDER BY b.BuchungID;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"join-ex2\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"join-ex2\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"join-ex2\" aria-live=\"polite\"></div></details></article><div class=\"lesson-caution\"><strong>Typischer Fehler:</strong> Wenn Sie <code>FROM buchungen AS b</code> schreiben, verwenden Sie im restlichen Statement <code>b.KundenID</code> statt eines nicht definierten Kürzels.</div></section><section class=\"lesson-part\"><h3>4. INNER JOIN liefert nur passende Kombinationen</h3><p>Ein Datensatz ohne passenden Partner erscheint nicht. Ein Datensatz kann dagegen mehrfach im Ergebnis vorkommen, wenn mehrere passende Partner existieren. Beispielsweise kann ein Kunde mehrere Buchungen haben.</p><article class=\"lesson-example\"><h4>Beispiel 3 · Kunde mit mehreren Buchungen</h4><p><strong>Anfrage:</strong> Zeigen Sie die Buchungen des Kunden mit KundenID 1.</p><pre class=\"lesson-code\"><code>SELECT k.Name, b.BuchungID, b.EventID\nFROM kunden AS k\nINNER JOIN buchungen AS b\n  ON k.KundenID = b.KundenID\nWHERE k.KundenID = 1\nORDER BY b.BuchungID;</code></pre><p>Maya Richter erscheint mehrfach, weil sie mehrere Buchungen besitzt. Das ist bei einer 1:n-Beziehung richtig.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Name</th><th scope=\"col\">BuchungID</th><th scope=\"col\">EventID</th></tr></thead><tbody><tr><td>Maya Richter</td><td>1</td><td>2</td></tr><tr><td>Maya Richter</td><td>24</td><td>10</td></tr></tbody></table></div><p class=\"lesson-count\">2 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"join-ex3\" aria-label=\"SQL-Beispiel Beispiel 3 · Kunde mit mehreren Buchungen\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT k.Name, b.BuchungID, b.EventID\nFROM kunden AS k\nINNER JOIN buchungen AS b\n  ON k.KundenID = b.KundenID\nWHERE k.KundenID = 1\nORDER BY b.BuchungID;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"join-ex3\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"join-ex3\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"join-ex3\" aria-live=\"polite\"></div></details></article><article class=\"lesson-example\"><h4>Beispiel 4 · Kein Partner</h4><p><strong>Anfrage:</strong> Zeigen Sie Buchungen für Veranstaltung 20 zusammen mit dem Veranstaltungstitel.</p><pre class=\"lesson-code\"><code>SELECT v.Titel, b.BuchungID\nFROM veranstaltungen AS v\nINNER JOIN buchungen AS b\n  ON v.EventID = b.EventID\nWHERE v.EventID = 20;</code></pre><p>Die Veranstaltung existiert, aber im ursprünglichen Datenbestand gibt es dafür keine Buchung. Deshalb liefert INNER JOIN keine Zeilen.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">Titel</th><th scope=\"col\">BuchungID</th></tr></thead><tbody></tbody></table></div><p class=\"lesson-count\">0 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"join-ex4\" aria-label=\"SQL-Beispiel Beispiel 4 · Kein Partner\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT v.Titel, b.BuchungID\nFROM veranstaltungen AS v\nINNER JOIN buchungen AS b\n  ON v.EventID = b.EventID\nWHERE v.EventID = 20;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"join-ex4\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"join-ex4\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"join-ex4\" aria-live=\"polite\"></div></details></article></section><section class=\"lesson-part\"><h3>5. Drei Tabellen und weitere Filter</h3><p>Wenn Sie neben dem Kundennamen auch den Veranstaltungstitel benötigen, verbinden Sie von <code>buchungen</code> aus zusätzlich <code>veranstaltungen</code>. Für jede weitere Tabelle brauchen Sie eine eigene ON-Bedingung.</p><article class=\"lesson-example\"><h4>Beispiel 5 · Zwei JOINs und eine Filterbedingung</h4><p><strong>Anfrage:</strong> Zeigen Sie zu Buchungen mit mindestens zwölf Tickets den Kundennamen und den Veranstaltungstitel, größte Buchung zuerst.</p><pre class=\"lesson-code\"><code>SELECT b.BuchungID, k.Name, v.Titel, b.AnzahlTickets\nFROM buchungen AS b\nINNER JOIN kunden AS k\n  ON b.KundenID = k.KundenID\nINNER JOIN veranstaltungen AS v\n  ON b.EventID = v.EventID\nWHERE b.AnzahlTickets &gt;= 12\nORDER BY b.AnzahlTickets DESC;</code></pre><p>Der erste JOIN verbindet Buchung und Kunde, der zweite Buchung und Veranstaltung. WHERE und ORDER BY arbeiten anschließend auf der verbundenen Ergebnismenge.</p><div class=\"lesson-output\"><h5>Tatsächliche Ausgabe</h5><div class=\"lesson-table-scroll\"><table class=\"data-table\"><thead><tr><th scope=\"col\">BuchungID</th><th scope=\"col\">Name</th><th scope=\"col\">Titel</th><th scope=\"col\">AnzahlTickets</th></tr></thead><tbody><tr><td>29</td><td>FutureLab GmbH</td><td>Climate Hackday</td><td>20</td></tr><tr><td>30</td><td>UrbanSports GmbH</td><td>Climate Hackday</td><td>18</td></tr><tr><td>28</td><td>Nova Media GmbH</td><td>Job Dating Wirtschaft</td><td>15</td></tr><tr><td>6</td><td>CampusFit e.V.</td><td>Azubi Connect</td><td>12</td></tr></tbody></table></div><p class=\"lesson-count\">4 Ergebniszeile(n).</p></div><details class=\"lesson-try\"><summary>Beispiel selbst ausprobieren</summary><p>Sie können den Befehl verändern und erneut ausführen. Jeder Versuch beginnt mit den ursprünglichen EventHub-Daten; das freie SQL-Labor und Ihre Aufgaben bleiben unverändert.</p><textarea class=\"lesson-sql\" data-lesson-sql=\"join-ex5\" aria-label=\"SQL-Beispiel Beispiel 5 · Zwei JOINs und eine Filterbedingung\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\">SELECT b.BuchungID, k.Name, v.Titel, b.AnzahlTickets\nFROM buchungen AS b\nINNER JOIN kunden AS k\n  ON b.KundenID = k.KundenID\nINNER JOIN veranstaltungen AS v\n  ON b.EventID = v.EventID\nWHERE b.AnzahlTickets &gt;= 12\nORDER BY b.AnzahlTickets DESC;</textarea><div class=\"task-actions\"><button type=\"button\" class=\"btn primary\" data-lesson-run=\"join-ex5\">▶ Beispiel ausführen</button><button type=\"button\" class=\"btn small\" data-lesson-reset=\"join-ex5\">Befehl zurücksetzen</button></div><div class=\"result-box lesson-live-result\" data-lesson-result=\"join-ex5\" aria-live=\"polite\"></div></details></article><ol class=\"lesson-steps\"><li>Bestimmen Sie die benötigten Tabellen.</li><li>Suchen Sie im Relationenmodell die fachlich passenden Primär- und Fremdschlüssel.</li><li>Formulieren Sie für jede Verbindung INNER JOIN und ON.</li><li>Wählen Sie die Ausgabespalten mit ihren Tabellennamen oder Aliasnamen.</li><li>Ergänzen Sie bei Bedarf WHERE und ORDER BY.</li></ol><div class=\"lesson-note\"><strong>Merken:</strong> INNER JOIN ist freiwilliger Bonusstoff und wird in den beiden Abschlusstests nicht vorausgesetzt.</div></section><div class=\"lesson-ready\"><strong>Jetzt sind Sie dran.</strong> Bearbeiten Sie die anschließenden Aufgaben. Nutzen Sie die Beispiele zum Nachschlagen und die tatsächliche Ergebnisanzahl zur Kontrolle.</div></div>",
       "videos": [
         [
           "W3Schools · SQL JOINs",
@@ -3728,6 +3736,26 @@ window.SQL_COURSE = {
     [
       "Tabellenalias",
       "Ein selbst gewählter kurzer Ersatzname für eine Tabelle. Beispiel: FROM buchungen AS b legt b als Alias für buchungen fest. Danach bedeutet b.BuchungID: die Spalte BuchungID aus der Tabelle buchungen. Aliase sind besonders bei JOINs hilfreich, weil Spalten eindeutig einer Tabelle zugeordnet werden können."
+    ],
+    [
+      "Boolescher Wert",
+      "Wahrheitswert TRUE (wahr) oder FALSE (falsch). In der EventHub-Spalte Aktiv speichert SQLite 1 bzw. 0; WHERE Aktiv = TRUE und WHERE Aktiv = 1 sind gleichwertig."
+    ],
+    [
+      "Vergleichsoperator",
+      "Zeichen, das Werte vergleicht, z. B. =, <, >, <=, >= oder <> (ungleich)."
+    ],
+    [
+      "Wildcard _",
+      "Steht in einem LIKE-Muster für genau ein beliebiges Zeichen; % steht dagegen für null bis beliebig viele Zeichen."
+    ],
+    [
+      "ISO-Datum",
+      "Einheitliche Datumsdarstellung JJJJ-MM-TT. In EventHub als TEXT gespeichert und chronologisch vergleichbar."
+    ],
+    [
+      "Klausel",
+      "Baustein eines SQL-Statements, z. B. WHERE oder ORDER BY. Die Reihenfolge ist durch die SQL-Syntax festgelegt."
     ]
   ],
   "shop": [
@@ -3950,5 +3978,1286 @@ window.SQL_COURSE = {
       "startTable": "reparaturen",
       "relationExample": "Beispiel: Ein Auftraggeber kann mehrere Geräte besitzen. Daher enthält geraete den Fremdschlüssel AuftraggeberID. In reparaturen werden GeraetID und TechnikerID als Fremdschlüssel gespeichert. Über FilialID in techniker ist jeder Techniker seiner Filiale zugeordnet."
     }
-  }
+  },
+  "lessonExamples": [
+    {
+      "id": "select-ex1",
+      "chapter": "select",
+      "sql": "SELECT *\nFROM orte;",
+      "columns": [
+        "OrtID",
+        "Bezeichnung",
+        "Stadt",
+        "Kapazitaet"
+      ],
+      "rows": [
+        [
+          1,
+          "Werk 2",
+          "Leipzig",
+          700
+        ],
+        [
+          2,
+          "Westbad",
+          "Leipzig",
+          450
+        ],
+        [
+          3,
+          "Kongresshalle",
+          "Leipzig",
+          1200
+        ],
+        [
+          4,
+          "Täubchenthal",
+          "Leipzig",
+          1000
+        ],
+        [
+          5,
+          "Messehalle 5",
+          "Leipzig",
+          5000
+        ],
+        [
+          6,
+          "Kulturpalast",
+          "Dresden",
+          1800
+        ],
+        [
+          7,
+          "Volkspark Halle",
+          "Halle",
+          2500
+        ]
+      ]
+    },
+    {
+      "id": "select-ex2",
+      "chapter": "select",
+      "sql": "SELECT Bezeichnung, Kapazitaet\nFROM orte;",
+      "columns": [
+        "Bezeichnung",
+        "Kapazitaet"
+      ],
+      "rows": [
+        [
+          "Werk 2",
+          700
+        ],
+        [
+          "Westbad",
+          450
+        ],
+        [
+          "Kongresshalle",
+          1200
+        ],
+        [
+          "Täubchenthal",
+          1000
+        ],
+        [
+          "Messehalle 5",
+          5000
+        ],
+        [
+          "Kulturpalast",
+          1800
+        ],
+        [
+          "Volkspark Halle",
+          2500
+        ]
+      ]
+    },
+    {
+      "id": "select-ex3",
+      "chapter": "select",
+      "sql": "SELECT AnzahlTickets, BuchungID\nFROM buchungen;",
+      "columns": [
+        "AnzahlTickets",
+        "BuchungID"
+      ],
+      "rows": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          1,
+          21
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          2,
+          24
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          2,
+          26
+        ],
+        [
+          1,
+          27
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          6,
+          31
+        ],
+        [
+          1,
+          32
+        ]
+      ]
+    },
+    {
+      "id": "select-ex4",
+      "chapter": "select",
+      "sql": "SELECT Bereich\nFROM mitarbeitende;",
+      "columns": [
+        "Bereich"
+      ],
+      "rows": [
+        [
+          "Technik"
+        ],
+        [
+          "Technik"
+        ],
+        [
+          "Marketing"
+        ],
+        [
+          "Logistik"
+        ],
+        [
+          "Service"
+        ],
+        [
+          "Service"
+        ],
+        [
+          "Marketing"
+        ],
+        [
+          "Logistik"
+        ],
+        [
+          "Technik"
+        ],
+        [
+          "Projektleitung"
+        ],
+        [
+          "Service"
+        ],
+        [
+          "Projektleitung"
+        ]
+      ]
+    },
+    {
+      "id": "where-ex1",
+      "chapter": "where",
+      "sql": "SELECT Bezeichnung, Kapazitaet\nFROM orte\nWHERE Kapazitaet >= 1000;",
+      "columns": [
+        "Bezeichnung",
+        "Kapazitaet"
+      ],
+      "rows": [
+        [
+          "Kongresshalle",
+          1200
+        ],
+        [
+          "Täubchenthal",
+          1000
+        ],
+        [
+          "Messehalle 5",
+          5000
+        ],
+        [
+          "Kulturpalast",
+          1800
+        ],
+        [
+          "Volkspark Halle",
+          2500
+        ]
+      ]
+    },
+    {
+      "id": "where-ex2",
+      "chapter": "where",
+      "sql": "SELECT Titel, Preis\nFROM veranstaltungen\nWHERE Preis > 18.5;",
+      "columns": [
+        "Titel",
+        "Preis"
+      ],
+      "rows": [
+        [
+          "Winter Beats",
+          29.9
+        ],
+        [
+          "E-Sports Cup",
+          24.0
+        ],
+        [
+          "Manga & Cosplay Day",
+          21.0
+        ]
+      ]
+    },
+    {
+      "id": "where-ex3",
+      "chapter": "where",
+      "sql": "SELECT BuchungID, AnzahlTickets, Status\nFROM buchungen\nWHERE Status = 'reserviert';",
+      "columns": [
+        "BuchungID",
+        "AnzahlTickets",
+        "Status"
+      ],
+      "rows": [
+        [
+          3,
+          2,
+          "reserviert"
+        ],
+        [
+          8,
+          6,
+          "reserviert"
+        ],
+        [
+          17,
+          7,
+          "reserviert"
+        ],
+        [
+          21,
+          1,
+          "reserviert"
+        ],
+        [
+          25,
+          3,
+          "reserviert"
+        ],
+        [
+          29,
+          20,
+          "reserviert"
+        ]
+      ]
+    },
+    {
+      "id": "where-ex4",
+      "chapter": "where",
+      "sql": "SELECT Titel, Datum\nFROM veranstaltungen\nWHERE Datum >= '2027-05-01';",
+      "columns": [
+        "Titel",
+        "Datum"
+      ],
+      "rows": [
+        [
+          "Local Brands Pop-up",
+          "2027-05-08"
+        ],
+        [
+          "Climate Hackday",
+          "2027-05-15"
+        ],
+        [
+          "Summer Gaming Open",
+          "2027-06-05"
+        ]
+      ]
+    },
+    {
+      "id": "where-ex5",
+      "chapter": "where",
+      "sql": "SELECT Vorname, Nachname, Aktiv\nFROM mitarbeitende\nWHERE Aktiv = TRUE;",
+      "columns": [
+        "Vorname",
+        "Nachname",
+        "Aktiv"
+      ],
+      "rows": [
+        [
+          "Lea",
+          "Berger",
+          1
+        ],
+        [
+          "Omar",
+          "Klein",
+          1
+        ],
+        [
+          "Nina",
+          "Vogel",
+          1
+        ],
+        [
+          "Paul",
+          "Schmidt",
+          1
+        ],
+        [
+          "Aylin",
+          "Yilmaz",
+          1
+        ],
+        [
+          "Jonas",
+          "Koch",
+          1
+        ],
+        [
+          "Mara",
+          "Neumann",
+          1
+        ],
+        [
+          "Timo",
+          "Braun",
+          1
+        ],
+        [
+          "Sara",
+          "Wolf",
+          1
+        ],
+        [
+          "Felix",
+          "Hartmann",
+          1
+        ],
+        [
+          "Adrian",
+          "Sommer",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "where-ex6",
+      "chapter": "where",
+      "sql": "SELECT Vorname, Bereich, Aktiv\nFROM mitarbeitende\nWHERE Aktiv = FALSE;",
+      "columns": [
+        "Vorname",
+        "Bereich",
+        "Aktiv"
+      ],
+      "rows": [
+        [
+          "Lena",
+          "Service",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "where-ex7",
+      "chapter": "where",
+      "sql": "SELECT Titel, Preis\nFROM veranstaltungen\nWHERE Preis > 100;",
+      "columns": [
+        "Titel",
+        "Preis"
+      ],
+      "rows": []
+    },
+    {
+      "id": "order-ex1",
+      "chapter": "order",
+      "sql": "SELECT Bezeichnung, Kapazitaet\nFROM orte\nORDER BY Kapazitaet ASC;",
+      "columns": [
+        "Bezeichnung",
+        "Kapazitaet"
+      ],
+      "rows": [
+        [
+          "Westbad",
+          450
+        ],
+        [
+          "Werk 2",
+          700
+        ],
+        [
+          "Täubchenthal",
+          1000
+        ],
+        [
+          "Kongresshalle",
+          1200
+        ],
+        [
+          "Kulturpalast",
+          1800
+        ],
+        [
+          "Volkspark Halle",
+          2500
+        ],
+        [
+          "Messehalle 5",
+          5000
+        ]
+      ]
+    },
+    {
+      "id": "order-ex2",
+      "chapter": "order",
+      "sql": "SELECT Titel, Datum\nFROM veranstaltungen\nORDER BY Datum DESC;",
+      "columns": [
+        "Titel",
+        "Datum"
+      ],
+      "rows": [
+        [
+          "Summer Gaming Open",
+          "2027-06-05"
+        ],
+        [
+          "Climate Hackday",
+          "2027-05-15"
+        ],
+        [
+          "Local Brands Pop-up",
+          "2027-05-08"
+        ],
+        [
+          "Skate & Street Art",
+          "2027-04-17"
+        ],
+        [
+          "AI Basics Workshop",
+          "2027-04-09"
+        ],
+        [
+          "Food Startup Market",
+          "2027-03-20"
+        ],
+        [
+          "Indie Sound Showcase",
+          "2027-03-13"
+        ],
+        [
+          "Job Dating Wirtschaft",
+          "2027-03-05"
+        ],
+        [
+          "Manga & Cosplay Day",
+          "2027-02-20"
+        ],
+        [
+          "Leipzig Startup Pitch",
+          "2027-02-06"
+        ],
+        [
+          "E-Sports Cup",
+          "2027-01-30"
+        ],
+        [
+          "Creator Campus",
+          "2027-01-16"
+        ],
+        [
+          "Tech Repair Café",
+          "2027-01-09"
+        ],
+        [
+          "Urban Dance Session",
+          "2026-12-19"
+        ],
+        [
+          "Street Food Lab",
+          "2026-12-12"
+        ],
+        [
+          "Green Future Meetup",
+          "2026-12-10"
+        ],
+        [
+          "Winter Beats",
+          "2026-12-05"
+        ],
+        [
+          "Gaming Night Leipzig",
+          "2026-11-28"
+        ],
+        [
+          "Code & Coffee",
+          "2026-11-22"
+        ],
+        [
+          "Azubi Connect",
+          "2026-11-20"
+        ]
+      ]
+    },
+    {
+      "id": "order-ex3",
+      "chapter": "order",
+      "sql": "SELECT Titel, Kategorie, Preis\nFROM veranstaltungen\nORDER BY Kategorie ASC, Preis DESC;",
+      "columns": [
+        "Titel",
+        "Kategorie",
+        "Preis"
+      ],
+      "rows": [
+        [
+          "Leipzig Startup Pitch",
+          "Business",
+          9.5
+        ],
+        [
+          "Local Brands Pop-up",
+          "Business",
+          3.5
+        ],
+        [
+          "Street Food Lab",
+          "Food",
+          12.0
+        ],
+        [
+          "Food Startup Market",
+          "Food",
+          7.5
+        ],
+        [
+          "E-Sports Cup",
+          "Gaming",
+          24.0
+        ],
+        [
+          "Gaming Night Leipzig",
+          "Gaming",
+          18.5
+        ],
+        [
+          "Summer Gaming Open",
+          "Gaming",
+          12.5
+        ],
+        [
+          "Azubi Connect",
+          "Karriere",
+          0.0
+        ],
+        [
+          "Job Dating Wirtschaft",
+          "Karriere",
+          0.0
+        ],
+        [
+          "Manga & Cosplay Day",
+          "Kultur",
+          21.0
+        ],
+        [
+          "Creator Campus",
+          "Medien",
+          15.0
+        ],
+        [
+          "Winter Beats",
+          "Musik",
+          29.9
+        ],
+        [
+          "Indie Sound Showcase",
+          "Musik",
+          16.0
+        ],
+        [
+          "Green Future Meetup",
+          "Nachhaltigkeit",
+          8.0
+        ],
+        [
+          "Climate Hackday",
+          "Nachhaltigkeit",
+          0.0
+        ],
+        [
+          "Urban Dance Session",
+          "Sport",
+          14.0
+        ],
+        [
+          "Skate & Street Art",
+          "Sport",
+          5.0
+        ],
+        [
+          "AI Basics Workshop",
+          "Tech",
+          11.0
+        ],
+        [
+          "Code & Coffee",
+          "Tech",
+          6.5
+        ],
+        [
+          "Tech Repair Café",
+          "Tech",
+          4.0
+        ]
+      ]
+    },
+    {
+      "id": "order-ex4",
+      "chapter": "order",
+      "sql": "SELECT Bezeichnung, Stadt\nFROM orte\nWHERE NOT Stadt = 'Leipzig';",
+      "columns": [
+        "Bezeichnung",
+        "Stadt"
+      ],
+      "rows": [
+        [
+          "Kulturpalast",
+          "Dresden"
+        ],
+        [
+          "Volkspark Halle",
+          "Halle"
+        ]
+      ]
+    },
+    {
+      "id": "order-ex5",
+      "chapter": "order",
+      "sql": "SELECT Titel, Preis\nFROM veranstaltungen\nWHERE NOT Preis > 8\nORDER BY Preis DESC;",
+      "columns": [
+        "Titel",
+        "Preis"
+      ],
+      "rows": [
+        [
+          "Green Future Meetup",
+          8.0
+        ],
+        [
+          "Food Startup Market",
+          7.5
+        ],
+        [
+          "Code & Coffee",
+          6.5
+        ],
+        [
+          "Skate & Street Art",
+          5.0
+        ],
+        [
+          "Tech Repair Café",
+          4.0
+        ],
+        [
+          "Local Brands Pop-up",
+          3.5
+        ],
+        [
+          "Azubi Connect",
+          0.0
+        ],
+        [
+          "Job Dating Wirtschaft",
+          0.0
+        ],
+        [
+          "Climate Hackday",
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "logic-ex1",
+      "chapter": "logic",
+      "sql": "SELECT KundenID, Name\nFROM kunden\nWHERE Name LIKE 'M%';",
+      "columns": [
+        "KundenID",
+        "Name"
+      ],
+      "rows": [
+        [
+          1,
+          "Maya Richter"
+        ],
+        [
+          9,
+          "Mila Schneider"
+        ],
+        [
+          18,
+          "Mateo Rossi"
+        ],
+        [
+          23,
+          "Mira Stein"
+        ]
+      ]
+    },
+    {
+      "id": "logic-ex2",
+      "chapter": "logic",
+      "sql": "SELECT Bezeichnung\nFROM orte\nWHERE Bezeichnung LIKE '%halle';",
+      "columns": [
+        "Bezeichnung"
+      ],
+      "rows": [
+        [
+          "Kongresshalle"
+        ],
+        [
+          "Volkspark Halle"
+        ]
+      ]
+    },
+    {
+      "id": "logic-ex3",
+      "chapter": "logic",
+      "sql": "SELECT Titel, Preis\nFROM veranstaltungen\nWHERE Titel LIKE '%Startup%';",
+      "columns": [
+        "Titel",
+        "Preis"
+      ],
+      "rows": [
+        [
+          "Leipzig Startup Pitch",
+          9.5
+        ],
+        [
+          "Food Startup Market",
+          7.5
+        ]
+      ]
+    },
+    {
+      "id": "logic-ex4",
+      "chapter": "logic",
+      "sql": "SELECT Vorname, Nachname\nFROM mitarbeitende\nWHERE Vorname LIKE 'L_a';",
+      "columns": [
+        "Vorname",
+        "Nachname"
+      ],
+      "rows": [
+        [
+          "Lea",
+          "Berger"
+        ]
+      ]
+    },
+    {
+      "id": "logic-ex5",
+      "chapter": "logic",
+      "sql": "SELECT BuchungID, AnzahlTickets, Status\nFROM buchungen\nWHERE Status = 'bezahlt' AND AnzahlTickets >= 8;",
+      "columns": [
+        "BuchungID",
+        "AnzahlTickets",
+        "Status"
+      ],
+      "rows": [
+        [
+          5,
+          8,
+          "bezahlt"
+        ],
+        [
+          6,
+          12,
+          "bezahlt"
+        ],
+        [
+          15,
+          10,
+          "bezahlt"
+        ],
+        [
+          28,
+          15,
+          "bezahlt"
+        ],
+        [
+          30,
+          18,
+          "bezahlt"
+        ]
+      ]
+    },
+    {
+      "id": "logic-ex6",
+      "chapter": "logic",
+      "sql": "SELECT Titel, Kategorie\nFROM veranstaltungen\nWHERE Kategorie = 'Musik' OR Kategorie = 'Kultur';",
+      "columns": [
+        "Titel",
+        "Kategorie"
+      ],
+      "rows": [
+        [
+          "Winter Beats",
+          "Musik"
+        ],
+        [
+          "Manga & Cosplay Day",
+          "Kultur"
+        ],
+        [
+          "Indie Sound Showcase",
+          "Musik"
+        ]
+      ]
+    },
+    {
+      "id": "logic-ex7",
+      "chapter": "logic",
+      "sql": "SELECT Titel, Kategorie, Preis\nFROM veranstaltungen\nWHERE (Kategorie = 'Food' OR Kategorie = 'Nachhaltigkeit')\n  AND Preis < 10\nORDER BY Preis ASC;",
+      "columns": [
+        "Titel",
+        "Kategorie",
+        "Preis"
+      ],
+      "rows": [
+        [
+          "Climate Hackday",
+          "Nachhaltigkeit",
+          0.0
+        ],
+        [
+          "Food Startup Market",
+          "Food",
+          7.5
+        ],
+        [
+          "Green Future Meetup",
+          "Nachhaltigkeit",
+          8.0
+        ]
+      ]
+    },
+    {
+      "id": "logic-ex8",
+      "chapter": "logic",
+      "sql": "SELECT Titel, Kategorie, Preis\nFROM veranstaltungen\nWHERE Kategorie = 'Food' OR Kategorie = 'Nachhaltigkeit'\n  AND Preis < 10\nORDER BY Preis ASC;",
+      "columns": [
+        "Titel",
+        "Kategorie",
+        "Preis"
+      ],
+      "rows": [
+        [
+          "Climate Hackday",
+          "Nachhaltigkeit",
+          0.0
+        ],
+        [
+          "Food Startup Market",
+          "Food",
+          7.5
+        ],
+        [
+          "Green Future Meetup",
+          "Nachhaltigkeit",
+          8.0
+        ],
+        [
+          "Street Food Lab",
+          "Food",
+          12.0
+        ]
+      ]
+    },
+    {
+      "id": "logic-ex9",
+      "chapter": "logic",
+      "sql": "SELECT EventID, Titel, Kategorie, Preis\nFROM veranstaltungen\nWHERE Titel LIKE '%Day%'\n  AND NOT Kategorie = 'Gaming'\n  AND Preis <= 25\nORDER BY Titel;",
+      "columns": [
+        "EventID",
+        "Titel",
+        "Kategorie",
+        "Preis"
+      ],
+      "rows": [
+        [
+          19,
+          "Climate Hackday",
+          "Nachhaltigkeit",
+          0.0
+        ],
+        [
+          11,
+          "Manga & Cosplay Day",
+          "Kultur",
+          21.0
+        ]
+      ]
+    },
+    {
+      "id": "change-ex1",
+      "chapter": "change",
+      "sql": "UPDATE kunden\nSET Stadt = 'Leipzig'\nWHERE KundenID = 2;",
+      "verifySql": "SELECT KundenID, Name, Stadt FROM kunden WHERE KundenID = 2;",
+      "changed": 1,
+      "columns": [
+        "KundenID",
+        "Name",
+        "Stadt"
+      ],
+      "rows": [
+        [
+          2,
+          "Noah Becker",
+          "Leipzig"
+        ]
+      ],
+      "beforeRows": [
+        [
+          2,
+          "Noah Becker",
+          "Dresden"
+        ]
+      ]
+    },
+    {
+      "id": "change-ex2",
+      "chapter": "change",
+      "sql": "UPDATE buchungen\nSET Status = 'bezahlt', AnzahlTickets = 3\nWHERE BuchungID = 3;",
+      "verifySql": "SELECT BuchungID, Status, AnzahlTickets FROM buchungen WHERE BuchungID = 3;",
+      "changed": 1,
+      "columns": [
+        "BuchungID",
+        "Status",
+        "AnzahlTickets"
+      ],
+      "rows": [
+        [
+          3,
+          "bezahlt",
+          3
+        ]
+      ],
+      "beforeRows": [
+        [
+          3,
+          "reserviert",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "change-ex3",
+      "chapter": "change",
+      "sql": "UPDATE veranstaltungen\nSET Preis = Preis * 0.80\nWHERE Kategorie = 'Musik';",
+      "verifySql": "SELECT EventID, Titel, Preis FROM veranstaltungen WHERE Kategorie = 'Musik';",
+      "changed": 2,
+      "columns": [
+        "EventID",
+        "Titel",
+        "Preis"
+      ],
+      "rows": [
+        [
+          3,
+          "Winter Beats",
+          23.92
+        ],
+        [
+          14,
+          "Indie Sound Showcase",
+          12.8
+        ]
+      ],
+      "beforeRows": [
+        [
+          3,
+          "Winter Beats",
+          29.9
+        ],
+        [
+          14,
+          "Indie Sound Showcase",
+          16.0
+        ]
+      ]
+    },
+    {
+      "id": "change-ex4",
+      "chapter": "change",
+      "sql": "DELETE FROM buchungen\nWHERE BuchungID = 13;",
+      "verifySql": "SELECT BuchungID, KundenID, Status FROM buchungen WHERE BuchungID = 13;",
+      "changed": 1,
+      "columns": [
+        "BuchungID",
+        "KundenID",
+        "Status"
+      ],
+      "rows": [],
+      "beforeRows": [
+        [
+          13,
+          9,
+          "storniert"
+        ]
+      ]
+    },
+    {
+      "id": "change-ex5",
+      "chapter": "change",
+      "sql": "SELECT BuchungID, AnzahlTickets, Status\nFROM buchungen\nWHERE Status = 'reserviert' AND AnzahlTickets >= 5;",
+      "columns": [
+        "BuchungID",
+        "AnzahlTickets",
+        "Status"
+      ],
+      "rows": [
+        [
+          8,
+          6,
+          "reserviert"
+        ],
+        [
+          17,
+          7,
+          "reserviert"
+        ],
+        [
+          29,
+          20,
+          "reserviert"
+        ]
+      ]
+    },
+    {
+      "id": "join-ex1",
+      "chapter": "join",
+      "sql": "SELECT buchungen.BuchungID, kunden.Name, buchungen.AnzahlTickets\nFROM buchungen\nINNER JOIN kunden\n  ON buchungen.KundenID = kunden.KundenID\nWHERE buchungen.BuchungID <= 3\nORDER BY buchungen.BuchungID;",
+      "columns": [
+        "BuchungID",
+        "Name",
+        "AnzahlTickets"
+      ],
+      "rows": [
+        [
+          1,
+          "Maya Richter",
+          2
+        ],
+        [
+          2,
+          "Lina Hoffmann",
+          1
+        ],
+        [
+          3,
+          "Jonas Lehmann",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "join-ex2",
+      "chapter": "join",
+      "sql": "SELECT b.BuchungID, k.Name, b.AnzahlTickets\nFROM buchungen AS b\nINNER JOIN kunden AS k\n  ON b.KundenID = k.KundenID\nWHERE b.BuchungID <= 3\nORDER BY b.BuchungID;",
+      "columns": [
+        "BuchungID",
+        "Name",
+        "AnzahlTickets"
+      ],
+      "rows": [
+        [
+          1,
+          "Maya Richter",
+          2
+        ],
+        [
+          2,
+          "Lina Hoffmann",
+          1
+        ],
+        [
+          3,
+          "Jonas Lehmann",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "join-ex3",
+      "chapter": "join",
+      "sql": "SELECT k.Name, b.BuchungID, b.EventID\nFROM kunden AS k\nINNER JOIN buchungen AS b\n  ON k.KundenID = b.KundenID\nWHERE k.KundenID = 1\nORDER BY b.BuchungID;",
+      "columns": [
+        "Name",
+        "BuchungID",
+        "EventID"
+      ],
+      "rows": [
+        [
+          "Maya Richter",
+          1,
+          2
+        ],
+        [
+          "Maya Richter",
+          24,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "join-ex4",
+      "chapter": "join",
+      "sql": "SELECT v.Titel, b.BuchungID\nFROM veranstaltungen AS v\nINNER JOIN buchungen AS b\n  ON v.EventID = b.EventID\nWHERE v.EventID = 20;",
+      "columns": [
+        "Titel",
+        "BuchungID"
+      ],
+      "rows": []
+    },
+    {
+      "id": "join-ex5",
+      "chapter": "join",
+      "sql": "SELECT b.BuchungID, k.Name, v.Titel, b.AnzahlTickets\nFROM buchungen AS b\nINNER JOIN kunden AS k\n  ON b.KundenID = k.KundenID\nINNER JOIN veranstaltungen AS v\n  ON b.EventID = v.EventID\nWHERE b.AnzahlTickets >= 12\nORDER BY b.AnzahlTickets DESC;",
+      "columns": [
+        "BuchungID",
+        "Name",
+        "Titel",
+        "AnzahlTickets"
+      ],
+      "rows": [
+        [
+          29,
+          "FutureLab GmbH",
+          "Climate Hackday",
+          20
+        ],
+        [
+          30,
+          "UrbanSports GmbH",
+          "Climate Hackday",
+          18
+        ],
+        [
+          28,
+          "Nova Media GmbH",
+          "Job Dating Wirtschaft",
+          15
+        ],
+        [
+          6,
+          "CampusFit e.V.",
+          "Azubi Connect",
+          12
+        ]
+      ]
+    }
+  ]
 };

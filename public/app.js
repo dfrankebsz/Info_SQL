@@ -208,7 +208,7 @@
     if(id==='where') extra+=renderWhereSlider();
     if(id==='logic') extra+=renderLikeTool();
     if(id==='join') extra+=renderJoinBridge();
-    $('#main').innerHTML=`<section class="chapter-head"><div><span class="badge">${id==='join'?'Bonuskapitel':'Lernkapitel'}</span><h2>${ch.icon} ${ch.title}</h2><p>${ch.subtitle}</p></div><strong>${ts.filter(t=>progress.completed?.[t.id]).length}/${ts.length}</strong></section><section class="chapter-intro">${ch.intro}<div class="video-row">${ch.videos.map(v=>`<a class="video-link" href="${v[1]}" target="_blank" rel="noopener">▶ ${v[0]}</a>`).join('')}</div></section>${extra}<div class="task-grid">${ts.map(renderTask).join('')}</div>`;
+    $('#main').innerHTML=`<section class="chapter-head"><div><span class="badge">${id==='join'?'Bonuskapitel':'Lernkapitel'}</span><h2>${ch.icon} ${ch.title}</h2><p>${ch.subtitle}</p></div><strong>${ts.filter(t=>progress.completed?.[t.id]).length}/${ts.length}</strong></section><section class="chapter-intro"><div class="lesson-top-actions"><button type="button" class="btn small" data-jump-exercises>Direkt zu den Übungsaufgaben ↓</button></div>${ch.intro}<div class="video-row">${ch.videos.map(v=>`<a class="video-link" href="${v[1]}" target="_blank" rel="noopener">▶ ${v[0]}</a>`).join('')}</div></section>${extra}<section id="chapterExercises" class="section"><h2>Übungsaufgaben</h2><p>Wenden Sie die Erklärungen und Beispiele an.</p><div class="task-grid">${ts.map(renderTask).join('')}</div></section>`;
     hydrateTaskState(); if(id==='where') updateWhereTool(); if(id==='logic') updateLikeTool(); refreshAllFilterTasks();
   }
 
@@ -322,6 +322,9 @@
     const view=e.target.closest('[data-view]')?.dataset.view; if(view){navigate(view);return;}
     if(e.target.closest('[data-open-lab]')){$('#labPanel').classList.add('open');return;}
     const zoom=e.target.closest('[data-zoom-er]'); if(zoom){const panel=zoom.closest('.er-wrap');const on=panel.classList.toggle('zoomed');zoom.textContent=on?'Ganze Grafik anzeigen':'Vergrößern';return;}
+    if(e.target.closest('[data-jump-exercises]')){$('#chapterExercises')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    const lessonRun=e.target.closest('[data-lesson-run]'); if(lessonRun){runLessonExample(lessonRun.dataset.lessonRun);return;}
+    const lessonReset=e.target.closest('[data-lesson-reset]'); if(lessonReset){const id=lessonReset.dataset.lessonReset,ex=C.lessonExamples.find(x=>x.id===id);if(ex){$(`[data-lesson-sql="${id}"]`).value=ex.sql;$(`[data-lesson-result="${id}"]`).innerHTML='';}return;}
     const sol=e.target.closest('[data-solution]'); if(sol){revealSolution(sol.dataset.solution);return;}
     const check=e.target.closest('[data-check]'); if(check){checkObjective(check.dataset.check);return;}
     const openTable=e.target.closest('[data-open-table]'); if(openTable){const n=openTable.dataset.openTable;$('#labSql').value=`SELECT *\nFROM ${n};`;$('#labPanel').classList.add('open');runLabSql();return;}
@@ -400,6 +403,30 @@
     const sql=$('#testLabSql').value.trim(); if(!sql)return;
     try{const result=testLabDb.exec(sql);const changed=testLabDb.getRowsModified();renderSqlResult($('#testLabResult'),result,changed);$('#testLabStatus').textContent=result.length?`${result[0].values.length} Zeile(n) im ersten Resultset`: `${changed} Zeile(n) geändert`;refreshTestTableSelect();}
     catch(e){$('#testLabResult').innerHTML=`<div class="feedback bad">${escapeHtml(e.message)}</div>`;$('#testLabStatus').textContent='Fehler';}
+  }
+  // Every example uses an isolated, fresh copy of the course database.
+  function runLessonExample(id){
+    const ex=C.lessonExamples.find(x=>x.id===id), area=$(`[data-lesson-sql="${id}"]`), out=$(`[data-lesson-result="${id}"]`);
+    if(!ex||!area||!out)return;
+    if(!SQL){out.innerHTML='<div class="feedback bad">SQL-Engine noch nicht bereit. Die vorbereitete Ausgabetabelle oben bleibt verfügbar.</div>';return;}
+    const sql=area.value.trim();if(!sql){out.innerHTML='<div class="feedback bad">Bitte geben Sie einen SQL-Befehl ein.</div>';return;}
+    let db;
+    try{
+      db=freshDb(seedSql);const result=db.exec(sql),changed=db.getRowsModified();
+      // sql.js can return no result set for a SELECT with zero matches.
+      // Preserve the column headings so an empty result is clearly not a mutation.
+      if(!result.length && /^\s*SELECT\b/i.test(sql)){
+        const stmt=db.prepare(sql);try{const columns=stmt.getColumnNames();if(columns.length)result.push({columns,values:[]});}finally{stmt.free();}
+      }
+      renderSqlResult(out,result,changed);
+      if(ex.verifySql){
+        const check=db.exec(ex.verifySql);
+        out.insertAdjacentHTML('beforeend','<p class="result-count">Kontrollabfrage nach Ihrem Befehl:</p><div class="lesson-control-result"></div>');
+        const checkOut=$('.lesson-control-result',out);
+        if(check.length)renderSqlResult(checkOut,check,0);else{const stmt=db.prepare(ex.verifySql);try{renderSqlResult(checkOut,[{columns:stmt.getColumnNames(),values:[]}],0);}finally{stmt.free();}}
+      }
+    }catch(err){out.innerHTML=`<div class="feedback bad">SQL-Fehler: ${escapeHtml(err.message)}</div>`;}
+    finally{try{db?.close();}catch{}}
   }
   function runTaskSql(id){
     const t=taskMap[id]; if(!SQL){showFeedback(id,false,'SQL-Engine noch nicht bereit.');return;}

@@ -31,3 +31,37 @@ for(const key of ['test','test2']){
   try{db.exec(seeds[key]);for(const table of C.finalCases[key].tables)assert.equal(db.exec(`SELECT COUNT(*) FROM ${table.name}`)[0].values[0][0],table.count,`${key}: ${table.name}`);}finally{db.close();}
 }
 console.log(`OK: ${sqlCount} SQL-Aufgaben, zwei getrennte Abschlusstests mit je 36 Aufgaben.`);
+
+// Verify the worked examples against exactly the same SQL engine and seed.
+function readRows(db,sql){
+  const result=db.exec(sql);
+  if(result.length)return result[0];
+  const stmt=db.prepare(sql);try{return {columns:stmt.getColumnNames(),values:[]};}finally{stmt.free();}
+}
+function assertRows(actual,expected,label){
+  assert.equal(actual.length,expected.length,label);
+  for(let i=0;i<actual.length;i++){
+    assert.equal(actual[i].length,expected[i].length,label);
+    for(let j=0;j<actual[i].length;j++){
+      const a=actual[i][j],b=expected[i][j];
+      if(typeof a==='number'&&typeof b==='number')assert(Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(a),Math.abs(b)),label);
+      else assert.equal(a,b,label);
+    }
+  }
+}
+assert.equal(new Set(C.lessonExamples.map(x=>x.id)).size,C.lessonExamples.length);
+for(const ex of C.lessonExamples){
+  const db=new SQL.Database();
+  try{
+    db.exec(seeds.event);
+    let r;
+    if(ex.verifySql){
+      assertRows(readRows(db,ex.verifySql).values,ex.beforeRows,ex.id+' vorher');
+      db.exec(ex.sql);assert.equal(db.getRowsModified(),ex.changed,ex.id+' Änderungen');
+      r=readRows(db,ex.verifySql);
+    }else r=readRows(db,ex.sql);
+    assert.deepEqual(r.columns,ex.columns,ex.id+' Spalten');assertRows(r.values,ex.rows,ex.id+' Ergebnis');
+    assert.equal(db.exec('PRAGMA foreign_key_check;').length,0,ex.id+' Fremdschlüssel');
+  }finally{db.close();}
+}
+console.log(`OK: ${C.lessonExamples.length} ausgearbeitete Lernbeispiele.`);

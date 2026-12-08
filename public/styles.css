@@ -47,3 +47,32 @@
 .top-actions .lab-fab{position:static;right:auto;bottom:auto;z-index:auto;box-shadow:none;background:#dce7ff;color:#10204b;border-radius:10px;padding:.62rem .8rem;white-space:nowrap}
 @media(max-width:900px){.top-actions .lab-fab{font-size:.8rem;padding:.4rem .6rem}}
 @media(max-width:520px){.top-actions{width:100%;justify-content:flex-start!important;gap:.3rem}.top-actions .lab-fab{font-size:.75rem}}
+
+/* Version 2.5: complete instructional sections and independent worked examples. */
+.lesson-intro{min-width:0;max-width:100%;line-height:1.6}
+.lesson-eyebrow{display:block;color:var(--muted);font-size:.77rem;letter-spacing:.1em;font-weight:800;margin-bottom:.35rem}
+.lesson-intro>h2{font-size:clamp(1.25rem,3vw,1.7rem);margin:.25rem 0 .6rem}
+.lesson-part{border-top:1px solid var(--line);margin-top:1.35rem;padding-top:1rem;min-width:0}
+.lesson-part h3{margin:0 0 .6rem;font-size:1.15rem;line-height:1.35}
+.lesson-part h4{margin:0 0 .5rem;font-size:1.03rem}
+.lesson-part p{margin:.65rem 0}
+.lesson-example{border:1px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0;background:var(--panel);min-width:0;max-width:100%;overflow:hidden}
+.lesson-code{margin:.7rem 0;padding:.85rem 1rem;border-radius:10px;background:#0b1736;color:#e3edff;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:.95rem;overflow:auto}
+.lesson-code code{color:inherit;background:transparent;padding:0;white-space:inherit}
+.lesson-table-scroll{overflow:auto;max-width:100%;border:1px solid #dfe5ef;border-radius:9px;margin:.6rem 0;background:#fff;color:#172033}
+.lesson-table-scroll th,.lesson-table-scroll td{white-space:normal;vertical-align:top;min-width:55px;overflow-wrap:normal}
+.lesson-table-scroll th{position:static}
+.lesson-output h5,.lesson-before-after h5{font-size:.88rem;color:var(--muted);margin:.7rem 0 .3rem;font-weight:750}
+.lesson-count{font-size:.84rem;color:var(--muted);font-weight:700;margin:.4rem 0!important}
+.lesson-note,.lesson-caution,.lesson-ready{border-left:4px solid #5474c4;padding:.75rem .9rem;margin:.9rem 0;border-radius:7px;background:#f0f5ff;color:#20345f}
+.lesson-caution{border-color:#d98717;background:#fff6e8;color:#6b4309}
+.lesson-ready{border-color:#25916b;background:#effbf5;color:#16573f;margin-top:1.4rem}
+.lesson-steps{padding-left:1.5rem;margin:.8rem 0}.lesson-steps li{padding:.2rem 0}
+.lesson-flow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:1rem 0}.lesson-flow>div{padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px;display:grid;min-width:0;flex:1 1 110px;text-align:center}.lesson-flow strong{font-size:1.45rem}.lesson-flow span{font-size:.82rem}
+.lesson-before-after{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.8rem}.lesson-before-after>div{min-width:0}
+.lesson-try{border-top:1px solid var(--line);margin-top:.8rem;padding-top:.7rem}.lesson-try summary{cursor:pointer;font-weight:750;color:var(--ink)}.lesson-try[open] summary{margin-bottom:.55rem}
+.lesson-sql{display:block;width:100%;min-height:145px;resize:vertical;background:#0b1736;color:#e3edff;border:1px solid #354970;border-radius:10px;padding:.85rem;font:15px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.lesson-live-result{margin-top:.75rem;min-height:0;max-width:100%;overflow:auto;color:#172033}.lesson-live-result:empty{display:none}
+@media(max-width:520px){.lesson-example{padding:.7rem}.lesson-code{font-size:.85rem;padding:.7rem}.lesson-sql{font-size:16px}.lesson-intro .data-table{font-size:.83rem}.lesson-flow>span{display:none}.lesson-flow>div{flex:1 1 100%}}
+
+.lesson-top-actions{display:flex;justify-content:flex-end;margin-bottom:.6rem} #chapterExercises{scroll-margin-top:110px}
